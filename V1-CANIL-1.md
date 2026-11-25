@@ -190,8 +190,7 @@ Plano de corte (cm):
 | Sarrafo 2 | `150` (barra do meio) + `150` (barra do lado) | `0` |
 | Sarrafo 3 | `~137` + `~137` (2 pés, medir) | `~26` |
 | Sarrafo 4 | `150` (`S1b`) + `130` (lado comprido do tabuleiro) | `20` |
-| Sarrafo 5 | `130` (lado comprido do tabuleiro) + `110` (apoio de cima da telha) | `60` |
-| Sarrafo 5 (sobra) | `50` (braço da 2ª mão-francesa) | `10` |
+| Sarrafo 5 | `130` (lado comprido do tabuleiro) + `110` (apoio de cima da telha) + `50` (braço da 2ª mão-francesa) | `10` |
 | Sarrafo 6 | `110` (apoio de baixo da telha) + `60` + `60` (diagonais) + `50` (braço da 1ª mão-francesa) | `20` |
 | 1 ripa `99 × 2,5 × 2` (já tem) | `40 + 40` (montantes das mãos-francesas) | `19` |
 | `147 × 3,5 × 2` (já tem) | `140` (S1) | `7` |
