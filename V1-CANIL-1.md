@@ -1,14 +1,14 @@
-# v1 — Canil 1 + cercado provisório de eucalipto 1,40 × 1,50 m (1–3 meses), 5 frangas de 35 dias (João Pessoa/PB)
+# v1 — Canis 1 e 2 + cercado provisório de eucalipto 2,90 × 1,50 m (1–3 meses), 5 frangas de 35 dias (João Pessoa/PB)
 
-> **v1 = cercado provisório (decidida em 19/11/2026; `SPEC-V1D.md`; PVC trocado por 2 estacas de eucalipto em 24/11):** a v1 é provisória, para 1 a 3 meses, e tem de ser o mais barata possível. O cercado é pequeno, de 2 estacas + sarrafo com tela, só na frente do Canil 1: na calçada e num pedaço de terra. As estacas voltam na v2; o resto da casca da v2 fica para depois.
-> **Pendente:** `guia-montagem-v1.html` e o 3D ainda mostram o PVC.
+> **v1 = cercado provisório (decidida em 19/11/2026; `SPEC-V1D.md`; PVC trocado por 2 estacas de eucalipto em 24/11):** a v1 é provisória, para 1 a 3 meses, e tem de ser o mais barata possível. O cercado é de 3 estacas + sarrafo com tela, na frente dos 2 canis: na calçada e num pedaço de terra. As estacas voltam na v2; o resto da casca da v2 fica para depois.
+> **Ampliada em 24/11/2026:** o cercado vai até `x = 2,90` (frente dos 2 canis) e o Canil 2 é liberado para as aves. As cerâmicas que estavam nele vão para a faixa lateral direita, cimentada e coberta com 1 telha (seção 2, "Faixa lateral").
 > Não confundir com a `v1-a` antiga em `legado/`.
 > Passo a passo de montagem: `guia-montagem-v1.html`. 3D: `quintal-completo.html?versao=v1`.
 
 ## 1. Por que funciona
 
 - **Noite:** a segurança é o Canil 1 fechado no ferrolho, com a grade revestida de **tela soldada `1/2"`** e os 4 vãos entre a parede e a telha fechados com **5 tiras de tela `1/2"`**.
-- **Dia:** o cercado só segura as frangas e afasta gato e pássaro. 2 estacas de eucalipto + sarrafo com tela hexagonal dão conta disso (troca do PVC decidida em 24/11/2026).
+- **Dia:** o cercado só segura as frangas e afasta gato e pássaro. 3 estacas de eucalipto + sarrafo com tela hexagonal dão conta disso (troca do PVC decidida em 24/11/2026).
 
 ## 2. Medidas e coordenadas (iguais às do 3D, em metros)
 
@@ -17,13 +17,15 @@
 | Peça | Onde / Medida |
 |---|---|
 | Canil 1 (dormitório) | `x 0–1,30`, `z 0–1,00`, piso a `~12–13 cm` da terra (`~1,3 m²`) |
-| Parede divisória | `x 1,30–1,45` (eixo em `x = 1,40`; Canil 2 não entra no cercado da v1) |
+| Parede divisória | `x 1,30–1,45` (eixo em `x = 1,40`) |
+| Canil 2 (dia) | `x 1,45–2,75`, `z 0–1,00`; parede lateral externa `x 2,75–2,90`, `1,40 m` de altura por fora (`M5C`, 24/11) |
+| Faixa lateral (cerâmicas) | `x 2,90–3,60` (`70 cm`, `M5A`) × `z 0–1,10` (`M5B`), entre a parede do Canil 2 e a tampa da fossa (`x ≥ 3,60`) |
 | Parede da frente dos canis | Em `z = 1,00`; topo a `~1,15–1,16 m` do patamar (`≈ 1,28 m` da terra) |
-| Calçada (patamar) | `z 1,00–2,00`, `~13 cm` acima da terra (`1,40 × 1,00 m` dentro do cercado) |
-| Terra do cercado | `z 2,00–2,50` (`1,40 × 0,50 m`) |
-| Cercado | `x 0–1,40` (do muro ao meio da divisória) e `z 1,00–2,50` (`1 m` de calçada + `0,50 m` de terra): `~2,1 m²` fora + `1,3 m²` do canil |
+| Calçada (patamar) | `z 1,00–2,00`, `~13 cm` acima da terra (`2,90 × 1,00 m` dentro do cercado) |
+| Terra do cercado | `z 2,00–2,50` (`2,90 × 0,50 m`) |
+| Cercado | `x 0–2,90` (do muro à face externa do Canil 2) e `z 1,00–2,50`: `~4,3 m²` fora + `~2,6 m²` dos 2 canis |
 | Altura na frente | `1,50 m` acima da terra (em `z = 2,50`) |
-| Teto inclinado | Vai do sarrafo `S1` no topo da parede do Canil 1 (`z = 1,00`, `~1,15 m` do patamar / `≈ 1,28 m` da terra, logo abaixo da borda da telha velha e **sem prender nela**) até a barra da frente (`z = 2,50`, `1,50 m`) |
+| Teto inclinado | Vai dos sarrafos `S1` / `S1b` no topo da parede da frente dos canis (`z = 1,00`, `~1,15 m` do patamar / `≈ 1,28 m` da terra, logo abaixo da borda da telha velha e **sem prender nela**) até a barra da frente (`z = 2,50`, `1,50 m`) |
 | Muro esquerdo (`x = 0`) | Medido `1,57 m` e `1,62 m` da terra (`M3A`/`M3B`), mais alto que o cercado; não leva tela |
 
 ### Peças do cercado e do Canil 1
@@ -31,20 +33,31 @@
 - **Madeira que o Douglas já tem (24/11):**
   - **S1 (`1,40 m`, da peça `147 × 3,5 × 2`):** parafusado com bucha `8 mm` no topo da parede da frente do Canil 1 (`x 0–1,40`). Segura o teto (e o balde de bicos).
   - **S2 (`1,50 m`, da tábua `186 × 7 × 1`):** parafusado no muro esquerdo, **inclinado**, de `≈ 1,28 m` (junto da parede do canil) até `1,50 m` (em `z = 2,50`). Prende a borda esquerda do teto. Pré-furo (racha fácil); tela amarrada com arame em volta da tábua, porque o grampo `3/4"` atravessa 1 cm.
-  - **S3 (`1,00 m`, da peça `104,5 × 3,5 × 2`):** parafusado no cimento da calçada ao longo de `x = 1,40` (`z 1–2`). Prende o pé da tela do lado direito.
+  - **S3 (`1,00 m`, da peça `104,5 × 3,5 × 2`):** parafusado no cimento da calçada ao longo de `x = 2,90` (`z 1–2`). Prende o pé da tela do lado direito.
 - **Estrutura do cercado (troca o PVC):**
-  - **2 estacas de eucalipto tratado `2,20 m`** em `(0,05; 2,50)` (junto do muro) e `(1,40; 2,50)` (eixo da divisória), enterradas `50 cm` e socadas em camadas com terra e pedra, sem concreto; ficam `1,70 m` acima da terra. Saem inteiras na v2 e são reaproveitadas.
-  - **Pé da divisória (sarrafo `~1,37 m`, medir no local):** em `(1,40; 1,00)`, em pé na calçada, parafusado com 2 buchas `8 mm` na cara da divisória, até `1,50 m` da terra.
-  - **Barras do topo (sarrafo):** frente `1,40 m` (`x 0–1,40`) e lado direito `1,50 m` (`z 1–2,50`, sobre `x = 1,40`), pregadas na lateral das estacas e no topo do pé da divisória, a `1,50 m` da terra.
-- **Tela hexagonal `1" × 1,50 m` (`~6 m`):**
-  - **Lado direito (`x = 1,40`):** do chão à barra do topo, de `z 1` a `2,50`. Grampeada no `S3`, no pé da divisória, na estaca e na barra do topo.
-  - **Teto inclinado:** grampeado no `S1` e no `S2` e amarrado nas barras da frente e do lado.
-  - **Frente (`z = 2,50`):** `1,40 × 1,50 m`, amarrada na barra e nas estacas com 4 ou 5 ganchos de arame. **É a entrada:** solta os ganchos para entrar. Não tem porta.
+  - **S1b (sarrafo `1,50 m`):** igual ao `S1`, no topo da parede da frente do Canil 2 (`x 1,40–2,90`).
+  - **3 estacas de eucalipto tratado `2,20 m`** em `(0,05; 2,50)` (junto do muro), `(1,40; 2,50)` (meio) e `(2,90; 2,50)` (canto direito), enterradas `50 cm` e socadas em camadas com terra e pedra, sem concreto; ficam `1,70 m` acima da terra. Saem inteiras na v2 e são reaproveitadas.
+  - **2 pés (sarrafo `~1,37 m` cada, medir no local):** em `(1,40; 1,00)` na cara da divisória e em `(2,90; 1,00)` no canto da parede do Canil 2, em pé na calçada, cada um com 2 buchas `8 mm`, até `1,50 m` da terra.
+  - **Barras do topo (sarrafo), a `1,50 m` da terra:** frente `2,90 m` inteira (`x 0–2,90`), barra do meio `1,50 m` (`z 1–2,50` sobre `x = 1,40`, segura a emenda do teto) e barra do lado `1,50 m` (sobre `x = 2,90`). Pregadas na lateral das estacas e no topo dos pés.
+- **Tela hexagonal `1" × 1,50 m` (`~9 m`):**
+  - **Lado direito (`x = 2,90`):** do chão à barra do topo, de `z 1` a `2,50`. Grampeada no `S3`, no pé, na estaca e na barra do topo.
+  - **Teto inclinado:** 2 panos de `~1,52 m`, emendados sobre a barra do meio; grampeados no `S1`, `S1b` e `S2` e amarrados nas barras.
+  - **Frente (`z = 2,50`):** `2,90 × 1,50 m`, amarrada na barra e nas estacas com 4 ou 5 ganchos de arame. **É a entrada:** solta os ganchos para entrar. Não tem porta.
   - **Saia de `30 cm`:** deitada na terra por fora, na frente e no lado direito da terra (`z 2–2,5`), segura com pedras.
   - O lado esquerdo é o muro (`1,57–1,62 m`, mais alto que o cercado) e não leva tela.
 - **Tela soldada `1/2"` (`~3 m`):**
   - Na grade do Canil 1.
-  - 5 tiras de `15 cm × 1,00 m` nos 4 vãos entre a parede e a telha do Canil 1.
+  - 5 tiras de `15 cm × 1,00 m` nos 4 vãos entre a parede e a telha do Canil 1, e outras 5 no Canil 2 (vãos do Canil 2 não medidos; conferir antes de cortar).
+
+### Faixa lateral (cerâmicas), fora do cercado
+
+- **Piso:** contrapiso de `5 cm` em `x 2,90–3,60`, `z 0–1,10` (`0,77 m²`), traço 1:3, com caimento para fora da parede. Terra socada antes. Não encosta nem cobre a tampa da fossa.
+- **2 estacas de eucalipto `2,20 m` cortadas em `1,70 m`** em `(3,35; 0,05)` e `(3,35; 1,05)`, enterradas `40 cm` antes do contrapiso (o cimento trava o pé). Ficam `1,30 m` acima do piso. Não encostam no muro do fundo (é do vizinho).
+- **Apoio de cima:** sarrafo `1,10 m` parafusado com 3 buchas `8 mm` na face da parede do Canil 2, rente ao topo (`1,40 m`).
+- **Apoio de baixo:** sarrafo `1,10 m` pregado nas 2 estacas a `1,30 m`. Caimento de `10 cm` em `45 cm` (`~22%`; a Tropical pede `18%`), escorrendo para o lado da fossa.
+- **Telha:** 1 Tropical 5 mm com `1,10 m` de largura (cobre `z 0–1,10`), cortada com disco em `~0,75 m` de comprimento: balanço de `25 cm` depois do apoio de baixo, terminando em `x ≈ 3,60`, sem passar sobre a tampa. 4 parafusos `8 × 110 mm` com arruela de vedação, na 2ª e 5ª crista.
+- **Junta com o canil:** a borda de cima entra por baixo da beira da telha velha do Canil 2; se não couber, vedar a junta com massa.
+- **Cerâmicas:** empilhadas sobre o contrapiso, longe da tampa da fossa.
 
 ## 3. Medidas de 19/11 e vãos por onde entra bicho (timbu, rato, gato)
 
@@ -81,7 +94,7 @@ O ácaro vermelho passa o dia escondido em **fresta de madeira, emenda de ninho 
   - Caiar de novo.
   - Tratar as aves com produto para aves da casa agropecuária, seguindo a bula. **Não verifiquei nenhum produto ou dose.** Pergunte lá ou a um veterinário.
 
-## 5. Dentro do Canil 1 e no cercado (`1,40 × 1,50 m`)
+## 5. Dentro dos canis e no cercado (`2,90 × 1,50 m`)
 
 - **Canil 1 (dormitório):**
   - **Poleiro:** 1 poleiro solto de **caibro `5 × 5 cm × 1,30 m`** (madeira **não tratada**), sobre 2 suportes de sarrafo de `45 cm` aparafusados nas paredes laterais. Fica a `30 cm` do fundo, `30 → 45 cm` de altura.
@@ -90,19 +103,28 @@ O ácaro vermelho passa o dia escondido em **fresta de madeira, emenda de ninho 
   - **Comedouro:** galão de `20 L` (de casa) com cano de `100 mm`, pendurado na altura do dorso delas.
   - **Ninho:** balde de `20 L` deitado com 1 ovo falso, só com **~16 semanas**.
   - **Cal:** 2 demãos nas paredes do Canil 1 e na viga.
-- **No cercado (`1,40 × 1,50 m`):**
+- **Canil 2 (só de dia):** sem cerâmicas, caiado, com maravalha. A grade fica aberta de dia e **fechada à noite, sem aves dentro** (elas dormem no poleiro do Canil 1). Com ~16 semanas, o ninho pode vir para cá.
+- **No cercado (`2,90 × 1,50 m`):**
   - **Balde de `10 L` com bicos nipple (de casa):** pendurado com arame no **S1**, no canto direito (`x ≈ 1,2`), **sobre a calçada**. Nunca na barra do topo: sarrafo de `1,50 m` enverga com `10 kg`. Nos primeiros dias, deixar um bebedouro comum junto e mostrar o bico tocando nele.
-  - **Calçada (`1,40 × 1,00 m`):** cimento liso, sem cama; raspar 2× por semana.
-  - **Terra (`1,40 × 0,50 m`):** folhas secas do quintal + banho de terra (areia + cinza de lenha).
-  - **Entrada:** tela da frente (`z = 2,50`) presa com 4 ou 5 ganchos de arame; grade do Canil 1 aberta de dia e fechada no ferrolho à noite.
+  - **Calçada (`2,90 × 1,00 m`):** cimento liso, sem cama; raspar 2× por semana.
+  - **Terra (`2,90 × 0,50 m`):** folhas secas do quintal + banho de terra (areia + cinza de lenha).
+  - **Entrada:** tela da frente (`z = 2,50`) presa com 6 a 8 ganchos de arame; grades dos 2 canis abertas de dia e fechadas no ferrolho à noite.
 
-## 6. Passo a passo (23 passos)
+## 6. Passo a passo (29 passos)
+
+**Etapa A · Faixa lateral (antes de tudo, para esvaziar o Canil 2)**
+A1. Socar a terra da faixa (`70 × 110 cm`).
+A2. Enterrar as 2 estacas de `1,70 m` a `40 cm`, em `x = 3,35`, no prumo.
+A3. Contrapiso de `5 cm` (1:3) em volta das estacas, com caimento para fora. Esperar 3 dias.
+A4. Parafusar o apoio de cima na parede do Canil 2 e pregar o de baixo nas estacas.
+A5. Cortar a telha em `~0,75 m` (disco, máscara PFF2, molhando) e parafusar.
+A6. Levar as cerâmicas do Canil 2 para a faixa.
 
 **Etapa 0 · Limpeza e vãos**
-1. Limpar o Canil 1 (folhas, poeira, teia). A madeira embaixo da telha segura o telhado e fica: escovar e caiar.
+1. Limpar os 2 canis (folhas, poeira, teia). A madeira embaixo da telha segura o telhado e fica: escovar e caiar.
 2. Lavar e deixar secar.
-3. Caiar o Canil 1 e a viga, com 2 demãos e máscara PFF2.
-4. Grampear e amarrar as 5 tiras de tela `1/2"` nos 4 vãos entre a parede e a telha.
+3. Caiar os 2 canis e a viga, com 2 demãos e máscara PFF2.
+4. Grampear e amarrar as tiras de tela `1/2"` nos vãos entre a parede e a telha dos 2 canis.
 
 **Etapa 1 · Canil 1**
 5. Tela `1/2"` na grade.
@@ -112,13 +134,13 @@ O ácaro vermelho passa o dia escondido em **fresta de madeira, emenda de ninho 
 9. Comedouro.
 
 **Etapa 2 · Estrutura**
-10. Parafusar o `S1` no topo da parede do Canil 1 (bucha `8 mm`).
+10. Parafusar o `S1` e o `S1b` no topo da parede da frente dos canis (bucha `8 mm`).
 11. Parafusar o `S2` inclinado no muro.
-12. Parafusar o `S3` no cimento da calçada, em `x = 1,40`.
-13. Cortar os sarrafos com serrote: `1,40` + `1,50` (barras do topo) e `~1,37 m` (pé da divisória, medir).
-14. Enterrar as 2 estacas `50 cm`, a `1,50 m` da parede dos canis (`50 cm` dentro da terra): uma junto do muro, outra em `x = 1,40`. Socar em camadas com terra e pedra e conferir o prumo.
-15. Parafusar o pé da divisória com 2 buchas `8 mm`.
-16. Pregar as barras do topo a `1,50 m` da terra (pré-furo no sarrafo).
+12. Parafusar o `S3` no cimento da calçada, em `x = 2,90`.
+13. Cortar os sarrafos com serrote (plano de corte na seção 7).
+14. Enterrar as 3 estacas `50 cm`, a `1,50 m` da parede dos canis (`50 cm` dentro da terra): junto do muro, em `x = 1,40` e em `x = 2,90`. Socar em camadas com terra e pedra e conferir o prumo.
+15. Parafusar os 2 pés com 2 buchas `8 mm` cada.
+16. Pregar as 3 barras do topo a `1,50 m` da terra (pré-furo no sarrafo).
 
 **Etapa 3 · Tela**
 17. Lado direito.
@@ -155,8 +177,8 @@ Estimativas, sem medição. 5 aves bebem por volta de `1–1,5 L/dia` no calor, 
 
 ### Lista da MADEIREIRA (exata)
 
-- `2` estacas de eucalipto tratado `2,20 m` (as mesmas da v2)
-- `3` sarrafos de `2,5 × 5 cm` com `3 metros`
+- `5` estacas de eucalipto tratado `2,20 m` (3 do cercado voltam na v2; 2 da faixa lateral, cortadas em `1,70 m`)
+- `6` sarrafos de `2,5 × 5 cm` com `3 metros`
 - `1` pedaço de caibro `5 × 5 cm` com `1,30 m`, sem tratamento (poleiro)
 - `1/4 kg` de prego `18×27`
 
@@ -164,25 +186,30 @@ Plano de corte (cm):
 
 | Peça | Cortes | Sobra |
 |---|---|---|
-| Sarrafo 1 | `140` (barra da frente) + `150` (barra do lado) | `10` |
-| Sarrafo 2 | `~137` (pé da divisória, medir) + `130` (lado comprido do tabuleiro) | `~33` |
-| Sarrafo 3 | `130` (lado comprido do tabuleiro) | `170` |
+| Sarrafo 1 | `290` (barra da frente) | `10` |
+| Sarrafo 2 | `150` (barra do meio) + `150` (barra do lado) | `0` |
+| Sarrafo 3 | `~137` + `~137` (2 pés, medir) | `~26` |
+| Sarrafo 4 | `150` (`S1b`) + `130` (lado comprido do tabuleiro) | `20` |
+| Sarrafo 5 | `130` (lado comprido do tabuleiro) + `110` (apoio de cima da telha) | `60` |
+| Sarrafo 6 | `110` (apoio de baixo da telha) | `190` |
 | `147 × 3,5 × 2` (já tem) | `140` (S1) | `7` |
 | `186 × 7 × 1` (já tem) | `150` (S2) | `36` |
 | `104,5 × 3,5 × 2` (já tem) | `100` (S3) | `4,5` |
 | 4 × `80 × 7 × 2` (já tem) | `45 + 45` (suportes do poleiro) e `50 + 50` (lados curtos do tabuleiro) | `35, 35, 30, 30` |
 
-Se a madeira que já tem for tratada, ela não vai nos suportes nem no tabuleiro (as aves bicam): esses cortes saem da sobra do sarrafo 3.
+Se a madeira que já tem for tratada, ela não vai nos suportes nem no tabuleiro (as aves bicam): esses cortes saem da sobra do sarrafo 6.
 As `14` ripas `99 × 2,5 × 2`, o `62 × 3 × 2` e os `2` caibros `235 × 5 × 4` ficam para a v2.
 
 Dica: peça pela medida, porque o nome muda por região. Sarrafo (`2,5 × 5 cm`) não é caibro (`5 × 5 cm` ou mais) nem ripa (`~1,5 × 5 cm`).
 
 ### Fora da madeireira (loja de material de construção)
 
-- Tela hexagonal `1" × 1,50 m`: `6 m`.
-- Tela soldada `1/2"`: `3 m`.
+- Tela hexagonal `1" × 1,50 m`: `9 m`.
+- Tela soldada `1/2"`: `4 m`.
+- Telha Tropical 5 mm, `1,10 m` de largura, a mais curta que tiver (comprimentos da loja não conferidos): `1`. Parafusos `8 × 110 mm` com arruela de vedação: `4`.
+- Cimento `25 kg`: `1 saco`. Areia média: `~4 sacos de 20 kg` (contrapiso).
 - Arame recozido nº 18: `1 rolo`. Grampos `3/4"`: `1 caixa`.
-- `~18` buchas `8 mm` com parafuso.
+- `~25` buchas `8 mm` com parafuso.
 - Cal hidratada `20 kg`. Areia: `1 saco`. Maravalha: `1 fardo`. Kit de `10` bicos nipple.
 - Balde de `10 L` e galão de `20 L`: de casa (e balde de `20 L` para o ninho com `~16 semanas`).
 
@@ -190,15 +217,17 @@ Dica: peça pela medida, porque o nome muda por região. Sarrafo (`2,5 × 5 cm`)
 
 | Item | R$ |
 |---|---|
-| 2 estacas de eucalipto tratado 2,20 m | **não pesquisado** |
-| Tela hexagonal 1" × 1,50 m, 6 m | 72–96 |
-| Tela soldada 1/2", 3 m | 75–160 |
-| 3 sarrafos + caibro + pregos | 28–103 |
+| 5 estacas de eucalipto tratado 2,20 m | **não pesquisado** |
+| Tela hexagonal 1" × 1,50 m, 9 m (R$ 12–16/m) | 108–144 |
+| Tela soldada 1/2", 4 m | 100–213 |
+| 6 sarrafos + caibro + pregos (3 sarrafos a mais *) | 52–163 |
 | Arame, grampos, buchas * | 40–60 |
 | Cal, areia, maravalha, kit de bicos | 61–114 |
-| **Total da obra (sem as estacas)** | **≈ R$ 276 – 533** |
+| Telha Tropical + 4 parafusos * | 55–95 |
+| Cimento 25 kg + 4 sacos de areia * | 45–75 |
+| **Total da obra (sem as estacas)** | **≈ R$ 461 – 864** |
 | 5 frangas | 100–175 |
-| **Com as aves (sem ração e sem as estacas)** | **≈ R$ 376 – 708** |
+| **Com as aves (sem ração e sem as estacas)** | **≈ R$ 561 – 1.039** |
 
 **Notas:**
 - A tela `1/2"` e o interior custam o mesmo em qualquer versão, e vão para a v2.
@@ -209,7 +238,7 @@ Dica: peça pela medida, porque o nome muda por região. Sarrafo (`2,5 × 5 cm`)
 
 - A v2 é construída em volta do cercado, com as aves dentro: mureta, estacas, tela, porta e, por último, o telhado novo.
 - Quando o solário da v2 fechar:
-  - desmontar o cercado e arrancar as 2 estacas para reusar na v2;
+  - desmontar o cercado e arrancar as 3 estacas para reusar na v2 (a faixa lateral fica);
   - a tela hexagonal vira retalho para os triângulos e emendas da v2;
   - `S1`, `S2` e `S3` saem (furos tapados com massa);
   - as tiras `1/2"` saem junto com a telha velha e vão para os vãos de ventilação.
@@ -220,7 +249,7 @@ Dica: peça pela medida, porque o nome muda por região. Sarrafo (`2,5 × 5 cm`)
 
 - **Sarrafo fino:** aguenta tela e galinha, mas não cachorro empurrando. Conferir pregos e amarrações toda semana.
 - **Noite:** fechar a grade do Canil 1 toda noite é obrigatório. O cercado não protege de timbu à noite.
-- **Espaço:** `~2 m²` fora dá para frangas por 1 a 3 meses. Adultas por mais tempo pedem a v2.
+- **Espaço:** `~4,3 m²` fora + 2 canis dá para frangas por 1 a 3 meses. Adultas por mais tempo pedem a v2.
 - **Enchente:** a terra do cercado alaga primeiro; as aves ficam no canil (piso `~12–13 cm` acima da terra). Em chuva forte, subir o comedouro e depois trocar a cama molhada.
 - **Saia:** conferir as pedras toda semana.
 - **Medidas do local:** tiradas em 19/11/2026 (`fotos-19-11/LEIA.md`). O fundo da telha velha (altura atrás) não foi medido, mas não muda nada na v1.
