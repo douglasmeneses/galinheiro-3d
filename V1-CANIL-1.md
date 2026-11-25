@@ -52,9 +52,9 @@
 ### Faixa lateral (cerâmicas), fora do cercado
 
 - **Piso:** contrapiso de `5 cm` em `x 2,90–3,60`, `z 0–1,10` (`0,77 m²`), traço 1:3, com caimento para fora da parede. Terra socada antes. Não encosta nem cobre a tampa da fossa.
-- **2 estacas de eucalipto `2,20 m` cortadas em `1,70 m`** em `(3,35; 0,05)` e `(3,35; 1,05)`, enterradas `40 cm` antes do contrapiso (o cimento trava o pé). Ficam `1,30 m` acima do piso. Não encostam no muro do fundo (é do vizinho).
+- **Sem estacas:** o piso fica livre. O apoio de baixo é seguro por **2 mãos-francesas** presas na parede do Canil 2, em `z ≈ 0,05` e `z ≈ 1,05`. Cada uma é um triângulo de 3 peças pregadas: montante de `40 cm` em pé na parede (2 buchas `8 mm`, de `y 0,95` a `1,35`), braço de cima de `~50 cm` (do topo do montante até o apoio de baixo, logo abaixo da telha) e diagonal de `~60 cm` (do pé do montante até a ponta do braço). Nada encosta no muro do fundo (é do vizinho).
 - **Apoio de cima:** sarrafo `1,10 m` parafusado com 3 buchas `8 mm` na face da parede do Canil 2, rente ao topo (`1,40 m`).
-- **Apoio de baixo:** sarrafo `1,10 m` pregado nas 2 estacas a `1,30 m`. Caimento de `10 cm` em `45 cm` (`~22%`; a Tropical pede `18%`), escorrendo para o lado da fossa.
+- **Apoio de baixo:** sarrafo `1,10 m` em `x ≈ 3,35`, pregado na ponta das 2 mãos-francesas, com o topo a `1,30 m`. Caimento de `10 cm` em `45 cm` (`~22%`; a Tropical pede `18%`), escorrendo para o lado da fossa.
 - **Telha:** 1 Tropical 5 mm com `1,10 m` de largura (cobre `z 0–1,10`), cortada com disco em `~0,75 m` de comprimento: balanço de `25 cm` depois do apoio de baixo, terminando em `x ≈ 3,60`, sem passar sobre a tampa. 4 parafusos `8 × 110 mm` com arruela de vedação, na 2ª e 5ª crista.
 - **Junta com o canil:** a borda de cima entra por baixo da beira da telha velha do Canil 2; se não couber, vedar a junta com massa.
 - **Cerâmicas:** empilhadas sobre o contrapiso, longe da tampa da fossa.
@@ -114,9 +114,9 @@ O ácaro vermelho passa o dia escondido em **fresta de madeira, emenda de ninho 
 
 **Etapa A · Faixa lateral (antes de tudo, para esvaziar o Canil 2)**
 A1. Socar a terra da faixa (`70 × 110 cm`).
-A2. Enterrar as 2 estacas de `1,70 m` a `40 cm`, em `x = 3,35`, no prumo.
-A3. Contrapiso de `5 cm` (1:3) em volta das estacas, com caimento para fora. Esperar 3 dias.
-A4. Parafusar o apoio de cima na parede do Canil 2 e pregar o de baixo nas estacas.
+A2. Contrapiso de `5 cm` (1:3), com caimento para fora. Esperar 3 dias.
+A3. Montar as 2 mãos-francesas no chão (montante + braço + diagonal, pregados com pré-furo).
+A4. Parafusar o apoio de cima e as 2 mãos-francesas na parede do Canil 2 e pregar o apoio de baixo na ponta delas.
 A5. Cortar a telha em `~0,75 m` (disco, máscara PFF2, molhando) e parafusar.
 A6. Levar as cerâmicas do Canil 2 para a faixa.
 
@@ -177,7 +177,7 @@ Estimativas, sem medição. 5 aves bebem por volta de `1–1,5 L/dia` no calor, 
 
 ### Lista da MADEIREIRA (exata)
 
-- `5` estacas de eucalipto tratado `2,20 m` (3 do cercado voltam na v2; 2 da faixa lateral, cortadas em `1,70 m`)
+- `3` estacas de eucalipto tratado `2,20 m` (voltam na v2)
 - `6` sarrafos de `2,5 × 5 cm` com `3 metros`
 - `1` pedaço de caibro `5 × 5 cm` com `1,30 m`, sem tratamento (poleiro)
 - `1/4 kg` de prego `18×27`
@@ -191,14 +191,16 @@ Plano de corte (cm):
 | Sarrafo 3 | `~137` + `~137` (2 pés, medir) | `~26` |
 | Sarrafo 4 | `150` (`S1b`) + `130` (lado comprido do tabuleiro) | `20` |
 | Sarrafo 5 | `130` (lado comprido do tabuleiro) + `110` (apoio de cima da telha) | `60` |
-| Sarrafo 6 | `110` (apoio de baixo da telha) | `190` |
+| Sarrafo 5 (sobra) | `50` (braço da 2ª mão-francesa) | `10` |
+| Sarrafo 6 | `110` (apoio de baixo da telha) + `60` + `60` (diagonais) + `50` (braço da 1ª mão-francesa) | `20` |
+| 1 ripa `99 × 2,5 × 2` (já tem) | `40 + 40` (montantes das mãos-francesas) | `19` |
 | `147 × 3,5 × 2` (já tem) | `140` (S1) | `7` |
 | `186 × 7 × 1` (já tem) | `150` (S2) | `36` |
 | `104,5 × 3,5 × 2` (já tem) | `100` (S3) | `4,5` |
 | 4 × `80 × 7 × 2` (já tem) | `45 + 45` (suportes do poleiro) e `50 + 50` (lados curtos do tabuleiro) | `35, 35, 30, 30` |
 
-Se a madeira que já tem for tratada, ela não vai nos suportes nem no tabuleiro (as aves bicam): esses cortes saem da sobra do sarrafo 6.
-As `14` ripas `99 × 2,5 × 2`, o `62 × 3 × 2` e os `2` caibros `235 × 5 × 4` ficam para a v2.
+Se a madeira que já tem for tratada, ela não vai nos suportes nem no tabuleiro (as aves bicam): esses cortes saem de 1 sarrafo a mais.
+`13` das `14` ripas `99 × 2,5 × 2`, o `62 × 3 × 2` e os `2` caibros `235 × 5 × 4` ficam para a v2.
 
 Dica: peça pela medida, porque o nome muda por região. Sarrafo (`2,5 × 5 cm`) não é caibro (`5 × 5 cm` ou mais) nem ripa (`~1,5 × 5 cm`).
 
@@ -209,7 +211,7 @@ Dica: peça pela medida, porque o nome muda por região. Sarrafo (`2,5 × 5 cm`)
 - Telha Tropical 5 mm, `1,10 m` de largura, a mais curta que tiver (comprimentos da loja não conferidos): `1`. Parafusos `8 × 110 mm` com arruela de vedação: `4`.
 - Cimento `25 kg`: `1 saco`. Areia média: `~4 sacos de 20 kg` (contrapiso).
 - Arame recozido nº 18: `1 rolo`. Grampos `3/4"`: `1 caixa`.
-- `~25` buchas `8 mm` com parafuso.
+- `~29` buchas `8 mm` com parafuso.
 - Cal hidratada `20 kg`. Areia: `1 saco`. Maravalha: `1 fardo`. Kit de `10` bicos nipple.
 - Balde de `10 L` e galão de `20 L`: de casa (e balde de `20 L` para o ninho com `~16 semanas`).
 
@@ -217,7 +219,7 @@ Dica: peça pela medida, porque o nome muda por região. Sarrafo (`2,5 × 5 cm`)
 
 | Item | R$ |
 |---|---|
-| 5 estacas de eucalipto tratado 2,20 m | **não pesquisado** |
+| 3 estacas de eucalipto tratado 2,20 m | **não pesquisado** |
 | Tela hexagonal 1" × 1,50 m, 9 m (R$ 12–16/m) | 108–144 |
 | Tela soldada 1/2", 4 m | 100–213 |
 | 6 sarrafos + caibro + pregos (3 sarrafos a mais *) | 52–163 |
