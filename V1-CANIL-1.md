@@ -1,3 +1,5 @@
+> **ABANDONADA em 24/11/2026:** a obra é a v2 completa (`V2-OBRA.md`). Este arquivo fica só como histórico.
+
 # v1 — Canis 1 e 2 + cercado provisório de eucalipto 2,90 × 1,50 m (1–3 meses), 5 frangas de 35 dias (João Pessoa/PB)
 
 > **v1 = cercado provisório (decidida em 19/11/2026; `SPEC-V1D.md`; PVC trocado por 2 estacas de eucalipto em 24/11):** a v1 é provisória, para 1 a 3 meses, e tem de ser o mais barata possível. O cercado é de 3 estacas + sarrafo com tela, na frente dos 2 canis: na calçada e num pedaço de terra. As estacas voltam na v2; o resto da casca da v2 fica para depois.
