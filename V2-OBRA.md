@@ -92,7 +92,7 @@ Plano de corte dos 8 caibros (cm; pontaletes: medir no local antes de cortar):
 | Bucha `8 mm` com parafuso | **8** (suportes dos poleiros e tábuas do ninho) |
 | Prego `22 × 48` (caibros) | **½ kg** |
 | Prego `17 × 21` e `18 × 27` (sarrafos, talas, tela) | **1 kg** |
-| Fita aluminizada autoadesiva `10–15 cm × 3 m` (fresta da telha com a parede do fundo) | **1 rolo** |
+| Fita aluminizada autoadesiva `10–15 cm × 5 m` (fresta da telha com a parede do fundo, `~3,75 m`) | **1 rolo** (ou 2 de 3 m) |
 | Tijolo 8 furos | **35** |
 | Cimento `50 kg` | **2** (mureta, baldrame, furos dos tijolos) |
 | Cimento `25 kg` | **1** (contrapiso da faixa) |
@@ -180,7 +180,7 @@ Faça a Etapa 2 (telhado) numa semana sem chuva: entre desmontar a telha velha e
 25. Cortar a 4ª telha no comprimento (seguindo a onda), deixando `~60 cm` de largura, com disco diamantado, molhando o corte, de máscara PFF2 e óculos. Ou pedir o corte na loja.
 26. Assentar as 3 telhas inteiras a partir da esquerda, com `10 cm` passando do muro esquerdo, e a 4ª por último, à direita. Recobrimento lateral de `1/4` de onda (`5 cm`). O balanço lateral máximo é de `10 cm` além da ponta da terça.
 27. Furar `10 mm` na telha e `7,5 mm` na madeira, só na terça do fundo e na testeira, na 2ª e 5ª crista de cada telha: 16 parafusos. Apertar só até a borracha vedar.
-28. Colar a fita aluminizada na fresta entre a telha e a parede do fundo, metade em cada lado.
+28. Colar a fita aluminizada ao longo de toda a borda de trás do telhado (a mais alta, a `2,10 m`, junto ao muro do fundo), de ponta a ponta (`~3,75 m`): metade da largura na telha, metade no muro. Ela fecha a fresta de `~2 cm` por onde a água que desce pelo muro cairia nos canis.
 29. Fechar com tela soldada `1/2"` os vãos abertos:
     - acima das paredes dos canis (frente e lateral direita);
     - acima do muro esquerdo.
