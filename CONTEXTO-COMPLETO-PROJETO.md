@@ -1,5 +1,12 @@
 # v2 — Contexto Completo Consolidado — Projeto Galinheiro & Quintal (João Pessoa/PB)
 
+> **27/11/2026 (Versão Única Definitiva em `V2-OBRA.md`):** não existe mais `v1`, `v2simples` nem `v3`. A obra inteira está consolidada em **`V2-OBRA.md`**, **`CONTINUAR.md`**, **`guia-montagem.html` (Passos 1–45)** e **`quintal-completo.html`**:
+> - **Solário ampliado para `2,50 m` de terra (`z = 2,00 → 4,50 m`, `10,15 m²` no total para 8–12 poedeiras)**, topo a `1,63 m` (estacas enterradas `57 cm` passando livres sob a calha) e porta `0,80 × 1,30 m` logo após o patamar (`z = 2,09 → 2,89`);
+> - **Calçada (`z = 1,00 → 2,00 m`) coberta até a calha (`z ≈ 1,80–1,85`):** guia de meio-tijolo deitado (`~10 cm`) e lona enrolada no prumo da borda de fora da calha, mantendo os `~80 cm` cobertos com `5 cm` de maravalha seca e os `~15–20 cm` descobertos em cimento liso;
+> - **Aproveitamento de 100% das madeiras e dos 3 canos do Douglas** (`Caibros A/B`, `90 × 13,5 × 6` aberta ao meio, `130 × 15 × 2` e `80 × 11,5 × 2` abertas ao meio na porta, `4 × 80 × 7 × 2` + `186 × 7 × 1` nos ninhos, `147` + `62` nos 4 suportes em pé da calha, `104,5` nos suportes de poleiro, `14 ripas`, `2 canos 1,80 m × Ø 4,5 cm` na descida da calha e na base pós-porta, e `1 cano 95 cm × Ø 7,5 cm` no dreno da mureta e no comedouro);
+> - **Orçamento Tapajós reduzido para R$ 320,90** (`3 barrotes 6×6×3 m` + `3 estacas Ø 8–10×2,20 m` + `4 peças Ø 4–6×2,20 m` + `4 barras Ø 4–6×3,00 m`, `0 sarrafos`) e **telas reduzidas para `6 m` de tela `1/2"`** (cortando `2,90 m` ao meio sobre `+1 fiada` frontal e `+2 fiadas` na direita do Canil 2) + **`13 m` de hexagonal `1" × 1,50 m`** (teto girado 90°).
+> - Onde este arquivo divergir de `V2-OBRA.md` e `CONTINUAR.md`, valem `V2-OBRA.md` e `CONTINUAR.md`.
+
 > **Versões:** **v1** = Canil 1 + cercado provisório de PVC 1,40 × 1,50 m com 5 frangas, para 1–3 meses (`V1-CANIL-1.md`). **v2** = este documento, o projeto completo (construída em volta da v1; depois o cercado de PVC sai).
 
 > **Documento mestre (consolidado em 18/11/2026; revisado em 19/11: mureta de volta, telhado a 2,10 m, testeira, tela soldada nos canis):** reúne todas as decisões técnicas, medidas reais tiradas no local, aprendizados de pesquisa no YouTube, resultados da auditoria técnica cega e mapa dos arquivos deste diretório, para que qualquer agente (Antigravity, Claude, etc.) ou o usuário entenda o projeto inteiro sem precisar ler múltiplos arquivos.
@@ -55,9 +62,12 @@ O projeto evoluiu de `v1-a` (4–6 aves só no Canil 1) → `galinheiro-12` (12 
   - **5 estacas de eucalipto tratado `2,20 m`** enterradas `50 cm` **apenas na terra (`z ≥ 2,05 m`)**, **socadas** em camadas com terra e pedra, sem concreto (concreto prende água no pé da madeira) — `3` grossas nos cantos da frente e batente da porta, `2` finas no meio da frente e no início da terra à direita. No trecho do patamar, sarrafos presos na parede do canil, sem quebrar o cimento.
   - **Tela hexagonal `1" × 1,50 m`** nas laterais (da base sobre a mureta ao topo) e teto (sobre 5 fios de arame liso nº 14 a cada `50 cm`; junto ao beiral, amarrar em fio de arame esticado entre estacas, **nunca na borda da telha**), **porta `0,80 × 1,50 m`** sobre a mureta com diagonal e ferrolho/mosquetão. Sombrite 50% fica opcional (testar antes a sombra da mangueira/muro).
   - **Mangueira gigante em cima:** cai manga de vez em quando (confirmado pelo Douglas em 19/11). Por isso 5 fios no teto em vez de 3. Tirar manga do teto logo e varrer folhas 1×/semana; fio que embarrigar, esticar de novo (ou catraca). Telha de 5 mm trincada por manga: selante PU; rachada, trocar a folha.
-- **2 Áreas Medidas para Hortas:**
-  - **Horta 1 (`2,0 × 3,0 m = 6 m²`):** muro esquerdo + calçada/meio-fio/ralo/mangueira, delimitada pelo caminho de pedra (pega **sol da tarde** — ideal para tomate, pimentão, quiabo, temperos).
-  - **Horta 2 (`2,0 × 6,0 m = 12 m²`):** muro direito de tijolo aparente, ao lado do círculo de pedra até a calçada (pega **sol da manhã e sombra do muro à tarde** — ideal para folhosas em clima quente).
+- **Áreas para Hortas (mapeamento do sol fechado em 19/11, `fotos-sol-19-11/`, e complementado em 20/11 às 09:56 e 15:17, `fotos-20-11/`):**
+  - **Área 1 (`2,0 × 3,0 m = 6 m²`, entre caminho de pedra e muro branco):** pega sol direto apenas no meio da manhã (**~2–3 h**, registrado às `09:56`) e sombra às `06:30`, `12:00` e `15:00`/`15:17`. Mantida como área livre/apoio (composteira/curtimento do esterco do galinheiro, bancada) ou vasos opcionais de meia-sombra.
+  - **Horta Principal (`2,0 × 6,0 m = 12 m²`, muro direito de tijolo aparente):** pega **~6–7 h de sol da manhã/meio-dia (06:30, 09:56, 12:00 até ~13:30/14:00) e sombra total do muro às 15:00/15:17**. Ideal para folhosas e temperos (junto ao muro e na ponta mais próxima à casa, que pega sombra da mangueira às 09:56) e frutos/raízes (faixa central/fundo mais afastada do muro).
+  - **Horta Complementar (em frente à mangueira, na diagonal entre o solário/canis e a Horta Principal):** pega **sol forte do meio-dia e da tarde** (confirmado nas fotos de 12:00 e 15:00); reservada para culturas de sol pleno e calor (tomate-cereja, pimentão, pimenta-biquinho, berinjela, quiabo, manjericão, alecrim), respeitando a passagem pelo caminho de pedra.
+  - **Construção dos canteiros definida em 20/11 (`PROJETO-HORTAS.md` + `img/horta/`):** opção ideal sem argamassa usando **bloco de concreto de vedação vazado (2 furos, sem fundo) `14 × 19 × 39 cm`** montado a seco (enterrado `3–5 cm`, furos cheios de terra funcionando como âncora e plantados com hortelã contida, cebolinha e ervas secas; **18 blocos por canteiro de `0,80 × 2,80 m`**), divisão interna em 3 faixas transversais com vareta de bambu/barbante, e guia completo de rega/cuidados.
+  - **Lembretes no Ulmo (`~/doug/ulmo/src/lembretes.ts`, deployado em 20/11):** programados para `20/11` (`16:45`), `21/11` e `22/11` (`08:15`, `13:45` e `16:45`) para registrar os horários exatos de virada de sol/sombra.
 
 ---
 
@@ -128,7 +138,11 @@ Publicado em `https://douglasmeneses.github.io/galinheiro-3d/` (repo público).
   - `guia-montagem.html`: guia completo (fases, ferramentas, materiais, oficina, etapas 0–4, renders 3D em `img/3d/`).
   - `quintal-completo.html`: modelo 3D do quintal `12 × 10 m` com etapas (`?etapa=0..4&view=...`).
   - `CONTEXTO-COMPLETO-PROJETO.md`: **este arquivo**.
-  - `PROJETO-HORTAS.md`: as duas hortas.
+  - `PROJETO-HORTAS.md`: documento completo das hortas (mapeamento do sol 19/11 + 20/11, bloco de concreto vazado a seco, lista de materiais, mapa de divisão interna por faixas e guia de rega/cuidados).
+  - `img/horta/`: diagramas e foto real de referência dos canteiros (`bloco-concreto-horta-guia.png`, `mapa-divisao-canteiros.png`, `bloco-concreto-exemplo-real.jpg`).
   - `fotos-18-11/`: 14 fotos originais do quintal e `LEIA.md`.
+  - `fotos-19-11/`: 6 fotos e medidas do Canil 1 e `LEIA.md`.
+  - `fotos-sol-19-11/`: 6 fotos do mapeamento do sol (06:30, 12:00, 15:00) e `LEIA.md`.
+  - `fotos-20-11/`: 4 fotos de 20/11 (`09:56` e `15:17`) completando a janela da manhã e confirmando a sombra da tarde, e `LEIA.md`.
 - **`V1-CANIL-1.md`:** v1, Canil 1 + cercado provisório de PVC 1,40 × 1,50 m com 5 frangas (1–3 meses), para começar já.
 - **Legado (`legado/`):** versões anteriores à revisão final (`v1*`, `galinheiro-12*`, `PROJETO-12-GALINHAS.md`, `PROJETO-V1-E-V2.md`, `CONTEXTO-E-DECISOES.md`, `GUIA-CRIACAO-E-GALINHEIRO.md`, `PESQUISA-YOUTUBE-POEDEIRAS-BAIXO-CUSTO.md`, `shot.mjs`). Os números de lá **não valem** mais.

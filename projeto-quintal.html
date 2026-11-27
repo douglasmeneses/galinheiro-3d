@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projeto Quintal Unificado — Horta & Galinheiro (12 × 10 m)</title>
+<style>
+  :root{--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#475569;--bd:#e2e8f0;--acc:#15803d;--acc2:#b45309;--blue:#0284c7;--dark:#0f172a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55}
+  header{background:linear-gradient(135deg,#0f172a,#14532d);color:#fff;padding:18px 18px 0;position:sticky;top:0;z-index:40;box-shadow:0 4px 16px rgba(15,23,42,.18)}
+  .hdr-top{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-bottom:12px}
+  h1{margin:0;font-size:20px;letter-spacing:-.02em}
+  .sub{font-size:12.5px;color:#cbd5e1;margin-top:2px}
+  .hdr-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;text-decoration:none;font-size:12.5px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;transition:.15s}
+  .btn:hover{background:rgba(255,255,255,.2)}
+  .btn.primary{background:#22c55e;border-color:#22c55e;color:#052e16}
+  nav.tabs{max-width:1160px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  nav.tabs button{background:transparent;border:0;color:#cbd5e1;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:.15s}
+  nav.tabs button:hover{color:#fff}
+  nav.tabs button.active{color:#fff;border-bottom-color:#4ade80;background:rgba(255,255,255,.06);border-radius:8px 8px 0 0}
+
+  main{max-width:1160px;margin:20px auto 56px;padding:0 16px}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+  section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px 22px;margin-bottom:18px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  h2{margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:8px}
+  h3{margin:14px 0 8px;font-size:15px;color:var(--tx)}
+  p{margin:6px 0 10px;font-size:13.8px}
+  ul,ol{margin:6px 0 10px;padding-left:20px;font-size:13.5px}
+  li{margin:4px 0}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:16px}
+  .kpi{background:#f8fafc;border:1px solid var(--bd);border-radius:10px;padding:12px 14px}
+  .kpi .lbl{font-size:11px;text-transform:uppercase;color:var(--mut);font-weight:700;letter-spacing:.04em}
+  .kpi .val{font-size:18px;font-weight:800;color:var(--tx);margin-top:2px}
+  .kpi .hint{font-size:11.5px;color:var(--mut);margin-top:2px}
+
+  .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+  .photo-card{background:#f8fafc;border:1px solid var(--bd);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .photo-card img{width:100%;height:200px;object-fit:cover;cursor:zoom-in;display:block}
+  .photo-card .cap{padding:10px 12px;font-size:12.5px}
+  .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;margin-right:4px}
+  .b-ok{background:#dcfce7;color:#166534}
+  .b-warn{background:#fef3c7;color:#92400e}
+  .b-no{background:#fee2e2;color:#991b1b}
+  .b-info{background:#e0f2fe;color:#075985}
+
+  .tip{background:#f0fdf4;border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px;margin:10px 0;color:#14532d}
+  .alert{background:#fffbeb;border-left:4px solid var(--acc2);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px;margin:10px 0;color:#78350f}
+
+  .diagram-box{background:#f1f5f9;border:1px solid var(--bd);border-radius:12px;padding:12px;text-align:center}
+  .diagram-box svg{width:100%;height:auto;max-height:340px;display:block;margin:0 auto}
+  .anim-ctrl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+  .anim-ctrl button,.filter-bar button{padding:6px 11px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;cursor:pointer;font-size:12px;font-weight:600;color:var(--tx);transition:.12s}
+  .anim-ctrl button.active,.filter-bar button.active{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+  .filter-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+  .filter-bar input{padding:6px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px;min-width:190px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+  th{background:#f8fafc;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--mut)}
+  .table-wrap{overflow-x:auto}
+
+  .frame-wrap{border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:#0f172a}
+  .frame-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 12px;background:#1e293b;color:#f8fafc}
+  .frame-bar .anim-ctrl{margin:0}
+  .frame-bar button{background:#334155;color:#f8fafc;border-color:#475569}
+  .frame-bar button.active{background:#22c55e;color:#052e16;border-color:#22c55e}
+  iframe.embed{width:100%;height:74vh;min-height:520px;border:0;display:block;background:#0f172a}
+
+  .chk-item{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-bottom:1px solid var(--bd);font-size:13.2px;cursor:pointer}
+  .chk-item:last-child{border-bottom:0}
+  .chk-item input{margin-top:3px;width:16px;height:16px;accent-color:var(--acc);cursor:pointer}
+  .chk-item.done span{text-decoration:line-through;color:#94a3b8}
+
+  #lightbox{position:fixed;inset:0;background:rgba(15,23,42,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:16px;cursor:zoom-out}
+  #lightbox.open{display:flex}
+  #lightbox img{max-width:95vw;max-height:90vh;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-top">
+    <div>
+      <h1>🌿 Projeto Quintal Unificado — Horta & Galinheiro</h1>
+      <div class="sub">João Pessoa/PB · Terreno 12,0 × 10,0 m · Sol mapeado em 19/11/2026</div>
+    </div>
+    <div class="hdr-actions">
+      <a class="btn" href="index.html">← Hub</a>
+      <a class="btn primary" href="quintal-completo.html" target="_blank">🧊 3D Tela Cheia</a>
+    </div>
+  </div>
+  <nav class="tabs" id="mainTabs">
+    <button class="active" data-tab="visao">🏠 Visão Geral & Sol</button>
+    <button data-tab="horta">🌱 Guia da Horta (Desenhos)</button>
+    <button data-tab="modelo3d">🧊 3D Interativo</button>
+    <button data-tab="galinheiro">🐔 Galinheiro (v1 / v2)</button>
+    <button data-tab="custos">💰 Custos & Checklist</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ==================== ABA 1: VISÃO GERAL & SOL ==================== -->
+  <div id="tab-visao" class="tab-panel active">
+    <div class="kpis">
+      <div class="kpi"><div class="lbl">Horta Principal</div><div class="val">12 m² (4×)</div><div class="hint">Muro tijolo · ~6–7h sol manhã</div></div>
+      <div class="kpi"><div class="lbl">Horta Complementar</div><div class="val">~2,1 m²</div><div class="hint">Frente mangueira · sol tarde</div></div>
+      <div class="kpi"><div class="lbl">Área 1 (sob mangueira)</div><div class="val">Livre</div><div class="hint">Sombra total (&lt;1–2h) · sem plantio</div></div>
+      <div class="kpi"><div class="lbl">Horta Fase 1 (início)</div><div class="val">R$ 42 – 273</div><div class="hint">2 canteiros · colheita em 30–40d</div></div>
+      <div class="kpi"><div class="lbl">Galinheiro (v1 / v2)</div><div class="val">3 × 4 m</div><div class="hint">5 frangas (v1) → 8–10 (v2)</div></div>
+    </div>
+
+    <section>
+      <h2>☀️ Mapeamento Real do Sol (Fotos de 19/11/2026)</h2>
+      <p>As 6 fotos em <strong>06:30, 12:00 e 15:00</strong> definiram o mapa definitivo do quintal: a Área 1 (muro branco) fica na sombra o dia todo, a <strong>Horta Principal</strong> (muro de tijolo) pega sol da manhã e sombra fresca às 15h, e a faixa <strong>em frente à mangueira</strong> pega sol forte à tarde.</p>
+      <div class="grid-3">
+        <div class="photo-card">
+          <img src="fotos-sol-19-11/06h30-horta2.jpeg" alt="06h30 Horta Principal">
+          <div class="cap"><span class="badge b-ok">06:30 · Horta Principal</span> Sol direto já batendo no chão e no círculo de pedra.</div>
+        </div>
+        <div class="photo-card">
+          <img src="fotos-sol-19-11/12h00-horta2.jpeg" alt="12h00 Horta Principal">
+          <div class="cap"><span class="badge b-ok">12:00 · Horta Principal</span> Sol pleno em praticamente toda a área dos 4 canteiros.</div>
+        </div>
+        <div class="photo-card">
+          <img src="fotos-sol-19-11/15h00-horta2.jpeg" alt="15h00 Horta Principal">
+          <div class="cap"><span class="badge b-info">15:00 · Horta Principal</span> Sombra total do muro alto — protege alface e couve do calor extremo!</div>
+        </div>
+        <div class="photo-card">
+          <img src="fotos-sol-19-11/06h30-horta1-solario.jpeg" alt="06h30 Área 1 e Solário">
+          <div class="cap"><span class="badge b-no">06:30 · Área 1 & Solário</span> Sombra total do muro branco e árvores do vizinho.</div>
+        </div>
+        <div class="photo-card">
+          <img src="fotos-sol-19-11/12h00-horta1-solario.jpeg" alt="12h00 Área 1 e Solário">
+          <div class="cap"><span class="badge b-warn">12:00 · Área 1 vs Frente Mangueira</span> Área 1 na sombra da mangueira; sol forte no solário e na diagonal à frente.</div>
+        </div>
+        <div class="photo-card">
+          <img src="fotos-sol-19-11/15h00-horta1-solario.jpeg" alt="15h00 Área 1 e Solário">
+          <div class="cap"><span class="badge b-ok">15:00 · Solário & Compl.</span> Sol direto ainda firme na diagonal em frente à mangueira e no solário.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>📸 Referências do Quintal & Canil 1</h2>
+      <div class="grid-3">
+        <div class="photo-card"><img src="img/3d/etapa-4.png" alt="Render 3D Etapa 4"><div class="cap"><span class="badge b-info">3D Completo</span> Visão geral do galinheiro v2 + canteiros no quintal.</div></div>
+        <div class="photo-card"><img src="fotos-19-11/01.jpeg" alt="Canil 1 externo"><div class="cap"><span class="badge b-warn">Canil 1 (19/11)</span> Muro esquerdo 1,57–1,62 m acima da telha Eternit.</div></div>
+        <div class="photo-card"><img src="fotos-18-11/01.jpg" alt="Quintal geral"><div class="cap"><span class="badge b-ok">Solo Vivo</span> Terra fértil com minhocas em toda enxadada.</div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== ABA 2: GUIA DA HORTA ==================== -->
+  <div id="tab-horta" class="tab-panel">
+    <section>
+      <h2>🚀 Plano de Ação — Comece em 3 Dias (Fase 1)</h2>
+      <div class="tip"><strong>Regra de ouro do seu quintal:</strong> sua terra já é fértil e cheia de minhocas. <strong>Não</strong> faça calagem pesada, <strong>não</strong> revire o solo com violência e <strong>não</strong> gaste comprando sacos de terra preta.</div>
+      <ol>
+        <li><strong>Dia 1 (Marcação e Borda):</strong> Estique barbante marcando 2 canteiros de <code>0,80 × 2,80 m</code> na Horta Principal (corredor de <code>40 cm</code>). Suba borda de tijolo 8 furos (<code>25 cm</code> para folhosas; <code>30 cm</code> para raízes) ou comece com leira direta no chão para custo zero.</li>
+        <li><strong>Dia 2 (Solo + Cobertura):</strong> Afofe apenas os <code>20–25 cm</code> superficiais após chuva/rega. Complete com terra boa do quintal + 1 saco de esterco bovino curtido/composto e cubra com <strong>folhas secas da mangueira</strong>.</li>
+        <li><strong>Dia 3 (Plantio após 16:30):</strong> Canteiro 1 com <strong>mudas prontas</strong> (alface de verão, couve, acelga, cebolinha) e Canteiro 2 com <strong>sementes diretas</strong> (coentro, rúcula, salsa).</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>🎬 Construção do Canteiro — Passo a Passo Animado</h2>
+      <div class="diagram-box">
+        <svg id="svgCanteiro" viewBox="0 0 640 260" aria-label="Diagrama animado da construção do canteiro">
+          <!-- Fundo e solo base -->
+          <rect x="0" y="0" width="640" height="260" rx="10" fill="#e0f2fe"/>
+          <rect x="0" y="180" width="640" height="80" fill="#855e42"/>
+          <text x="16" y="244" font-size="11" fill="#fef3c7" font-weight="700">SOLO ORIGINAL VIVO (minhocas nos primeiros 25 cm — não revirar fundo!)</text>
+
+          <!-- Passo 0: Barbante e estacas -->
+          <g id="hc-p0">
+            <rect x="115" y="135" width="8" height="55" fill="#92400e"/>
+            <rect x="517" y="135" width="8" height="55" fill="#92400e"/>
+            <line x1="119" y1="145" x2="521" y2="145" stroke="#facc15" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <text x="320" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Largura máxima 0,80 m (alcança o centro sem pisar na terra)</text>
+          </g>
+
+          <!-- Passo 1: Borda de tijolos 25-30 cm -->
+          <g id="hc-p1" opacity="0.15">
+            <rect x="120" y="110" width="38" height="70" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.5"/>
+            <line x1="120" y1="145" x2="158" y2="145" stroke="#cbd5e1" stroke-width="2"/>
+            <rect x="482" y="110" width="38" height="70" fill="#b91c1c" stroke="#7f1d1d" stroke-width="1.5"/>
+            <line x1="482" y1="145" x2="520" y2="145" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="72" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">25–30 cm</text>
+            <line x1="106" y1="110" x2="106" y2="180" stroke="#7f1d1d" stroke-width="1.5"/>
+          </g>
+
+          <!-- Passo 2: Terra peneirada + composto + minhocas -->
+          <g id="hc-p2" opacity="0.1">
+            <rect x="158" y="120" width="324" height="60" fill="#5c3d28"/>
+            <circle cx="220" cy="152" r="3" fill="#f472b6"/><circle cx="310" cy="140" r="3" fill="#f472b6"/><circle cx="410" cy="158" r="3" fill="#f472b6"/>
+            <text x="320" y="154" text-anchor="middle" font-size="11.5" fill="#fde68a" font-weight="700">Terra do quintal afofada + composto/esterco curtido (2–5 L/m²)</text>
+          </g>
+
+          <!-- Passo 3: Cobertura morta (folhas secas) -->
+          <g id="hc-p3" opacity="0.1">
+            <rect x="158" y="113" width="324" height="8" rx="3" fill="#ca8a04"/>
+            <text x="320" y="103" text-anchor="middle" font-size="11" fill="#854d0e" font-weight="700">Cobertura morta: folhas secas da mangueira (segura umidade e alimenta minhocas)</text>
+          </g>
+
+          <!-- Passo 4: Mudas e estaca -->
+          <g id="hc-p4" opacity="0.1">
+            <g fill="#16a34a">
+              <circle cx="205" cy="96" r="14"/><circle cx="265" cy="96" r="14"/><circle cx="325" cy="96" r="14"/>
+            </g>
+            <rect x="395" y="42" width="5" height="80" fill="#a16207"/>
+            <path d="M397,112 Q415,85 397,58" fill="none" stroke="#15803d" stroke-width="3"/>
+            <circle cx="408" cy="74" r="5" fill="#dc2626"/><circle cx="388" cy="88" r="5" fill="#dc2626"/>
+            <text x="455" y="65" font-size="11" font-weight="700" fill="#166534">Tutor p/ tomate/pimentão</text>
+          </g>
+        </svg>
+        <div id="hc-desc" style="font-size:13px;font-weight:600;margin-top:8px;color:#0f172a">Passo 0: Esticar barbante marcando 0,80 × 2,80 m (corredor 40 cm).</div>
+        <div class="anim-ctrl" id="hc-btns">
+          <button class="active" onclick="setHortaStep(0)">0 · Marcação</button>
+          <button onclick="setHortaStep(1)">1 · Borda 25/30 cm</button>
+          <button onclick="setHortaStep(2)">2 · Solo + Adubo</button>
+          <button onclick="setHortaStep(3)">3 · Folhas Secas</button>
+          <button onclick="setHortaStep(4)">4 · Plantio</button>
+          <button onclick="toggleHortaAnim()" id="hc-play">▶ Animar</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🗺️ Planta Baixa Interativa dos Canteiros (clique para ver o detalhe)</h2>
+      <div class="grid-2" style="align-items:center">
+        <div class="diagram-box">
+          <svg viewBox="0 0 460 320" aria-label="Planta baixa do quintal com hortas">
+            <rect x="10" y="10" width="440" height="300" rx="8" fill="#d6c7a9" stroke="#64748b" stroke-width="2"/>
+            <!-- Galinheiro + Solário -->
+            <rect x="15" y="15" width="115" height="125" rx="4" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+            <text x="72" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Galinheiro</text>
+            <text x="72" y="90" text-anchor="middle" font-size="10" fill="#334155">3 × 4 m (solário)</text>
+
+            <!-- Área 1 descartada -->
+            <rect x="15" y="175" width="85" height="115" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-dasharray="5,4" style="cursor:pointer" onclick="showBed('area1')"/>
+            <text x="57" y="228" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">Área 1 (Livre)</text>
+            <text x="57" y="242" text-anchor="middle" font-size="9" fill="#64748b">Sombra total</text>
+
+            <!-- Mangueira -->
+            <circle cx="220" cy="245" r="46" fill="#166534" opacity=".28" stroke="#15803d" stroke-dasharray="4,3"/>
+            <circle cx="220" cy="245" r="12" fill="#78350f"/>
+            <text x="220" y="275" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">Mangueira</text>
+
+            <!-- Horta Complementar -->
+            <rect x="175" y="88" width="105" height="38" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="2" style="cursor:pointer" onclick="showBed('comp')"/>
+            <text x="227" y="111" text-anchor="middle" font-size="10.5" font-weight="800" fill="#451a03">Horta Compl.</text>
+
+            <!-- Horta Principal (4 canteiros) -->
+            <rect x="355" y="55" width="38" height="105" rx="3" fill="#22c55e" stroke="#14532d" stroke-width="1.5" style="cursor:pointer" onclick="showBed('c3')"/>
+            <text x="374" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="#052e16" transform="rotate(-90 374 112)">C3 · Raízes</text>
+
+            <rect x="403" y="55" width="38" height="105" rx="3" fill="#4ade80" stroke="#14532d" stroke-width="1.5" style="cursor:pointer" onclick="showBed('c1')"/>
+            <text x="422" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="#052e16" transform="rotate(-90 422 112)">C1 · Folhas</text>
+
+            <rect x="355" y="175" width="38" height="105" rx="3" fill="#22c55e" stroke="#14532d" stroke-width="1.5" style="cursor:pointer" onclick="showBed('c3')"/>
+            <text x="374" y="230" text-anchor="middle" font-size="10" font-weight="700" fill="#052e16" transform="rotate(-90 374 230)">C3B · Raízes</text>
+
+            <rect x="403" y="175" width="38" height="105" rx="3" fill="#4ade80" stroke="#14532d" stroke-width="1.5" style="cursor:pointer" onclick="showBed('c2')"/>
+            <text x="422" y="230" text-anchor="middle" font-size="10" font-weight="700" fill="#052e16" transform="rotate(-90 422 230)">C2 · Temperos</text>
+            <text x="447" y="170" text-anchor="middle" font-size="9" font-weight="700" fill="#7f1d1d" transform="rotate(-90 447 170)">MURO DE TIJOLO (sombra 15h)</text>
+          </svg>
+        </div>
+        <div id="bedDetail" class="kpi" style="background:#fff;padding:16px">
+          <div class="lbl">Clique em um canteiro no mapa ao lado</div>
+          <div class="val" style="font-size:16px;margin:6px 0">Canteiro 1 — Folhosas Rápidas (Fase 1)</div>
+          <p><strong>Medidas:</strong> 0,80 × 2,80 m · Borda 25 cm (junto ao muro de tijolo).</p>
+          <p><strong>Sol:</strong> ~6h manhã/meio-dia + sombra do muro às 15h.</p>
+          <p><strong>Culturas:</strong> 12 mudas de alface de verão (25×25 cm), 4 acelgas (40×30 cm) e linhas de rúcula nas pontas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>📋 Guia das 18 Culturas Selecionadas</h2>
+      <div class="filter-bar">
+        <button class="active" onclick="filterCrops('all',this)">Todas (18)</button>
+        <button onclick="filterCrops('muda',this)">🌱 Muda Pronta (12)</button>
+        <button onclick="filterCrops('semente',this)">🌾 Semente Direta (6)</button>
+        <button onclick="filterCrops('feira',this)">♻️ Rebrota da Feira</button>
+        <input type="text" id="cropSearch" placeholder="Buscar planta (ex: tomate, coentro)..." oninput="renderCrops()">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Planta</th><th>Como plantar</th><th>Espaçamento</th><th>Colheita</th><th>Onde vai</th><th>Dica prática (JP)</th></tr></thead>
+          <tbody id="cropBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>♻️ Ciclo Integrado: Galinheiro → Composteira → Horta & Pragas</h2>
+      <div class="grid-2">
+        <div class="diagram-box">
+          <svg viewBox="0 0 420 190" aria-label="Ciclo esterco e composteira">
+            <rect x="12" y="25" width="110" height="60" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+            <text x="67" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">1. Galinheiro</text>
+            <text x="67" y="66" text-anchor="middle" font-size="9.5" fill="#92400e">Esterco + maravalha</text>
+
+            <path d="M124,55 L154,55" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+            <rect x="156" y="20" width="120" height="70" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+            <text x="216" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">2. Curtimento</text>
+            <text x="216" y="57" text-anchor="middle" font-size="9" fill="#166534">3 partes folhas secas : 1 esterco</text>
+            <text x="216" y="71" text-anchor="middle" font-size="9" fill="#166534">30–60 dias (revirar 15/15d)</text>
+
+            <path d="M278,55 L308,55" stroke="#475569" stroke-width="2"/>
+            <rect x="310" y="25" width="98" height="60" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="359" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">3. Horta</text>
+            <text x="359" y="66" text-anchor="middle" font-size="9.5" fill="#0369a1">2–5 L/m² (+15d espera)</text>
+
+            <rect x="12" y="112" width="396" height="62" rx="8" fill="#fff" stroke="#cbd5e1"/>
+            <text x="24" y="132" font-size="11" font-weight="700" fill="#0f172a">Reaproveitamento da Feira (sem mito):</text>
+            <text x="24" y="148" font-size="10" fill="#166534">✓ Rebrota de verdade: cebolinha (raiz), coentro/salsa c/ raiz, manjericão (na água).</text>
+            <text x="24" y="163" font-size="10" fill="#991b1b">✗ Mito: tampa de cenoura/beterraba só dá folha (nunca forma raiz nova).</text>
+          </svg>
+        </div>
+        <div>
+          <h3>Controle Orgânico de Pragas (Embrapa)</h3>
+          <ul>
+            <li><strong>Calda de sabão neutro (pulgão/cochonilha):</strong> <code>30–50 g</code> sabão neutro derretido em 1 L de água morna, completar para 10 L.</li>
+            <li><strong>Óleo de Neem (mosca-branca/lagarta/ácaro):</strong> <code>5–10 ml/L</code> + gotas de sabão neutro.</li>
+            <li><strong>Regra de aplicação:</strong> sempre <strong>após 17:00</strong> (sol forte queima a folha) e mirando <strong>por baixo das folhas</strong>.</li>
+            <li><strong>Armadilha amarela:</strong> garrafa/placa amarela com óleo de cozinha perto do tomate/pimentão.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== ABA 3: 3D INTERATIVO ==================== -->
+  <div id="tab-modelo3d" class="tab-panel">
+    <div class="frame-wrap">
+      <div class="frame-bar">
+        <span style="font-size:13px;font-weight:700">🧊 Modelo 3D — Quintal 12×10 m (já sem Área 1 e com Horta Complementar)</span>
+        <div class="anim-ctrl">
+          <button class="active" onclick="load3D('geral',this)">Perspectiva</button>
+          <button onclick="load3D('horta2',this)">Horta Principal</button>
+          <button onclick="load3D('hortaComp',this)">Horta Compl.</button>
+          <button onclick="load3D('galinheiro',this)">Galinheiro</button>
+          <button onclick="load3D('planta',this)">Planta</button>
+        </div>
+      </div>
+      <iframe id="frame3d" class="embed" src="quintal-completo.html"></iframe>
+    </div>
+  </div>
+
+  <!-- ==================== ABA 4: GALINHEIRO ==================== -->
+  <div id="tab-galinheiro" class="tab-panel">
+    <div class="frame-wrap">
+      <div class="frame-bar">
+        <span style="font-size:13px;font-weight:700">🐔 Guias Completos do Galinheiro</span>
+        <div class="anim-ctrl">
+          <button class="active" onclick="loadGal('guia-montagem.html',this)">v2 · Projeto Completo</button>
+          <button onclick="loadGal('guia-montagem-v1.html',this)">v1 · Comece Já (PVC)</button>
+          <button onclick="loadGal('etapa-0.html',this)">Etapa 0 · Dia 1 Animado</button>
+        </div>
+      </div>
+      <iframe id="frameGal" class="embed" src="guia-montagem.html"></iframe>
+    </div>
+  </div>
+
+  <!-- ==================== ABA 5: CUSTOS & CHECKLIST ==================== -->
+  <div id="tab-custos" class="tab-panel">
+    <section>
+      <h2>💰 Checklist & Custos — Horta Fase 1 (Começar Agora)</h2>
+      <p>Progresso salvo automaticamente neste navegador. Marque o que já tiver em casa para zerar o custo:</p>
+      <div id="chk-f1"></div>
+      <div class="tip" style="margin-top:10px"><strong>Estimativa Fase 1:</strong> ~R$ 42–73 (sem tijolo / leira no chão) ou ~R$ 172–273 (com borda de tijolo nos 2 primeiros canteiros).</div>
+    </section>
+    <section>
+      <h2>🌱 Checklist — Horta Fase 2 (Raízes + Complementar)</h2>
+      <div id="chk-f2"></div>
+    </section>
+  </div>
+</main>
+
+<div id="lightbox" onclick="this.classList.remove('open')"><img id="lbImg" src="" alt=""></div>
+
+<script>
+// Abas principais
+document.querySelectorAll('#mainTabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#mainTabs button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Lightbox fotos
+document.querySelectorAll('.photo-card img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lbImg').src = img.src;
+    document.getElementById('lightbox').classList.add('open');
+  });
+});
+
+// Animação SVG construção do canteiro
+const HC_DESCS = [
+  'Passo 0: Esticar barbante marcando 0,80 × 2,80 m (deixar corredor de 40 cm).',
+  'Passo 1: Assentar borda de tijolo/bloco com 25 cm (folhosas) ou 30 cm (raízes).',
+  'Passo 2: Afofar de leve sem matar minhocas + misturar composto/esterco curtido.',
+  'Passo 3: Cobrir com folhas secas da mangueira (mulching) para reter umidade.',
+  'Passo 4: Plantar mudas/sementes no fim da tarde e tutorar tomate/pimentão.'
+];
+let hcStep = 0, hcTimer = null;
+function setHortaStep(n) {
+  hcStep = n;
+  for (let i = 0; i <= 4; i++) {
+    const el = document.getElementById('hc-p' + i);
+    if (el) el.setAttribute('opacity', i <= n ? '1' : '0.12');
+  }
+  document.getElementById('hc-desc').textContent = HC_DESCS[n];
+  document.querySelectorAll('#hc-btns button').forEach((b, idx) => {
+    if (idx <= 4) b.classList.toggle('active', idx === n);
+  });
+}
+function toggleHortaAnim() {
+  const btn = document.getElementById('hc-play');
+  if (hcTimer) { clearInterval(hcTimer); hcTimer = null; btn.textContent = '▶ Animar'; return; }
+  btn.textContent = '⏸ Pausar';
+  hcTimer = setInterval(() => setHortaStep((hcStep + 1) % 5), 1800);
+}
+
+// Planta baixa interativa
+const BEDS = {
+  c1: { t: 'Canteiro 1 — Folhosas Rápidas (Fase 1)', m: '0,80 × 2,80 m · Borda 25 cm · Junto ao muro de tijolo', s: '~6h sol manhã/meio-dia + sombra às 15h', c: '12 mudas de alface de verão (25×25 cm), 4 acelgas (40×30 cm) e rúcula nas bordas.' },
+  c2: { t: 'Canteiro 2 — Folhosas Contínuas & Temperos (Fase 1)', m: '0,80 × 2,80 m · Borda 25 cm · Junto ao muro de tijolo', s: '~6h sol manhã/meio-dia + sombra às 15h', c: '4 pés de couve-manteiga (50×45 cm), linhas de coentro, salsa e touceiras de cebolinha.' },
+  c3: { t: 'Canteiros 3 e 3B — Raízes (Fase 2)', m: '0,80 × 2,80 m · Borda 30 cm · Faixa mais afastada do muro', s: '~6–7h sol até ~14h', c: 'Cenoura Brasília/Alvorada (semente direta, terra bem peneirada) e beterraba.' },
+  comp: { t: 'Horta Complementar — Frutos de Sol Pleno (Fase 2)', m: '~0,85 × 2,50 m · Borda 25–30 cm · Frente da mangueira', s: 'Sol forte do meio-dia e tarde (confirmado 12h e 15h)', c: 'Tomate-cereja (tutorado), pimenta biquinho, pimentão, berinjela, vagem + manjericão na borda.' },
+  area1: { t: 'Área 1 — Livre / Apoio (Sem Plantio)', m: '2,0 × 3,0 m · Sob a mangueira / muro branco', s: 'Sombra total (< 1–2h de sol)', c: 'Não vale plantar. Deixar livre para passagem, carrinho de mão ou composteira na sombra.' }
+};
+function showBed(k) {
+  const b = BEDS[k];
+  document.getElementById('bedDetail').innerHTML = `<div class="lbl">Detalhe da área</div><div class="val" style="font-size:16px;margin:6px 0">${b.t}</div><p><strong>Medidas:</strong> ${b.m}</p><p><strong>Sol:</strong> ${b.s}</p><p><strong>O que vai:</strong> ${b.c}</p>`;
+}
+
+// Tabela de 18 culturas
+const CROPS = [
+  { n: 'Alface (verão)', t: 'muda', f: true, m: 'Muda pronta (4–5 folhas)', e: '25 × 25 cm', d: '50–70 dias', l: 'Principal (C1)', p: 'Usar BRS Leila, Mediterrânea, Babá de Verão ou Regina' },
+  { n: 'Couve-manteiga', t: 'muda', f: false, m: 'Muda ou broto lateral', e: '50 × 45 cm', d: '60–90 dias', l: 'Principal (C2)', p: 'Colha folhas de baixo; dura 1–2 anos' },
+  { n: 'Acelga', t: 'muda', f: true, m: 'Muda pronta', e: '40 × 30 cm', d: '60–70 dias', l: 'Principal (C1)', p: 'Tolera muito bem o calor de JP' },
+  { n: 'Rúcula', t: 'semente', f: false, m: 'Semente direta', e: '20 × 8 cm', d: '30–50 dias', l: 'Principal (C1)', p: 'Não gosta de transplante; colha folhas externas' },
+  { n: 'Coentro', t: 'semente', f: true, m: 'Semente direta', e: '15–20 × 5–10 cm', d: '30–40 dias', l: 'Principal (C2)', p: 'Quebre levemente a semente antes de semear' },
+  { n: 'Cebolinha', t: 'muda', f: true, m: 'Muda ou raiz da feira', e: '20 × 12 cm', d: '60–90 dias', l: 'Principal (C2)', p: 'Corte a 3 cm da base; rebrota da feira funciona 100%' },
+  { n: 'Salsa', t: 'semente', f: true, m: 'Semente direta ou muda', e: '20 × 15 cm', d: '70–90 dias', l: 'Principal (C2)', p: 'Deixar semente 12h de molho acelera germinação' },
+  { n: 'Cenoura', t: 'semente', f: false, m: 'Semente direta (nunca muda!)', e: '20–25 × 5–10 cm', d: '70–100 dias', l: 'Principal (C3)', p: 'Cultivar Brasília ou Alvorada; terra fofa sem pedras' },
+  { n: 'Beterraba', t: 'semente', f: false, m: 'Semente direta', e: '20–25 × 10 cm', d: '60–70 dias', l: 'Principal (C3)', p: 'Cada bolinha dá 2–3 brotos: deixe só 1' },
+  { n: 'Tomate-cereja', t: 'muda', f: true, m: 'Muda pronta (ou semente fruto)', e: '50 cm (tutorado)', d: '90–120 dias', l: 'Complementar', p: 'Mais resistente que tomate grande; amarrar em estaca' },
+  { n: 'Pimenta biquinho', t: 'muda', f: true, m: 'Muda pronta (ou semente fruto)', e: '50–60 cm', d: '90–120 dias', l: 'Complementar', p: 'Arbusto grande e produtivo por meses' },
+  { n: 'Pimentão', t: 'muda', f: false, m: 'Muda pronta', e: '50 × 45 cm', d: '90–120 dias', l: 'Complementar', p: 'Tutor simples p/ não tombar com peso dos frutos' },
+  { n: 'Berinjela', t: 'muda', f: false, m: 'Muda pronta', e: '60–80 cm', d: '100–120 dias', l: 'Complementar', p: '1 a 2 pés já atendem bem a família' },
+  { n: 'Vagem', t: 'semente', f: false, m: 'Semente direta', e: '50 × 15–20 cm', d: '60–90 dias', l: 'Complementar', p: 'Usar bambu/vara em X se for trepadeira' },
+  { n: 'Manjericão', t: 'muda', f: true, m: 'Muda ou ramo na água', e: '30–40 cm', d: '60–90 dias', l: 'Compl. (borda)', p: 'Podar flores p/ manter folhas saborosas' },
+  { n: 'Alecrim', t: 'muda', f: true, m: 'Muda pronta', e: '50 cm (ou vaso)', d: '90–120 dias', l: 'Borda seca / vaso', p: 'Odeia encharcamento; solo com areia grossa' },
+  { n: 'Orégano', t: 'muda', f: false, m: 'Muda pronta', e: '25 cm', d: '90 dias', l: 'Borda seca / vaso', p: 'Regar menos que folhosas' },
+  { n: 'Tomilho', t: 'muda', f: false, m: 'Muda pronta', e: '20–25 cm', d: '90–100 dias', l: 'Borda seca / vaso', p: 'Gosta de sol e drenagem rápida' }
+];
+let cropFilter = 'all';
+function filterCrops(f, btn) {
+  cropFilter = f;
+  document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCrops();
+}
+function renderCrops() {
+  const q = (document.getElementById('cropSearch').value || '').toLowerCase();
+  const rows = CROPS.filter(c => {
+    if (cropFilter === 'muda' && c.t !== 'muda') return false;
+    if (cropFilter === 'semente' && c.t !== 'semente') return false;
+    if (cropFilter === 'feira' && !c.f) return false;
+    if (q && !c.n.toLowerCase().includes(q) && !c.l.toLowerCase().includes(q)) return false;
+    return true;
+  }).map(c => `<tr><td><strong>${c.n}</strong></td><td>${c.m}</td><td>${c.e}</td><td>${c.d}</td><td>${c.l}</td><td>${c.p}</td></tr>`).join('');
+  document.getElementById('cropBody').innerHTML = rows || '<tr><td colspan="6">Nenhuma cultura encontrada.</td></tr>';
+}
+renderCrops();
+
+// Iframes 3D e Galinheiro
+function load3D(view, btn) {
+  document.getElementById('frame3d').src = 'quintal-completo.html?view=' + view;
+  btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function loadGal(url, btn) {
+  document.getElementById('frameGal').src = url;
+  btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// Checklist persistente
+const CHK_F1 = [
+  '~120 tijolos 8 furos + argamassa simples (ou R$ 0 se usar sobras / leira no chão)',
+  '1 saco de esterco bovino curtido ou composto orgânico (20–25 kg) — R$ 15–25',
+  'Mudas de bandeja: 12 alface verão + 4 couve + 4 acelga + cebolinha — R$ 15–30',
+  '3 envelopes de sementes: coentro, rúcula e salsa — R$ 12–18',
+  'Barbante + estacas de madeira para alinhar os 2 canteiros de 0,80 × 2,80 m',
+  'Folhas secas da mangueira juntadas para cobertura morta (R$ 0)'
+];
+const CHK_F2 = [
+  'Mais ~180 tijolos (borda 30 cm nos canteiros de raízes + Horta Complementar)',
+  'Sementes de Cenoura Brasília/Alvorada, Beterraba e Vagem',
+  'Mudas: 2 tomate-cereja, 1 pimenta biquinho, 2 pimentões, 1 berinjela, manjericão, alecrim, orégano, tomilho',
+  'Estacas/bambu para tutorar tomate-cereja, pimentão e vagem',
+  'Borrifador 1–2 L + sabão neutro / óleo de neem para prevenção de pragas'
+];
+function renderChk(list, elId, key) {
+  const saved = JSON.parse(localStorage.getItem(key) || '{}');
+  const el = document.getElementById(elId);
+  el.innerHTML = list.map((txt, i) => `
+    <label class="chk-item ${saved[i] ? 'done' : ''}">
+      <input type="checkbox" ${saved[i] ? 'checked' : ''} onchange="toggleChk('${key}',${i},this)">
+      <span>${txt}</span>
+    </label>
+  `).join('');
+}
+function toggleChk(key, i, cb) {
+  const saved = JSON.parse(localStorage.getItem(key) || '{}');
+  saved[i] = cb.checked;
+  localStorage.setItem(key, JSON.stringify(saved));
+  cb.parentElement.classList.toggle('done', cb.checked);
+}
+renderChk(CHK_F1, 'chk-f1', 'pq_chk_f1');
+renderChk(CHK_F2, 'chk-f2', 'pq_chk_f2');
+</script>
+</body>
+</html>

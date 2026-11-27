@@ -3,580 +3,2525 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guia Visual Completo de Construção + Ferramentas &amp; Materiais — Galinheiro 3×4 m</title>
+<title>Galinheiro v2 · passo a passo</title>
 <style>
-  :root{--bg:#f8fafc;--card:#ffffff;--tx:#0f172a;--mut:#475569;--bd:#e2e8f0;--acc:#15803d;--acc2:#b45309;--blue:#0369a1}
+  :root{
+    --bg:#f8fafc;
+    --card:#ffffff;
+    --tx:#0f172a;
+    --mut:#475569;
+    --bd:#e2e8f0;
+    --acc:#15803d;
+    --acc-bg:#f0fdf4;
+    --acc-bd:#bbf7d0;
+    --acc2:#b45309;
+    --warn-bg:#fffbeb;
+    --warn-bd:#fde68a;
+    --blue:#0369a1;
+    --blue-bg:#f0f9ff;
+    --blue-bd:#bae6fd;
+  }
   *{box-sizing:border-box}
-  body{margin:0;font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
-  header{background:#0f172a;color:#fff;padding:20px 24px;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px rgba(15,23,42,.18)}
-  .wrap{max-width:1120px;margin:0 auto}
-  .top-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-  h1{font-size:20px;margin:0;letter-spacing:-.02em}
-  .sub{color:#94a3b8;font-size:13px;margin-top:2px}
-  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;transition:.15s}
-  .btn:hover{background:rgba(255,255,255,.2)}
-  .btn.primary{background:#22c55e;border-color:#22c55e;color:#052e16}
-  .btn.primary:hover{background:#4ade80}
-  .btn.dark{background:#0f172a;color:#fff;border-color:#0f172a;font-size:12px;padding:6px 11px}
-  .btn.dark:hover{background:#1e293b}
-  nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-  nav a{color:#cbd5e1;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.07)}
-  nav a:hover{background:rgba(255,255,255,.16);color:#fff}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    background:var(--bg);
+    color:var(--tx);
+    padding-bottom:84px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 
-  main{padding:24px 16px 64px}
-  section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:22px 24px;margin-bottom:22px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
-  h2{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  h3{font-size:14.5px;margin:14px 0 8px;color:#0f172a}
-  .badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:999px;background:#dcfce7;color:#166534}
-  .badge.warn{background:#fef3c7;color:#92400e}
-  .badge.blue{background:#e0f2fe;color:#075985}
-  .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start;margin-top:14px}
-  @media(max-width:860px){.grid2{grid-template-columns:1fr}}
+  /* Topo compacto */
+  header.hero{
+    background:#0f172a;
+    color:#fff;
+    padding:20px 0 22px;
+  }
+  header.hero h1{
+    margin:0 0 8px;
+    font-size:clamp(24px,5vw,32px);
+    line-height:1.2;
+    letter-spacing:-0.02em;
+  }
+  header.hero .lead{
+    margin:0 0 14px;
+    color:#cbd5e1;
+    font-size:16px;
+    line-height:1.5;
+  }
+  .hero-img-wrap{
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid #334155;
+    background:#1e293b;
+    margin-bottom:12px;
+  }
+  .hero-img-wrap img{
+    width:100%;
+    height:auto;
+    max-height:220px;
+    aspect-ratio:16/9;
+    object-fit:cover;
+    display:block;
+    cursor:zoom-in;
+  }
+  .stats-line{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.16);
+    border-radius:10px;
+    padding:9px 12px;
+    font-size:16px;
+    font-weight:700;
+    color:#4ade80;
+    text-align:center;
+    margin-bottom:10px;
+  }
+  .hero-warn{
+    background:#fffbeb;
+    color:#78350f;
+    border-left:4px solid #f59e0b;
+    border-radius:8px;
+    padding:9px 12px;
+    font-size:16px;
+    font-weight:600;
+  }
 
-  /* Cards de mini-passos visuais */
-  .mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0 18px}
-  .mini-card{background:#f8fafc;border:1px solid var(--bd);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-  .mini-card img{width:100%;height:155px;object-fit:cover;cursor:zoom-in;display:block;background:#fff}
-  .mini-card .cap{padding:9px 11px;font-size:12.5px;line-height:1.45}
-  .mini-card .num{display:inline-block;background:#0f172a;color:#fff;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-right:5px}
+  main{padding:20px 0 36px}
 
-  /* Galeria de ferramentas */
-  .tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px}
-  .tool-card{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px;text-align:center;display:flex;flex-direction:column;gap:6px;transition:.15s}
-  .tool-card:hover{border-color:#94a3b8;box-shadow:0 4px 12px rgba(15,23,42,.06)}
-  .tool-card img{width:100%;height:120px;object-fit:contain;cursor:zoom-in;background:#fff;border-radius:6px}
-  .tool-card .tname{font-size:12.5px;font-weight:700;color:#0f172a;line-height:1.3}
-  .tool-card .tuse{font-size:11px;color:var(--mut);line-height:1.35}
+  /* Índice das 8 etapas */
+  .toc{
+    background:var(--card);
+    border:1px solid var(--bd);
+    border-radius:14px;
+    padding:16px;
+    margin-bottom:28px;
+    box-shadow:0 2px 10px rgba(15,23,42,0.04);
+  }
+  .toc h2{
+    margin:0 0 12px;
+    font-size:19px;
+  }
+  .toc-list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .toc-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 12px;
+    border:1px solid var(--bd);
+    border-radius:10px;
+    text-decoration:none;
+    color:var(--tx);
+    background:#f8fafc;
+    transition:border-color 0.15s,background 0.15s;
+  }
+  .toc-item:hover{
+    border-color:var(--acc);
+    background:var(--acc-bg);
+  }
+  .toc-title{font-weight:700;font-size:16px}
+  .toc-meta{
+    font-size:15px;
+    color:var(--mut);
+    white-space:nowrap;
+  }
+  @media(max-width:520px){
+    .toc-item{flex-direction:column;align-items:flex-start;gap:2px}
+    .toc-meta{white-space:normal}
+  }
 
-  /* Resultado 3D por etapa */
-  .res3d-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:16px}
-  .res3d{background:#0f172a;color:#f8fafc;border-radius:12px;overflow:hidden;border:1px solid #334155}
-  .res3d img{width:100%;height:230px;object-fit:cover;display:block;cursor:zoom-in}
-  .res3d .bar{padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .res3d .bar span{font-size:12.5px;font-weight:600}
-  .res3d .bar a{background:#22c55e;color:#052e16;text-decoration:none;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:6px;white-space:nowrap}
-  .res3d .bar a:hover{background:#4ade80}
+  /* Cabeçalho de etapa */
+  .stage{margin-bottom:40px}
+  .stage-head{
+    margin:0 0 16px;
+    padding:16px 18px;
+    background:#0f172a;
+    color:#fff;
+    border-radius:14px;
+    scroll-margin-top:14px;
+  }
+  .stage-head h2{
+    margin:0 0 4px;
+    font-size:21px;
+    line-height:1.25;
+  }
+  .stage-dur{
+    font-size:16px;
+    color:#cbd5e1;
+  }
+  .stage-warn{
+    margin-top:10px;
+    padding:10px 12px;
+    border-radius:8px;
+    background:var(--warn-bg);
+    color:#78350f;
+    border-left:4px solid var(--acc2);
+    font-size:16px;
+    font-weight:600;
+  }
 
-  .diagram-box{background:#f1f5f9;border:1px solid var(--bd);border-radius:12px;padding:12px;text-align:center}
-  .diagram-box svg{width:100%;height:auto;max-height:310px;display:block;margin:0 auto}
-  .anim-ctrl{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:10px;font-size:12px;color:var(--mut);flex-wrap:wrap}
-  .anim-ctrl button{padding:5px 10px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer;font-size:12px;font-weight:600;color:var(--tx)}
-  .anim-ctrl button.on{background:#0f172a;color:#fff;border-color:#0f172a}
+  /* Card de passo */
+  .step-card{
+    background:var(--card);
+    border:1px solid var(--bd);
+    border-radius:16px;
+    padding:18px 18px;
+    margin-bottom:20px;
+    box-shadow:0 2px 12px rgba(15,23,42,0.04);
+    transition:opacity 0.2s,border-color 0.2s;
+    scroll-margin-top:12px;
+  }
+  .step-card.done{
+    border-color:var(--acc-bd);
+    background:#fafdfb;
+  }
+  .step-card.done .step-body{
+    opacity:0.68;
+  }
+  .step-top{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    margin-bottom:12px;
+  }
+  .step-num{
+    flex:0 0 auto;
+    min-width:44px;
+    height:44px;
+    padding:0 10px;
+    border-radius:12px;
+    background:#0f172a;
+    color:#fff;
+    font-size:21px;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .step-card.done .step-num{
+    background:var(--acc);
+  }
+  .step-title{
+    margin:3px 0 0;
+    font-size:20px;
+    line-height:1.3;
+    font-weight:800;
+    color:var(--tx);
+  }
 
-  ol.steps{margin:0;padding-left:20px}
-  ol.steps li{margin-bottom:10px}
-  ol.steps li b{color:#0f172a}
-  .tip{background:#f0fdf4;border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px;margin:12px 0;color:#14532d}
-  .alert{background:#fffbeb;border-left:4px solid var(--acc2);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13px;margin:12px 0;color:#78350f}
+  .step-media{margin-bottom:12px}
+  .step-media img.main-img{
+    width:100%;
+    height:auto;
+    aspect-ratio:16/9;
+    object-fit:cover;
+    display:block;
+    border-radius:12px;
+    border:1px solid var(--bd);
+    background:#e2e8f0;
+    cursor:zoom-in;
+  }
+  @media(max-width:640px){
+    .step-card{
+      padding:16px 14px;
+      border-radius:14px;
+    }
+    .step-media img.main-img{
+      width:100vw;
+      max-width:none;
+      margin-left:calc(50% - 50vw);
+      border-radius:0;
+      border-left:0;
+      border-right:0;
+    }
+  }
+  .media-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:6px;
+    gap:8px;
+  }
+  .zoom-hint{
+    font-size:14px;
+    color:var(--mut);
+  }
+  .link-3d{
+    font-size:15px;
+    font-weight:600;
+    color:var(--blue);
+    text-decoration:none;
+    padding:4px 8px;
+    border-radius:6px;
+    white-space:nowrap;
+  }
+  .link-3d:hover{background:var(--blue-bg);text-decoration:underline}
 
-  .photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
-  figure{margin:0;background:#f8fafc;border:1px solid var(--bd);border-radius:10px;overflow:hidden}
-  figure img{width:100%;height:165px;object-fit:cover;display:block;cursor:zoom-in}
-  figcaption{padding:8px 10px;font-size:11.5px;color:var(--mut)}
+  .medida-box{
+    background:var(--blue-bg);
+    border:2px solid var(--blue-bd);
+    border-radius:12px;
+    padding:12px 14px;
+    margin-bottom:14px;
+  }
+  .medida-box .step-label{color:var(--blue)}
+  .medida-box p{
+    margin:0;
+    font-size:18px;
+    line-height:1.45;
+    color:var(--tx);
+  }
 
-  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
-  th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}
-  th{background:#f1f5f9;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
-  tr:hover td{background:#f8fafc}
-  .chk{width:18px;height:18px;accent-color:var(--acc);cursor:pointer}
-  .mat-thumb{width:64px;height:64px;object-fit:contain;border-radius:8px;border:1px solid var(--bd);background:#fff;cursor:zoom-in;display:block}
+  .step-block{margin-bottom:12px}
+  .step-label{
+    display:block;
+    font-size:14px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--mut);
+    margin-bottom:4px;
+  }
+  .step-block p{margin:0}
+  .step-block ol{
+    margin:0;
+    padding-left:22px;
+  }
+  .step-block ol li{margin-bottom:6px}
+  .step-block ol li:last-child{margin-bottom:0}
 
-  /* Lightbox */
-  #lb{position:fixed;inset:0;background:rgba(15,23,42,.88);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;cursor:zoom-out}
+  .pronto-box{
+    background:var(--acc-bg);
+    border:1px solid var(--acc-bd);
+    border-radius:10px;
+    padding:10px 14px;
+    margin-bottom:12px;
+    color:#14532d;
+  }
+  .pronto-box .step-label{color:var(--acc)}
+  .pronto-box p{margin:0}
+
+  .use-line{
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+    padding:8px 12px;
+    background:#f8fafc;
+    border:1px solid var(--bd);
+    border-radius:10px;
+    margin-bottom:12px;
+    font-size:16px;
+    color:var(--mut);
+    line-height:1.45;
+  }
+  .use-line b{color:var(--tx)}
+
+  .tip-box{
+    background:var(--warn-bg);
+    border-left:4px solid var(--acc2);
+    border-radius:0 10px 10px 0;
+    padding:12px 14px;
+    margin-bottom:12px;
+    color:#78350f;
+  }
+  .tip-box .step-label{color:var(--acc2)}
+  .tip-box p{margin:0}
+  .tip-box a{
+    color:#92400e;
+    font-weight:700;
+  }
+  .tip-photos{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+    gap:10px;
+    margin-top:10px;
+  }
+  .tip-photos figure{
+    margin:0;
+    background:#fff;
+    border:1px solid var(--warn-bd);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .tip-photos img{
+    width:100%;
+    height:115px;
+    object-fit:cover;
+    display:block;
+    cursor:zoom-in;
+  }
+  .tip-photos figcaption{
+    padding:6px 8px;
+    font-size:14px;
+    color:var(--tx);
+    line-height:1.35;
+  }
+
+  .step-done-row{
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px solid var(--bd);
+  }
+  .chk-label{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-weight:700;
+    font-size:16px;
+    cursor:pointer;
+    user-select:none;
+    padding:6px 10px 6px 0;
+  }
+  .chk-label input{
+    width:24px;
+    height:24px;
+    accent-color:var(--acc);
+    cursor:pointer;
+  }
+
+  /* Recolhíveis no fim */
+  .extras{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-top:32px;
+  }
+  details.extra-box{
+    background:var(--card);
+    border:1px solid var(--bd);
+    border-radius:14px;
+    padding:16px 18px;
+    box-shadow:0 2px 10px rgba(15,23,42,0.03);
+  }
+  details.extra-box summary{
+    font-size:18px;
+    font-weight:800;
+    cursor:pointer;
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  details.extra-box summary::-webkit-details-marker{display:none}
+  details.extra-box summary::after{
+    content:'+';
+    font-size:22px;
+    color:var(--mut);
+    font-weight:700;
+  }
+  details.extra-box[open] summary::after{content:'−'}
+  .extra-content{
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px solid var(--bd);
+  }
+  .extra-content h3{
+    margin:18px 0 8px;
+    font-size:17px;
+    color:var(--tx);
+  }
+  .extra-content h3:first-child{margin-top:0}
+
+  .buy-list, .clean-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  .buy-list li, .clean-list li{
+    border-bottom:1px solid var(--bd);
+    padding:10px 0;
+    font-size:16px;
+    line-height:1.5;
+  }
+  .buy-list li:last-child, .clean-list li:last-child{border-bottom:none}
+  .buy-item{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    cursor:pointer;
+  }
+  .buy-item input{
+    width:22px;
+    height:22px;
+    margin-top:2px;
+    flex:0 0 auto;
+    accent-color:var(--acc);
+    cursor:pointer;
+  }
+  .buy-item.checked span{
+    text-decoration:line-through;
+    color:var(--mut);
+  }
+
+  /* Barra fixa no rodapé (celular e acesso rápido) */
+  .bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:50;
+    background:#0f172a;
+    color:#fff;
+    border-top:1px solid #334155;
+    padding:8px 12px;
+    box-shadow:0 -4px 18px rgba(15,23,42,0.22);
+  }
+  .bottom-nav-inner{
+    max-width:760px;
+    margin:0 auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+  }
+  .nav-pager{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .nav-btn{
+    background:#1e293b;
+    color:#fff;
+    border:1px solid #475569;
+    border-radius:10px;
+    padding:8px 12px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    min-height:42px;
+  }
+  .nav-btn:hover{background:#334155}
+  .nav-btn:disabled{opacity:0.4;cursor:default}
+  .nav-pos{
+    font-size:16px;
+    font-weight:800;
+    color:#4ade80;
+    min-width:96px;
+    text-align:center;
+  }
+  .nav-stages-btn{
+    background:#22c55e;
+    color:#052e16;
+    border:none;
+    border-radius:10px;
+    padding:8px 14px;
+    font-size:16px;
+    font-weight:800;
+    cursor:pointer;
+    min-height:42px;
+  }
+
+  .stage-drawer{
+    position:fixed;
+    bottom:64px;
+    left:12px;
+    right:12px;
+    max-width:736px;
+    margin:0 auto;
+    background:#fff;
+    color:var(--tx);
+    border:1px solid var(--bd);
+    border-radius:14px;
+    padding:12px;
+    box-shadow:0 12px 32px rgba(15,23,42,0.28);
+    z-index:60;
+    display:none;
+    max-height:65vh;
+    overflow-y:auto;
+  }
+  .stage-drawer.open{display:block}
+  .stage-drawer a{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    padding:10px 12px;
+    border-radius:8px;
+    text-decoration:none;
+    color:var(--tx);
+    font-weight:700;
+    font-size:16px;
+    border-bottom:1px solid var(--bd);
+  }
+  .stage-drawer a:last-child{border-bottom:none}
+  .stage-drawer a span.d-meta{font-weight:400;color:var(--mut);font-size:15px}
+
+  /* Lightbox com zoom por pinça */
+  #lb{
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,0.94);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:12px;
+    z-index:100;
+    padding:16px;
+    touch-action:pinch-zoom pan-x pan-y;
+    overflow:auto;
+  }
   #lb.open{display:flex}
-  #lb img{max-width:94vw;max-height:86vh;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-  #lb-cap{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:#f8fafc;background:rgba(15,23,42,.85);padding:6px 14px;border-radius:999px;font-size:13px;max-width:90vw;text-align:center}
-
-  @keyframes pulseArrow{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(5px);opacity:.55}}
-  @keyframes airFlow{0%{stroke-dashoffset:24}100%{stroke-dashoffset:0}}
-  .flow{stroke-dasharray:6 6;animation:airFlow 1.1s linear infinite}
-  .screw-anim{animation:pulseArrow 1.5s ease-in-out infinite}
-  @media print{header,.anim-ctrl,#lb{display:none!important}section{break-inside:avoid;box-shadow:none}}
+  #lb-close{
+    position:fixed;
+    top:14px;
+    right:14px;
+    z-index:102;
+    background:#fff;
+    color:#0f172a;
+    border:none;
+    border-radius:999px;
+    padding:8px 14px;
+    font-size:16px;
+    font-weight:800;
+    cursor:pointer;
+  }
+  #lb img{
+    max-width:98vw;
+    max-height:80vh;
+    border-radius:8px;
+    background:#fff;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    touch-action:pinch-zoom pan-x pan-y;
+  }
+  #lb-cap{
+    color:#f8fafc;
+    font-size:16px;
+    text-align:center;
+    max-width:92vw;
+  }
 </style>
 </head>
 <body>
-<header>
+
+<header class="hero">
   <div class="wrap">
-    <div class="top-row">
-      <div>
-        <h1>Guia Visual Completo + Ferramentas, Materiais &amp; 3D por Etapa</h1>
-        <div class="sub">Quintal 12 × 10 m · Galinheiro 3,00 × 4,00 m (sem L) · Clique em qualquer imagem para ampliar</div>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="btn primary" href="quintal-completo.html">🧊 Abrir 3D Interativo</a>
-        <button class="btn" onclick="window.print()">🖨️ Imprimir Guia</button>
-      </div>
+    <h1>Galinheiro v2 · passo a passo</h1>
+    <p class="lead">
+      Cobrir os canis e a faixa lateral com 4 telhas (usando apenas 3 barrotes novos + suas madeiras), fechar o solário ampliado (2,50 m de terra + 1,00 m de patamar = 10,15 m²) com mureta e tela, e preparar o interior para 8 a 12 poedeiras.
+    </p>
+    <div class="hero-img-wrap">
+      <img src="img/passos-v2/geral.webp?v=2611c" alt="Visão geral em 3D da obra completa do Galinheiro v2 com telhado de 4 telhas, faixa lateral e solário">
     </div>
-    <nav>
-      <a href="#fases">🐣 Obra em 3 Fases (35 dias)</a>
-      <a href="#ferramentas">🧰 Ferramentas &amp; EPIs</a>
-      <a href="#materiais">📦 Materiais (Lista Enxuta)</a>
-      <a href="#oficina">🛠️ Oficina do Iniciante</a>
-      <a href="#etapa0">0. Limpeza &amp; Cal</a>
-      <a href="#etapa1">1. Telhado (1A + 1B)</a>
-      <a href="#etapa2">2. Solário (2A + 2B)</a>
-      <a href="#etapa3">3. Interior &amp; Patamar</a>
-      <a href="#etapa4">4. Aves &amp; Obra Final</a>
-    </nav>
+    <div class="stats-line">45 passos · ~5 fins de semana · 7 etapas</div>
+    <div class="hero-warn">⚠️ Antes de comprar: leve foto da etiqueta das suas telhas para conferir o perfil na loja.</div>
   </div>
 </header>
 
 <main class="wrap">
 
-<!-- CRONOGRAMA EM 3 FASES PARA PINTINHAS DE 35 DIAS -->
-<section id="fases">
-  <h2><span class="badge">Obra por Etapas</span> Como montar em 3 fases para já receber pintinhas de 35 dias</h2>
-  <p style="font-size:13px;color:var(--mut);margin-top:4px">Você não precisa construir tudo de uma vez antes de trazer as pintinhas. Fazendo na ordem abaixo, elas já chegam 100% protegidas contra timbú, rato e chuva na <b>Fase 1</b>:</p>
-  <div class="mini-grid" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-bottom:4px">
-    <div class="mini-card" style="padding:14px;background:#f0fdf4;border-color:#bbf7d0">
-      <div style="font-weight:700;font-size:13.5px;color:#166534;margin-bottom:6px">🐣 Fase 1 · Entrada Imediata (35 dias)</div>
-      <div style="font-size:12.5px;line-height:1.5">
-        Fazer <b>Etapa 0</b> (limpeza, tirar madeiras velhas, tampar buracos das muretas e caiar) + <b>Etapa 1</b> (subir/parafusar telhado + tela `1/2"` nos vãos altos contra timbú) + <b>telar a grade do Canil 1</b> (`1/2"` + saco de ráfia embaixo) + maravalha grossa, água e ração dentro do Canil 1.
-      </div>
+  <nav class="toc" aria-label="Índice das etapas">
+    <h2>Etapas da obra</h2>
+    <div class="toc-list">
+      <a class="toc-item" href="#etapa-1">
+        <span class="toc-title">Etapa 1 · Faixa lateral</span>
+        <span class="toc-meta">5 passos · dia 1 + 3 dias de cura</span>
+      </a>
+      <a class="toc-item" href="#etapa-2">
+        <span class="toc-title">Etapa 2 · Limpeza dos canis</span>
+        <span class="toc-meta">3 passos · dia 1–2 (junto com a cura)</span>
+      </a>
+      <a class="toc-item" href="#etapa-3">
+        <span class="toc-title">Etapa 3 · Telhado</span>
+        <span class="toc-meta">19 passos · semana seca, ~2 fins de semana</span>
+      </a>
+      <a class="toc-item" href="#etapa-4">
+        <span class="toc-title">Etapa 4 · Cal</span>
+        <span class="toc-meta">2 passos · 2 dias</span>
+      </a>
+      <a class="toc-item" href="#etapa-5">
+        <span class="toc-title">Etapa 5 · Solário</span>
+        <span class="toc-meta">9 passos · ~2 fins de semana</span>
+      </a>
+      <a class="toc-item" href="#etapa-6">
+        <span class="toc-title">Etapa 6 · Interior</span>
+        <span class="toc-meta">4 passos · 1 dia</span>
+      </a>
+      <a class="toc-item" href="#etapa-7">
+        <span class="toc-title">Etapa 7 · Aves e rotina</span>
+        <span class="toc-meta">3 passos · dia da soltura e diário</span>
+      </a>
     </div>
-    <div class="mini-card" style="padding:14px;background:#eff6ff;border-color:#bfdbfe">
-      <div style="font-weight:700;font-size:13.5px;color:#1e40af;margin-bottom:6px">🌿 Fase 2 · Liberar Solário (50–70 dias)</div>
-      <div style="font-size:12.5px;line-height:1.5">
-        Quando estiverem maiores e precisando de sol: fazer <b>Etapa 2</b> (mureta de 1 fiada com dreno, socar as `5` estacas, sarrafos de topo e de base sobre a mureta, porta e tela hexagonal `1"`). Passar comedouro/bebedouro para o patamar.
-      </div>
-    </div>
-    <div class="mini-card" style="padding:14px;background:#fffbeb;border-color:#fde68a">
-      <div style="font-weight:700;font-size:13.5px;color:#92400e;margin-bottom:6px">🥚 Fase 3 · Poleiros &amp; Ninhos (90–105 dias)</div>
-      <div style="font-size:12.5px;line-height:1.5">
-        Antes da 1ª postura (~135 dias: franga de 30 dias + ~3,5 meses): fazer <b>Etapa 3</b> (subir os 2 poleiros do Canil 1 para `45 cm`, organizar cerâmicas à direita do Canil 2 e montar os 3 ninhos de balde de 20 L à esquerda — 2 embaixo a `15 cm` e 1 em cima sobre tábua, com tábua inclinada por cima — com ovo falso).
-      </div>
-    </div>
-  </div>
-</section>
+  </nav>
 
-<!-- FERRAMENTAS E EPIS COM FOTOS -->
-<section id="ferramentas">
-  <h2><span class="badge blue">Kit Econômico</span> Ferramentas: o que realmente precisa vs o que improvisar de graça (R$ 0)</h2>
-  <div class="tip">
-    <b>A mureta é só 1 fiada (6 m), então dá para improvisar quase tudo:</b> <s>esquadro</s> (use uma <b>cerâmica inteira</b> do Canil 2 a 90°), <s>prumo</s> (amarre uma <b>pedra ou parafuso pesado num barbante</b>), <s>linha de pedreiro</s> (use <b>barbante comum</b> bem esticado), <s>nível de bolha</s> (use <b>app de nível no celular</b>) e <s>masseira</s> (misture no <b>carrinho de mão</b> ou no próprio patamar). <b>Vale comprar ou pegar emprestado:</b> <b>colher de pedreiro</b> (assentar os tijolos) e <b>cavadeira articulada</b> (buraco de `50 cm` para estaca na enxada é muito mais difícil).
-  </div>
-  <p style="font-size:13px;color:var(--mut);margin-top:4px">Abaixo estão todas as ferramentas (com indicação de <b>comprar/emprestar</b> ou <b>improvisar grátis</b>). Clique na foto para ampliar.</p>
-  <div class="tool-grid">
-    <div class="tool-card"><img src="img/ferramentas/furadeira.jpg" alt="Furadeira"><div class="tname">1. Furadeira</div><div class="tuse"><b>Essencial:</b> furar telhas, madeiras e muro</div></div>
-    <div class="tool-card"><img src="img/ferramentas/broca-madeira.jpg" alt="Broca 7,5 mm madeira"><div class="tname">2. Broca 7,5 mm (19/64") madeira</div><div class="tuse"><b>Comprar:</b> furo no caibro/terça para o parafuso da telha (a telha se fura com a de 10 mm)</div></div>
-    <div class="tool-card"><img src="img/ferramentas/brocas-videa.jpg" alt="Brocas vídea 8 e 10 mm"><div class="tname">3. Broca Vídea 8/10 mm</div><div class="tuse"><b>Comprar (~R$ 10):</b> furar muro (buchas) e a <b>telha com a de 10 mm, sem impacto</b></div></div>
-    <div class="tool-card"><img src="img/ferramentas/serrote.jpg" alt="Serrote"><div class="tname">4. Serrote</div><div class="tuse"><b>Essencial:</b> cortar caibros e sarrafos</div></div>
-    <div class="tool-card"><img src="img/ferramentas/trena.jpg" alt="Trena"><div class="tname">5. Trena (5 m)</div><div class="tuse"><b>Essencial:</b> medir alturas e vãos</div></div>
-    <div class="tool-card"><img src="img/ferramentas/chave-martelo.jpg" alt="Chave de boca e martelo"><div class="tname">6. Chave + Martelo</div><div class="tuse"><b>Essencial:</b> apertar parafuso da telha e pregar grampos</div></div>
-    <div class="tool-card"><img src="img/ferramentas/alicate-torques.jpg" alt="Alicate e torquês"><div class="tname">7. Alicate</div><div class="tuse"><b>Essencial:</b> cortar e torcer arames</div></div>
-    <div class="tool-card"><img src="img/ferramentas/enxada.jpg" alt="Enxada"><div class="tname">8. Enxada (ou pá)</div><div class="tuse">Abrir a vala da mureta e misturar massa</div></div>
-    <div class="tool-card"><img src="img/ferramentas/cavadeira.jpg" alt="Cavadeira articulada"><div class="tname">8b. Cavadeira</div><div class="tuse"><b>Emprestar/comprar:</b> os 5 buracos de 50 cm das estacas</div></div>
-    <div class="tool-card"><img src="img/ferramentas/colher-pedreiro.jpg" alt="Colher de pedreiro"><div class="tname">8c. Colher de pedreiro</div><div class="tuse"><b>Comprar:</b> assentar a fiada da mureta</div></div>
-    <div class="tool-card"><img src="img/ferramentas/balde-18l.jpg" alt="Balde 18L"><div class="tname">9. Balde comum</div><div class="tuse"><b>Já tem em casa:</b> medir 2 areia : 1 cimento</div></div>
-    <div class="tool-card"><img src="img/ferramentas/luvas.jpg" alt="Luvas de proteção"><div class="tname">10. Luvas</div><div class="tuse">Proteger mãos com tela e cimento</div></div>
-    <div class="tool-card"><img src="img/ferramentas/mascara-pff2.jpg" alt="Máscara PFF2"><div class="tname">11. Máscara PFF2</div><div class="tuse"><b>Obrigatória:</b> cal, cimento e serrar eucalipto</div></div>
-    <div class="tool-card" style="opacity:.78"><img src="img/ferramentas/esquadro.jpg" alt="Esquadro (substituir por cerâmica)"><div class="tname">Esquadro → R$ 0</div><div class="tuse">Substitua por <b>1 cerâmica inteira</b> a 90°</div></div>
-    <div class="tool-card" style="opacity:.78"><img src="img/ferramentas/prumo.jpg" alt="Prumo (substituir por pedra no barbante)"><div class="tname">Prumo → R$ 0</div><div class="tuse">Substitua por <b>pedra/porca no barbante</b></div></div>
-    <div class="tool-card" style="opacity:.78"><img src="img/ferramentas/nivel.jpg" alt="Nível (usar app do celular)"><div class="tname">Nível → R$ 0</div><div class="tuse">Use <b>app de nível no celular</b></div></div>
-  </div>
-</section>
-
-<!-- MATERIAIS COM FOTOS -->
-<section id="materiais">
-  <h2><span class="badge">Lista Enxuta</span> Materiais Econômicos (mureta baixa + 5 estacas)</h2>
-  <p style="font-size:13px;color:var(--mut);margin-top:4px">Mureta de 1 fiada (`20 cm`, `6 m`), 5 estacas socadas, 2 sacos de cimento, tábuas reaproveitadas e itens caseiros R$ 0. Clique na foto para ampliar.</p>
-  <table>
-    <thead>
-      <tr><th>✓</th><th>Foto</th><th>Etapa</th><th>Material</th><th>Especificação / Dica de Economia</th><th>Quantidade</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/agua-sanitaria-cal.jpg" alt="Água sanitária e cal"></td><td>Limpeza</td><td>Água sanitária + Cal hidratada</td><td>Lavar e caiar (2 demãos) os 2 canis e vigas (tira limo e evita esconderijo de pixilinga)</td><td>2 L água sanit. + 4 kg cal</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/selante-pu.jpg" alt="Selante PU"></td><td>Limpeza</td><td>Fita aluminizada autoadesiva (ou selante PU)</td><td>Vedar a fresta entre a telha e a parede do fundo; só cola, não fura (a parede é do vizinho: combinar com ele)</td><td>1 rolo de 10–15 cm × 3 m</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/telha-eternit.jpg" alt="Telha Eternit 5mm"></td><td>Telhado</td><td><b>Telha fibrocimento (JÁ TEM)</b></td><td>Eternit 5 mm Tropical 1,10 × 1,80 m (2023)</td><td>3 folhas (já tem!)</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/parafuso-telha.jpg" alt="Parafuso telha EPDM"></td><td>Telhado</td><td>Parafuso p/ telha c/ vedação</td><td>5/16" × 110 mm (c/ arruela + borracha EPDM)</td><td>15 a 18 unidades</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/caibro-madeira.jpg" alt="Caibro 5x5 cm"></td><td>Telhado</td><td>Caibro <b>5 × 5 cm × 3,00 m</b></td><td>2 p/ terças + 3 p/ caibros de 2 m (das sobras de 1 m saem os 3 pontaletes da frente) + 1 p/ <b>testeira</b> + 1 p/ os 3 pontaletes do fundo (`80 + 80 + 44 cm`)</td><td>7 peças de 3,00 m</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/cantoneira-buchas.jpg" alt="Cantoneiras e buchas 10mm"></td><td>Telhado</td><td>Cantoneiras em L + buchas 10 mm + parafusos</td><td>Cantoneira prende cada pontalete no topo da parede (furos do tijolo preenchidos); buchas prendem os 2 pontaletes curtos no muro esquerdo</td><td>8 cantoneiras + 12 buchas</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/cimento-areia.jpg" alt="Cimento e areia"></td><td>Solário</td><td>Cimento + Areia média + Brita 1</td><td>Baldrame `10 × 15 cm` e fiada da mureta (`6 m`), preencher furos do topo dos canis e tampar buracos (conta minha)</td><td>2 sacos 50 kg + 6 latas areia + 4 latas brita</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/tijolo-8-furos.jpg" alt="Tijolo 8 furos"></td><td>Solário</td><td>Tijolo 8 furos</td><td>1 fiada em pé (`~20 cm`) na frente (`3 m`) e na lateral direita (`3 m`)</td><td>35 tijolos (com quebra)</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/cano-pvc-40mm.jpg" alt="Cano PVC 40mm"></td><td>Solário</td><td>Cano PVC 40 mm (dreno) + tampão 40 mm</td><td>Atravessa a mureta no ponto mais baixo, para a chuva não empoçar dentro; o tampão fecha quando a água de fora sobe</td><td>30 cm</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/estaca-grossa.jpg" alt="Estacas eucalipto"></td><td>Solário</td><td>Estacas eucalipto tratado (<b>5 unid.</b>, de preferência CCB)</td><td>3 grossas Ø 8–10 cm (cantos/porta) + 2 finas Ø 5–7 cm (meio da frente e início da terra à direita), 2,20 m, <b>socadas</b> (sem concreto)</td><td>5 unidades no total</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/sarrafo.jpg" alt="Sarrafo 5x2.5 cm"></td><td>Solário</td><td>Sarrafo de madeira</td><td>5 × 2,5 cm × 3,00 m (topo + <b>base sobre a mureta</b> + porta)</td><td>7 peças de 3,00 m</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/tela-hexagonal.jpg" alt="Tela hexagonal 1 polegada"></td><td>Solário</td><td>Tela hexagonal (galinheiro) 1"</td><td>1,50 m alt. (da mureta de `20 cm` ao topo de `1,70 m`, sem sobra)</td><td>15 metros</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/arame-liso-14.jpg" alt="Arame liso 14"></td><td>Solário</td><td>Arame liso galvanizado nº 14</td><td>5 fios do teto (a cada `50 cm`) + fio de amarração sob o beiral</td><td>20 metros</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/grampos-arame-18.jpg" alt="Grampos e arame 18"></td><td>Solário</td><td>Grampos 3/4" + Arame recozido nº 18</td><td>Prender telas na madeira e nas grades</td><td>1 pct grampo + 1 rolo arame 18</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/pregos-buchas-8mm.jpg" alt="Pregos e buchas 8mm"></td><td>Solário</td><td>Pregos (17×21 e 18×27) + buchas 8 mm</td><td>Sarrafos, caibros e apoio dos poleiros</td><td>1 kg pregos + 4 buchas 8 mm</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/kit-porta.jpg" alt="Kit porta"></td><td>Solário</td><td>Ferragens da porta</td><td>2 dobradiças + 1 ferrolho + 1 mosquetão/cadeado</td><td>1 kit</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/tela-soldada-meia.jpg" alt="Tela soldada 1/2"></td><td>Canis</td><td>Tela <b>soldada galvanizada 1/2"</b></td><td>Grades, divisória do Canil 2 e vãos altos: é onde elas dormem, e timbu rasga a pinteiro hexagonal (fio fino)</td><td>10 metros (larg. 1,00 m)</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/lona-corta-vento.jpg" alt="Saco de ráfia ou lona"></td><td>Canis</td><td>Lona ou <b>saco de ráfia aberto (R$ 0)</b></td><td>Metade inferior da grade do Canil 1</td><td>1 pedaço 1,30 × 0,60 m</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/poleiro.jpg" alt="Poleiro"></td><td>Canis</td><td>Poleiros (madeira não tratada 4–5 cm)</td><td>Lixados e <b>soltos sobre os suportes</b> (sem parafuso no poleiro, p/ escaldar e tomar sol)</td><td>2 peças de 1,30 m</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/pregos-buchas-8mm.jpg" alt="Suportes de poleiro"></td><td>Canis</td><td>Suportes de poleiro</td><td>Parafusados nas paredes com bucha 8 mm para apoiar os 2 poleiros soltos</td><td>4 suportes</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/ferramentas/balde-18l.jpg" alt="Baldes de 20 L para ninhos"></td><td>Canis</td><td><b>3 baldes de 20 L</b> (ninhos) + tábuas/sobra</td><td>Deitados, sem emenda (contra pixilinga): 2 embaixo a `15 cm` e 1 em cima sobre tábua, com tábua inclinada por cima</td><td>3 baldes 20 L + tábuas de apoio/cobertura</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/maravalha-grossa.jpg" alt="Maravalha grossa"></td><td>Manejo</td><td>Maravalha grossa (<b>peça grátis</b>)</td><td>Pedir raspa de madeira em marcenaria do bairro (não pó fino!)</td><td>2 sacos grandes</td></tr>
-      <tr><td><input type="checkbox" class="chk"></td><td><img class="mat-thumb" src="img/materiais/comedouro-bebedouro.jpg" alt="Comedouro caseiro e bebedouro"></td><td>Manejo</td><td>Bebedouro 5 L + Comedouro caseiro</td><td>Comedouro feito com galão 20 L / garrafa PET; comprar só bebedouro</td><td>1 bebedouro (~R$ 20–25)</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- OFICINA DO INICIANTE -->
-<section id="oficina">
-  <h2><span class="badge warn">Guia do Iniciante</span> Cada mínimo passo ilustrado: massa, tijolo, telha e madeira</h2>
-  <p style="font-size:13px;color:var(--mut);margin-top:4px">Mesmo sem experiência prévia de pedreiro ou carpinteiro, siga exatamente a sequência visual abaixo:</p>
-
-  <h3>1. Como preparar a massa de cimento e areia <a href="https://www.youtube.com/watch?v=vtam7yYjJ3g" target="_blank" rel="noopener" style="font-size:12px;font-weight:500;margin-left:6px">▶ Vídeo (Cleoney Soares)</a></h3>
-  <div class="mini-grid">
-    <div class="mini-card"><img src="img/passos/massa-1-medir.jpg" alt="Medir baldes"><div class="cap"><span class="num">1.1</span><b>Medir no mesmo balde:</b> <b>3–4 areia : 1 cimento</b> p/ tijolo; <b>2 areia : 1 cimento</b> p/ chumbar estacas e pontaletes.</div></div>
-    <div class="mini-card"><img src="img/passos/massa-2-misturar-seco.jpg" alt="Misturar a seco"><div class="cap"><span class="num">1.2</span><b>Misturar a seco primeiro:</b> revire areia + cimento com a enxada até ficar <b>cinza uniforme</b>, sem listras puras.</div></div>
-    <div class="mini-card"><img src="img/passos/massa-3-vulcao-agua.jpg" alt="Vulcão e água"><div class="cap"><span class="num">1.3</span><b>Vulcão + água aos poucos:</b> abra um buraco no centro e vá pondo água devagar, puxando das bordas para dentro.</div></div>
-    <div class="mini-card"><img src="img/passos/massa-4-ponto-certo.jpg" alt="Ponto certo da massa"><div class="cap"><span class="num">1.4</span><b>Ponto certo:</b> massa <b>viscosa e modelável</b> na colher — não seca tipo farofa e não aguada escorrendo.</div></div>
-  </div>
-
-  <h3>2. Como assentar tijolo reto (mureta de 1 fiada) <a href="https://www.youtube.com/watch?v=a1zyansPNp0" target="_blank" rel="noopener" style="font-size:12px;font-weight:500;margin-left:6px">▶ Vídeo (Faça Sua Obra)</a></h3>
-  <div class="mini-grid">
-    <div class="mini-card"><img src="img/passos/tijolo-1-molhar.jpg" alt="Molhar tijolos"><div class="cap"><span class="num">2.1</span><b>Molhar antes:</b> borrife água nos tijolos e na base antes de assentar (tijolo seco suga água da massa e solta).</div></div>
-    <div class="mini-card"><img src="img/passos/tijolo-2-prumo.jpg" alt="Conferir no prumo"><div class="cap"><span class="num">2.2</span><b>Cantos no prumo:</b> assente os tijolos das pontas primeiro; o peso do prumo deve passar "lambendo" a face.</div></div>
-    <div class="mini-card"><img src="img/passos/tijolo-3-linha.jpg" alt="Linha de pedreiro"><div class="cap"><span class="num">2.3</span><b>Esticar linha de pedreiro:</b> amarre o barbante bem esticado entre os cantos como régua p/ os tijolos do meio.</div></div>
-    <div class="mini-card"><img src="img/passos/tijolo-4-assentar.jpg" alt="Aplicar massa e alinhar"><div class="cap"><span class="num">2.4</span><b>1,5–2 cm de massa:</b> estenda na base e na lateral ("cabeça"), encaixe e alinhe rente à linha raspando o excesso.</div></div>
-  </div>
-
-  <h3>3. Como furar/parafusar Eternit 5 mm e cortar madeira no esquadro <a href="https://www.youtube.com/watch?v=ZtxeuNQ40qc" target="_blank" rel="noopener" style="font-size:12px;font-weight:500;margin-left:6px">▶ Vídeo Telha</a> · <a href="https://www.youtube.com/watch?v=jjZDPUR2GhA" target="_blank" rel="noopener" style="font-size:12px;font-weight:500">▶ Vídeo Serrote</a></h3>
-  <div class="mini-grid">
-    <div class="mini-card"><img src="img/passos/telha-1-furar-crista.jpg" alt="Furar na crista da onda"><div class="cap"><span class="num">3.1</span><b>SEMPRE na crista (topo) da onda:</b> nunca no vale (senão vaza). Na <b>2ª e 5ª crista</b> de cada telha, a <b>5 cm ou mais da borda</b>: furo de <b>10 mm na telha</b> (folga para dilatar) e de <b>7,5 mm na madeira</b>.</div></div>
-    <div class="mini-card"><img src="img/passos/telha-2-parafusar-epdm.jpg" alt="Parafusar com EPDM"><div class="cap"><span class="num">3.2</span><b>Aperte sem esmagar (SEM martelo!):</b> parafuso <b>5/16" × 110 mm</b> + borracha EPDM só até vedar, apenas nas pontas.</div></div>
-    <div class="mini-card"><img src="img/passos/madeira-1-riscar-4-lados.jpg" alt="Riscar 4 lados com esquadro"><div class="cap"><span class="num">4.1</span><b>Riscar os 4 lados:</b> encoste o esquadro e risque toda a volta da madeira com lápis, não só a face de cima.</div></div>
-    <div class="mini-card"><img src="img/passos/madeira-2-serrar-girando.jpg" alt="Serrar girando 90 graus"><div class="cap"><span class="num">4.2</span><b>Serrar girando 90°:</b> corte ~2 cm por face seguindo o risco e girando a peça. Faça pré-furo antes de pregar sarrafos.</div></div>
-  </div>
-</section>
-
-<!-- ETAPA 0 -->
-<section id="etapa0">
-  <h2>
-    <span class="badge warn">Etapa 0 · Antes de tudo</span> Limpeza, infiltração, cal e desratização
-    <a class="btn dark" href="etapa-0.html" target="_blank" style="margin-left:auto">🔍 Abrir Etapa 0 em Outra Aba (Animada + Materiais + Fotos)</a>
-  </h2>
-  <div class="alert">
-    <b>Confirmado pela foto das telhas:</b> suas 3 folhas são <b>Eternit 5 mm Tropical (fabricação 08/2023)</b> — <b>NÃO contêm amianto</b>. Você pode furar e parafusar com segurança (fim das tábuas de contrapeso!).
-  </div>
-  <div class="grid2">
-    <ol class="steps">
-      <li><b>Esvaziar e tirar madeiras velhas:</b> retire todas as tábuas e canos de cima do telhado e também as <b>madeiras escuras antigas apoiadas nos buracos/entalhes das muretas de `1,20 m`</b> (evita cupim, piolho de galinha e escorpiões).</li>
-      <li><b>Tampar os buracos das muretas:</b> com a própria massa de cimento que você preparar para os pontaletes, preencha os buracos/entalhes onde ficavam essas madeiras velhas nas paredes dos canis (elimina esconderijos de escorpião).</li>
-      <li><b>Organizar o Canil 2:</b> empilhe todas as cerâmicas apenas na <b>metade direita (`0,65 m`)</b> do Canil 2. Deixe a metade esquerda (`0,65 m`) e o Canil 1 vazios.</li>
-      <li><b>Achar e vedar a infiltração:</b> as manchas verdes no fundo dos canis vêm do encontro antigo da telha com o muro. O telhado novo não encosta na parede do fundo (é do vizinho): fica uma fresta de `~2 cm`. Para a água que escorre pela parede não entrar, cole uma <b>fita aluminizada autoadesiva</b> cobrindo a fresta, metade na parede e metade na telha. Ela só cola, não fura, mas <b>combine antes com o vizinho</b>.</li>
-      <li><b>Lavar e passar cal (2 demãos):</b> escove piso e paredes com água + água sanitária, enxágue e deixe secar. Passe <b>2 demãos de cal hidratada</b> e aguarde <b>24 h de secagem</b>.</li>
-      <li><b>Desratização prévia:</b> se as bolinhas no patamar forem fezes de rato, faça o controle e recolha todas as iscas antes de soltar as aves.</li>
-    </ol>
-    <div class="photos">
-      <figure><img src="fotos-18-11/07.jpg" alt="Canis antes"><figcaption>Canis originais: mureta de 1,20 m, patamar de 1,00 m e tralha sobre a telha.</figcaption></figure>
-      <figure><img src="fotos-18-11/10.jpg" alt="Tábuas no telhado"><figcaption>Tábuas de contrapeso atuais (retirar: escondem ratos/escorpiões; boas vão p/ apoio e cobertura dos ninhos).</figcaption></figure>
-      <figure><img src="fotos-18-11/11.jpg" alt="Infiltração"><figcaption>Manchas verdes de infiltração no fundo: vedar encontro telha/muro e caiar.</figcaption></figure>
-    </div>
-  </div>
-  <div class="res3d-row">
-    <div class="res3d">
-      <img src="img/3d/etapa-0.png" alt="Resultado 3D Etapa 0">
-      <div class="bar">
-        <span>🧊 Resultado em 3D após Etapa 0: Base limpa e caiada</span>
-        <a href="quintal-completo.html?etapa=0&view=galinheiroClose" target="_blank">Abrir Etapa 0 em 3D →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ETAPA 1 -->
-<section id="etapa1">
-  <h2><span class="badge">Etapa 1 · Cobertura</span> Subir o telhado (2,10 m → 1,75 m) e parafusar sem contrapeso</h2>
-  <div class="grid2">
-    <div>
-      <ol class="steps">
-        <li><b>Etapa 1A — 3 Pontaletes + 2 Terças + 3 Caibros (SEM levantar tijolos!):</b>
-          <ul>
-            <li>Preencha com massa 2:1 os furos abertos dos tijolos no topo das paredes de `1,20 m` (`z = 1,00 m`) e fixe com cantoneira em L <b>2 pontaletes de `~66 cm`</b> (parede do meio e da direita) até atingir **`1,86 m`**.</li>
-            <li>Na esquerda (onde o muro tem `1,55 m`), parafuse um <b>3º pontalete curto de `~31 cm`</b> na face interna do muro (de `1,55 m` até `1,86 m`) — <b>não precisa subir tijolo nenhum!</b></li>
-            <li><b>Fundo sem tocar na parede do vizinho:</b> no topo das mesmas 2 paredes, junto ao fundo (a `~2 cm` da parede), fixe com cantoneira em L <b>2 pontaletes de `~80 cm`</b> (de `1,20 m` até `1,99 m`); na esquerda, um <b>pontalete de `~44 cm`</b> no muro de `1,55 m`, como o da frente.</li>
-            <li>Fixe a <b>terça do fundo (`2,05 m`)</b> pregada/parafusada sobre os 3 pontaletes do fundo, a <b>terça da frente (`1,86 m`)</b> sobre os 3 pontaletes, os <b>3 caibros inclinados (`2,00 m`, `z = 0..1,45 m`)</b> e uma <b>testeira</b> (caibro de `3 m`) pregada na ponta dos 3 caibros, rente por cima — ela dá apoio à telha em toda a largura e reduz o balanço livre para **`~30 cm`**.</li>
-          </ul>
-        </li>
-        <li><b>Etapa 1B — Parafusar telhas + Tela `1/2"` nos vãos:</b>
-          <ul>
-            <li>Assente as 3 telhas Eternit (`2,10 m → 1,75 m`, caimento ~19%; a Tropical 5 mm pede no mínimo 10° = 18%) e parafuse <b>só nos 2 apoios</b> (terça do fundo e testeira em `z = 1,45 m`): <b>2ª e 5ª crista</b> de cada telha, furo de `10 mm` na telha e `7,5 mm` na madeira, parafuso galvanizado `8 mm (5/16") × 110 mm` com arruela metálica + arruela de vedação. Aperte só até vedar (aperto demais trinca a telha). São 12 parafusos (3 telhas × 2 apoios × 2).</li>
-            <li><b>Centralize as telhas:</b> as 3 juntas, com <b>1/4 de onda (`5 cm`) de recobrimento lateral</b>, dão `3,20 m`; as terças têm `3,00 m`. Deixe <b>`10 cm` sobrando de cada lado</b>, que é o máximo de balanço lateral. O balanço da frente (da testeira até a ponta da telha, `~35 cm`) fica dentro do limite de `25–40 cm` sem calha.</li>
-            <li>Feche os vãos abertos acima de `1,20 m` (frente e direita) e acima do muro esquerdo de `1,55 m` com <b>tela `1/2"`</b>.</li>
-          </ul>
-        </li>
-      </ol>
-      <div class="mini-grid" style="grid-template-columns:1fr 1fr">
-        <div class="mini-card"><img src="img/passos/obra-1-pontalete-cantoneira.jpg" alt="Pontalete com cantoneira em L"><div class="cap"><span class="num">Detalhe</span>Preencher furo do tijolo com massa 2:1 e fixar pontalete com cantoneira em L.</div></div>
-        <div class="mini-card"><img src="img/passos/telha-2-parafusar-epdm.jpg" alt="Parafuso EPDM"><div class="cap"><span class="num">Detalhe</span>Parafusar só nas pontas na crista da onda com borracha EPDM.</div></div>
-      </div>
+  <!-- ETAPA 1 -->
+  <section class="stage" id="etapa-1">
+    <div class="stage-head">
+      <h2>Etapa 1 · Faixa lateral</h2>
+      <div class="stage-dur">Duração: dia 1, depois 3 dias de cura · Passos 1 a 5</div>
     </div>
 
-    <div class="diagram-box">
-      <svg id="svgTelhado" viewBox="0 0 420 270">
-        <rect x="0" y="235" width="420" height="35" fill="#cbd5e1"/>
-        <rect x="25" y="20" width="18" height="215" fill="#e2e8f0" stroke="#64748b"/>
-        <text x="14" y="130" font-size="10" fill="#475569" transform="rotate(-90 14,130)">Muro fundo</text>
-        <rect x="43" y="135" width="95" height="100" fill="#f8fafc" stroke="#64748b"/>
-        <line x1="138" y1="135" x2="138" y2="235" stroke="#334155" stroke-width="3"/>
-        <text x="90" y="190" font-size="11" fill="#334155" text-anchor="middle">Canil (1,20 m)</text>
-        <rect x="138" y="225" width="105" height="10" fill="#94a3b8"/>
-        <text x="190" y="252" font-size="10" fill="#334155" text-anchor="middle">Patamar 1,00 m</text>
-        <rect x="243" y="228" width="160" height="7" fill="#a16207" opacity=".45"/>
-        <text x="320" y="252" font-size="10" fill="#334155" text-anchor="middle">Solário 2,00 m</text>
-        <g id="t_p1">
-          <rect x="132" y="82" width="10" height="53" fill="#b45309"/>
-          <rect x="43" y="60" width="12" height="10" fill="#92400e"/>
-          <rect x="150" y="76" width="12" height="10" fill="#92400e"/>
-          <text x="168" y="84" font-size="10" fill="#92400e" font-weight="bold">Terça 1,86 m</text>
-          <text x="60" y="68" font-size="10" fill="#92400e" font-weight="bold">Terça 2,05 m</text>
-        </g>
-        <g id="t_p2">
-          <line x1="43" y1="56" x2="218" y2="85" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
-          <text x="135" y="54" font-size="10.5" fill="#0f172a" font-weight="bold" text-anchor="middle">Eternit 1,80 m (19% caimento → 1,75 m beiral)</text>
-        </g>
-        <g id="t_p3" class="screw-anim">
-          <line x1="49" y1="36" x2="49" y2="56" stroke="#dc2626" stroke-width="2.5"/>
-          <circle cx="49" cy="36" r="3.5" fill="#dc2626"/>
-          <line x1="156" y1="54" x2="156" y2="75" stroke="#dc2626" stroke-width="2.5"/>
-          <circle cx="156" cy="54" r="3.5" fill="#dc2626"/>
-          <text x="195" y="42" font-size="10" fill="#dc2626" font-weight="bold">Parafusos 5/16" (sem contrapeso!)</text>
-        </g>
-        <g id="t_p4">
-          <rect x="135" y="82" width="4" height="53" fill="none" stroke="#0369a1" stroke-dasharray="3 2"/>
-          <path d="M 85 115 Q 110 105 155 100" fill="none" stroke="#0284c7" stroke-width="2" class="flow"/>
-          <text x="238" y="112" font-size="10" fill="#0369a1" font-weight="bold">Ar quente sai pela tela 1/2"</text>
-        </g>
-      </svg>
-      <div class="anim-ctrl">
-        <button onclick="setTelhadoStep(1)" class="on" data-ts="1">1. Pontaletes</button>
-        <button onclick="setTelhadoStep(2)" data-ts="2">2. Telha 1,80 m</button>
-        <button onclick="setTelhadoStep(3)" data-ts="3">3. Parafusos</button>
-        <button onclick="setTelhadoStep(4)" data-ts="4">4. Tela + Ar</button>
-        <button onclick="toggleTelhadoAnim()" id="btnPlayT">⏸️ Auto</button>
+    <article class="step-card" id="passo-1">
+      <div class="step-top">
+        <div class="step-num">1</div>
+        <h3 class="step-title">Limpe e marque a faixa lateral</h3>
       </div>
-    </div>
-  </div>
-  <div class="res3d-row">
-    <div class="res3d">
-      <img src="img/3d/etapa-1a.png" alt="Resultado 3D Etapa 1A">
-      <div class="bar">
-        <span>🧊 3D após 1A: Pontaletes + Terças + Caibros</span>
-        <a href="quintal-completo.html?etapa=1A&view=galinheiroClose" target="_blank">Abrir 1A em 3D →</a>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/01.webp?v=2611d" loading="lazy" alt="Passo 1: limpeza e marcação com linha da faixa lateral ao lado do Canil 2">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=1">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Faixa de <b>70 × 110 cm</b>, parando <b>5 cm</b> antes da tampa da fossa.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Retire todo mato, entulho e pedras soltas da faixa lateral.</li>
+            <li>Estique a linha marcando a largura da parede do Canil 2 até 5 cm antes da tampa da fossa.</li>
+            <li>Marque o comprimento da parede do fundo até 1,10 m para frente.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>O retângulo está limpo de raízes e marcado com linha, sem encostar na tampa da fossa.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Enxada, trena, linha e estacas ou pregos para esticar a linha.</span></div>
       </div>
-    </div>
-    <div class="res3d">
-      <img src="img/3d/etapa-1b.png" alt="Resultado 3D Etapa 1B">
-      <div class="bar">
-        <span>🧊 3D após 1B: Telhas Parafusadas + Tela 1/2"</span>
-        <a href="quintal-completo.html?etapa=1B&view=galinheiroClose" target="_blank">Abrir 1B em 3D →</a>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="1"> Feito</label>
       </div>
-    </div>
-  </div>
-</section>
+    </article>
 
-<!-- ETAPA 2 -->
-<section id="etapa2">
-  <h2><span class="badge">Etapa 2 · Área externa (Econômica)</span> Solário retangular 3,00 × 2,00 m: mureta baixa + 5 estacas</h2>
-  <div class="grid2">
-    <div>
-      <ol class="steps">
-        <li><b>Etapa 2A — Mureta de 1 fiada + 5 estacas de eucalipto socadas na terra (`z ≥ 2,05 m`, enterradas `50 cm`):</b>
-          <ul>
-            <li><b>Mureta (`6 m`: frente `3 m` + lateral direita `3 m`):</b> vala rasa, baldrame `10 × 15 cm` e <b>1 fiada de tijolo em pé (`~20 cm`)</b>. Deixe <b>30 cm de cano PVC 40 mm</b> atravessando a mureta no ponto mais baixo, para a chuva sair, com um <b>tampão de 40 mm</b> por fora para fechar em dia de alagamento. Com `20 cm` de mureta + `1,50 m` de tela, a tela chega exatamente ao topo de `1,70 m`. No trecho do patamar, assente direto sobre o cimento.</li>
-            <li>Com a cavadeira, abra 5 buracos de `50 cm` na terra (`3` grossas nos cantos da frente e batente da porta; `2` finas no meio da frente e início da terra à direita).</li>
-            <li><b>Soque sem concreto:</b> devolva a terra em camadas de `10 cm` misturada com pedra/caco de tijolo, socando cada camada com um pau, e mantenha alinhadas com um <b>peso amarrado no barbante</b> (prumo caseiro). Concreto em volta prende água no pé do eucalipto e apodrece mais cedo. <i>Não quebre o patamar cimentado!</i></li>
-          </ul>
-        </li>
-        <li><b>Etapa 2B — Sarrafos (topo + base sobre a mureta) + Porta + Tela Hexagonal:</b>
-          <ul>
-            <li>Feche o <b>topo (`1,70 m`)</b> e a <b>base (em cima da mureta, `20 cm`)</b> ligando as estacas com sarrafos `5 × 2,5 cm`. A madeira fica longe da terra molhada e a tela é grampeada bem esticada em cima e embaixo, sem vão.</li>
-            <li>Monte a porta `0,80 × 1,50 m` (abre por cima da mureta) com <b>diagonal + ferrolho + mosquetão/cadeado</b>.</li>
-            <li>Prenda a tela hexagonal `1" × 1,50 m` com grampos `3/4"` nos sarrafos de cima e de baixo. No teto, estique <b>5 fios de arame nº 14, a cada `50 cm`</b> (mais fios = a tela cede menos quando cai manga); junto ao beiral, amarre em fio esticado entre estacas (<b>nunca na telha!</b>).</li>
-            <li><b>Mangueira em cima:</b> de vez em quando cai manga. A tela funciona como rede e segura; tire a manga logo (podre atrai mosca e rato) e varra as folhas 1×/semana com vassoura de cabo longo. Se um fio embarrigar, estique de novo (ou ponha uma catraca nele). Se uma manga trincar a telha dos canis, passe selante PU na trinca por cima; se rachar de vez, troque a folha.</li>
-          </ul>
-        </li>
-      </ol>
-      <div class="mini-grid" style="grid-template-columns:1fr 1fr">
-        <div class="mini-card"><img src="img/passos/obra-2-vala-mureta-dreno.jpg" alt="Vala, mureta e dreno"><div class="cap"><span class="num">2A</span>Vala rasa, baldrame, 1 fiada de tijolo e dreno PVC 40 mm.</div></div>
-        <div class="mini-card"><img src="img/passos/obra-3-chumbar-estaca.jpg" alt="Estaca 50 cm"><div class="cap"><span class="num">2A</span>Cavar 50 cm e socar a estaca em camadas (sem concreto).</div></div>
-        <div class="mini-card"><img src="img/passos/obra-4-grampear-tela-arame.jpg" alt="Grampear tela no arame"><div class="cap"><span class="num">2B</span>Grampos 3/4" na estaca + amarrar no arame esticado.</div></div>
+    <article class="step-card" id="passo-2">
+      <div class="step-top">
+        <div class="step-num">2</div>
+        <h3 class="step-title">Soque a terra da faixa</h3>
       </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/02.webp?v=2611d" loading="lazy" alt="Passo 2: compactação da terra na faixa lateral">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=2">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Área de <b>70 × 110 cm</b> compactada por igual.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Umedeça levemente a terra dentro da área marcada.</li>
+            <li>Bata firme com um pau ou soquete por toda a faixa até compactar bem.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>A terra não afunda ao pisar com firmeza.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Pau grosso ou soquete e regador ou balde com água.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="2"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-3">
+      <div class="step-top">
+        <div class="step-num">3</div>
+        <h3 class="step-title">Prepare a massa do contrapiso</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/03.webp?v=2611d" loading="lazy" alt="Passo 3: preparo da massa farofa úmida na proporção 1 por 3">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=3">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Traço <b>1:3</b> (<b>1</b> lata de cimento para <b>3</b> latas de areia média); usa ~12 kg dos 2 sacos de cimento de <b>50 kg</b> e <b>3 latas de 18 L</b> de areia.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Misture a seco 1 medida de cimento para 3 medidas de areia média.</li>
+            <li>Vá colocando água aos poucos e mexendo até virar uma farofa úmida, sem poças.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Ao apertar um punhado na mão, a massa forma um bolinho firme que não escorre água.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Cimento (dos 2 sacos de 50 kg), areia média, lata de 18 L, enxada, colher de pedreiro e água.</span></div>
+        <div class="tip-box">
+          <span class="step-label">Dica de técnica</span>
+          <p>Veja o ponto da massa no vídeo <a href="https://www.youtube.com/watch?v=vtam7yYjJ3g" target="_blank" rel="noopener">como fazer massa (YouTube)</a> e nas 4 etapas abaixo:</p>
+          <div class="tip-photos">
+            <figure><img src="img/passos/massa-1-medir.jpg" loading="lazy" alt="Medir cimento e areia na lata"><figcaption>1. Medir na lata</figcaption></figure>
+            <figure><img src="img/passos/massa-2-misturar-seco.jpg" loading="lazy" alt="Misturar cimento e areia a seco"><figcaption>2. Misturar a seco</figcaption></figure>
+            <figure><img src="img/passos/massa-3-vulcao-agua.jpg" loading="lazy" alt="Fazer vulcão e pôr água aos poucos"><figcaption>3. Água aos poucos</figcaption></figure>
+            <figure><img src="img/passos/massa-4-ponto-certo.jpg" loading="lazy" alt="Ponto certo de farofa úmida"><figcaption>4. Ponto certo</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="3"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-4">
+      <div class="step-top">
+        <div class="step-num">4</div>
+        <h3 class="step-title">Espalhe o contrapiso com caimento</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/04.webp?v=2611d" loading="lazy" alt="Passo 4: espalhamento do contrapiso de 5 cm com caimento para fora">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=4">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Espessura de <b>5 cm</b>; caimento de <b>~1 cm</b> para fora; tampa da fossa livre a <b>70 cm</b> da parede externa do Canil 2.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Espalhe a massa dentro da faixa marcada até atingir 5 cm de espessura.</li>
+            <li>Puxe com um sarrafo reto deixando um leve caimento para fora da parede do Canil 2, rumo à tampa.</li>
+            <li>Não deixe nenhuma massa encostar na tampa da fossa.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>A superfície está lisa, com caimento suave para longe da parede e sem tocar a tampa da fossa.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Massa pronta, colher de pedreiro, sarrafo reto (régua) e nível.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="4"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-5">
+      <div class="step-top">
+        <div class="step-num">5</div>
+        <h3 class="step-title">Cure o contrapiso por 3 dias</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/05.webp?v=2611d" loading="lazy" alt="Passo 5: cura do contrapiso molhando duas vezes ao dia">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=5">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Molhar <b>2 vezes por dia</b> durante <b>3 dias</b>.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Molhe o contrapiso 2 vezes por dia durante 3 dias seguidos.</li>
+            <li>Não pise nem coloque nenhum peso sobre ele nesse período.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Completaram 3 dias de cura sem rachaduras nem peso em cima.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Mangueira com jato suave ou regador.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="5"> Feito</label>
+      </div>
+    </article>
+  </section>
+
+  <!-- ETAPA 2 -->
+  <section class="stage" id="etapa-2">
+    <div class="stage-head">
+      <h2>Etapa 2 · Limpeza dos canis</h2>
+      <div class="stage-dur">Duração: dia 1–2 (junto com a cura do contrapiso) · Passos 6 a 8</div>
     </div>
 
-    <div class="diagram-box">
-      <svg viewBox="0 0 420 260">
-        <rect x="40" y="20" width="220" height="65" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
-        <text x="95" y="55" font-size="11" fill="#0f172a" font-weight="bold" text-anchor="middle">Canil 1 (1,30 m)</text>
-        <line x1="150" y1="20" x2="150" y2="85" stroke="#334155" stroke-width="4"/>
-        <text x="205" y="55" font-size="11" fill="#0f172a" font-weight="bold" text-anchor="middle">Canil 2 (1,30 m)</text>
-        <rect x="40" y="85" width="220" height="55" fill="#cbd5e1" stroke="#64748b"/>
-        <text x="150" y="116" font-size="11" fill="#334155" text-anchor="middle">Patamar cimento liso (3,00 × 1,00 m)</text>
-        <rect x="40" y="140" width="220" height="100" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
-        <text x="150" y="192" font-size="12" fill="#92400e" font-weight="bold" text-anchor="middle">Terra 3×2 m (6 m² | total 9 m²)</text>
-        <line x1="260" y1="185" x2="295" y2="215" stroke="#15803d" stroke-width="4"/>
-        <text x="302" y="205" font-size="11" fill="#15803d" font-weight="bold">Porta 0,80 m</text>
-        <rect x="275" y="25" width="48" height="32" fill="#94a3b8" stroke="#475569"/>
-        <text x="299" y="70" font-size="10" fill="#475569" text-anchor="middle">Tampa livre!</text>
-        <circle cx="360" cy="110" r="24" fill="#bbf7d0" stroke="#15803d"/>
-        <text x="360" y="114" font-size="10" fill="#166534" text-anchor="middle">Goiabeira</text>
-        <circle cx="40" cy="240" r="5" fill="#dc2626"/>
-        <circle cx="150" cy="240" r="4" fill="#7c2d12"/><circle cx="260" cy="240" r="5" fill="#dc2626"/>
-        <circle cx="260" cy="142" r="4" fill="#7c2d12"/><circle cx="260" cy="185" r="5" fill="#dc2626"/>
-        <text x="290" y="242" font-size="10" fill="#dc2626">● Estaca Ø 8–10 cm (3)</text>
-        <text x="290" y="255" font-size="10" fill="#7c2d12">● Estaca Ø 5–7 cm (2)</text>
-      </svg>
-    </div>
-  </div>
-  <div class="res3d-row">
-    <div class="res3d">
-      <img src="img/3d/etapa-2a.png" alt="Resultado 3D Etapa 2A">
-      <div class="bar">
-        <span>🧊 3D após 2A: Mureta baixa + 5 Estacas</span>
-        <a href="quintal-completo.html?etapa=2A&view=galinheiro" target="_blank">Abrir 2A em 3D →</a>
+    <article class="step-card" id="passo-6">
+      <div class="step-top">
+        <div class="step-num">6</div>
+        <h3 class="step-title">Retire tralhas e madeiras velhas</h3>
       </div>
-    </div>
-    <div class="res3d">
-      <img src="img/3d/etapa-2b.png" alt="Resultado 3D Etapa 2B">
-      <div class="bar">
-        <span>🧊 3D após 2B: Sarrafos (topo + base) + Porta + Tela</span>
-        <a href="quintal-completo.html?etapa=2B&view=galinheiro" target="_blank">Abrir 2B em 3D →</a>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/06.webp?v=2611d" loading="lazy" alt="Passo 6: retirada de tábuas, canos e madeiras velhas dos canis">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=6">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Nenhum objeto solto sobre o telhado nem madeira velha nos vãos das paredes.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Tire todas as tábuas, canos e tralhas de cima da telha velha.</li>
+            <li>Arranque as madeiras velhas encaixadas nos buracos das paredes (esconderijo de escorpião e pixilinga).</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>O teto velho e as paredes dos dois canis estão totalmente livres de entulho e madeira velha.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Luvas grossas e alicate ou pé de cabra se alguma madeira estiver presa.</span></div>
       </div>
-    </div>
-    <div class="res3d">
-      <img src="img/3d/detalhe-telhado-tela.png" alt="Zoom 3D do encaixe tela com telhado">
-      <div class="bar">
-        <span>🔍 Zoom 3D: Encaixe da Tela 1/2" (canis) + Tela 1" (solário) no Arame sob o Beiral</span>
-        <a href="quintal-completo.html?etapa=2B&view=encaixeTelhado" target="_blank">Ver Zoom em 3D →</a>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="6"> Feito</label>
       </div>
-    </div>
-  </div>
-</section>
+    </article>
 
-<!-- ETAPA 3 -->
-<section id="etapa3">
-  <h2><span class="badge">Etapa 3 · Interior</span> Canil 1 (dormitório), Canil 2 (50/50) e Patamar</h2>
-  <div class="grid2">
-    <ol class="steps">
-      <li><b>Canil 1 (dormitório):</b>
-        <ul>
-          <li>Fixe 4 suportes nas laterais a **`45 cm`** do piso (`30 cm` e `65 cm` da parede do fundo) e apoie **2 poleiros de `1,30 m`** (`4–5 cm`, madeira **não tratada** e lixada) **soltos sobre os suportes, sem parafuso no próprio poleiro** — assim saem inteiros para escaldar e tomar sol.</li>
-          <li>Espalhe **`5–8 cm` de maravalha grossa** no chão (nunca serragem fina!).</li>
-          <li>Na grade: cubra com **tela `1/2"`** e prenda a **lona corta-vento apenas na metade inferior** (`60 cm`).</li>
+    <article class="step-card" id="passo-7">
+      <div class="step-top">
+        <div class="step-num">7</div>
+        <h3 class="step-title">Mova as cerâmicas para a faixa</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/07.webp?v=2611d" loading="lazy" alt="Passo 7: cerâmicas empilhadas na faixa lateral e cobertas com lona">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=7">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Só mover após o <b>3º dia</b> de cura; empilhar dentro dos <b>70 × 110 cm</b> sem invadir a tampa da fossa.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Espere terminar o 3º dia de cura do contrapiso da Etapa 1.</li>
+            <li>Leve as cerâmicas de dentro do Canil 2 e empilhe sobre o contrapiso da faixa lateral.</li>
+            <li>Cubra a pilha com lona até o telhado novo ficar pronto.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>O Canil 2 está vazio e todas as cerâmicas estão empilhadas na faixa sob a lona.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Luvas e lona para cobrir as cerâmicas.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="7"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-8">
+      <div class="step-top">
+        <div class="step-num">8</div>
+        <h3 class="step-title">Desratize o local se houver sinais</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/08.webp?v=2611d" loading="lazy" alt="Passo 8: inspeção de sinais de rato e controle antes da chegada das aves">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=8">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p><b>Zero</b> iscas restantes antes de soltar as aves.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Procure fezes de rato nos cantos dos canis e perto do muro.</li>
+            <li>Se encontrar, faça a desratização agora, enquanto não há aves.</li>
+            <li>Anote onde colocou cada isca para recolher todas antes da Etapa 7.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Não há sinais de ratos ou o controle foi feito com todas as iscas mapeadas para remoção.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Luvas e iscas em porta-isca (somente se houver sinal de rato).</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="8"> Feito</label>
+      </div>
+    </article>
+  </section>
+
+  <!-- ETAPA 3 -->
+  <section class="stage" id="etapa-3">
+    <div class="stage-head">
+      <h2>Etapa 3 · Telhado</h2>
+      <div class="stage-dur">Duração: ~2 fins de semana · Passos 9 a 27</div>
+      <div class="stage-warn">⚠️ Faça numa semana sem chuva: entre desmontar a telha velha e parafusar a nova, os canis ficam abertos.</div>
+    </div>
+
+    <article class="step-card" id="passo-9">
+      <div class="step-top">
+        <div class="step-num">9</div>
+        <h3 class="step-title">Desmonte e guarde as 3 telhas velhas</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/09.webp?v=2611d" loading="lazy" alt="Passo 9: remoção cuidadosa das 3 telhas antigas sem pisar nelas">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=9">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p><b>3 telhas</b> de <b>1,10 × 1,80 m</b> guardadas inteiras.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Solte os parafusos das 3 telhas velhas sem pisar em cima delas.</li>
+            <li>Desça uma por vez com cuidado para não trincar.</li>
+            <li>Guarde as telhas em pé, encostadas em local seguro, longe de onde cai manga.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>As 3 telhas estão em pé em local protegido, sem trincas.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Chave de boca ou parafusadeira, alicate, luvas e óculos.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="9"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-10">
+      <div class="step-top">
+        <div class="step-num">10</div>
+        <h3 class="step-title">Encha os furos do topo e suba as fiadas extras nos canis</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/10.webp?v=2611d" loading="lazy" alt="Passo 10: preenchimento dos furos dos tijolos e assentamento de 1 fiada extra na frente e 2 na direita do Canil 2">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=10">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Traço <b>2:1</b> nos furos; <b>+1 fiada (+20 cm = 15 tijolos)</b> na frente dos canis e <b>+2 fiadas (+38 cm = 10 tijolos)</b> na lateral direita do Canil 2.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Encha com massa 2:1 (areia:cimento) os furos dos tijolos no topo das paredes do meio e da direita onde vão as buchas dos pontaletes.</li>
+            <li>Assente +1 fiada de tijolo em pé (+20 cm) na parede frontal dos canis (z = 1,00 m) e +2 fiadas (+38 cm) na parede direita do Canil 2 (x = 2,90 m): isso protege os ninhos da chuva lateral e reduz os vãos altos para ≤ 48 cm (permitindo cortar a tela 1/2" ao meio!).</li>
+            <li>Espere 1 dia para secar antes de furar.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Os furos do topo estão cheios, nivelados e curados após 24 horas.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Cimento, areia média, água e colher de pedreiro.</span></div>
+        <div class="tip-box">
+          <span class="step-label">Dica de técnica</span>
+          <p>Veja o preparo da massa no vídeo <a href="https://www.youtube.com/watch?v=vtam7yYjJ3g" target="_blank" rel="noopener">como fazer massa (YouTube)</a> e nas fotos:</p>
+          <div class="tip-photos">
+            <figure><img src="img/passos/massa-2-misturar-seco.jpg" loading="lazy" alt="Misturar areia e cimento a seco"><figcaption>Misturar a seco</figcaption></figure>
+            <figure><img src="img/passos/massa-4-ponto-certo.jpg" loading="lazy" alt="Massa firme sem excesso de água"><figcaption>Ponto firme</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="10"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-11">
+      <div class="step-top">
+        <div class="step-num">11</div>
+        <h3 class="step-title">Abra sua peça 90 × 13,5 × 6 ao meio e corte os pontaletes e braços</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/11.webp?v=2611d" loading="lazy" alt="Passo 11: corte dos pontaletes e braços usando seu Caibro B, o Barrote 3 e sua peça 90 por 13,5 por 6 aberta ao meio">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=11">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p><b>Seu Caibro B (235 cm):</b> 140 cm (braço esq) + 79 cm (pontalete fundo C1). <b>Barrote 3 (300 cm):</b> 140 cm (braço dir) + 72 cm (emenda viga fundo) + 44 cm (pontalete fundo muro esq) + 41 cm (pontalete fundo C2). <b>Sua peça 90 × 13,5 × 6 (aberta ao meio = 2 × 90 × 6,5 × 6 cm):</b> Metade 1 = 71 cm (emenda viga frente) + 18 cm (pontalete frontal dir); Metade 2 = 44 cm (calço frontal muro esq) + 37 cm (pontalete frontal esq).</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Abra a sua peça de 90 × 13,5 × 6 cm ao meio no comprimento, formando 2 barrotes de 90 × 6,5 × 6 cm (elimina a compra do 4º barrote!).</li>
+            <li>Risque os 4 lados com o esquadro e serre as peças nas medidas do plano de corte.</li>
+            <li>Passe stain (e cupinicida se for pinus) em todos os topos recém-serrados antes de montar.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Os 2 braços, as emendas de 72 cm (fundo) e 71 cm (frente) e os pontaletes estão cortados no esquadro e protegidos com stain.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Seu Caibro B, Barrote 3, sua peça 90 × 13,5 × 6 cm, trena, esquadro, serrote e stain.</span></div>
+        <div class="tip-box">
+          <span class="step-label">Dica de técnica</span>
+          <p>Veja como serrar reto no vídeo <a href="https://www.youtube.com/watch?v=jjZDPUR2GhA" target="_blank" rel="noopener">técnica de serrote (YouTube)</a> e nas fotos:</p>
+          <div class="tip-photos">
+            <figure><img src="img/passos/madeira-1-riscar-4-lados.jpg" loading="lazy" alt="Riscar os 4 lados do caibro com esquadro"><figcaption>Riscar os 4 lados</figcaption></figure>
+            <figure><img src="img/passos/madeira-2-serrar-girando.jpg" loading="lazy" alt="Serrar girando o caibro"><figcaption>Serrar girando</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="11"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-12">
+      <div class="step-top">
+        <div class="step-num">12</div>
+        <h3 class="step-title">Fixe os pontaletes do fundo (~79 e ~41 cm) e os tocos de 18 cm</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/12.webp?v=2611d" loading="lazy" alt="Passo 12: fixação dos dois pontaletes do fundo e dos tocos de apoio de 18 cm dos braços">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=12">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Pontalete de <b>~79 cm</b> (seu Caibro B) na parede do meio e <b>~41 cm</b> (Barrote 3, sobre as 2 fiadas extras) na parede direita + <b>2 tocos de 18 cm</b> (sobras dos Barrotes 1 e 2); folga de <b>~2 cm</b> do muro do fundo.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Posicione o pontalete de ~79 cm no topo da parede do meio (x ≈ 1,375) e o de ~41 cm sobre as 2 fiadas extras da parede direita (x ≈ 2,825), a ~2 cm do muro do vizinho, sem encostar nele.</li>
+            <li>Prenda cada um no prumo com 1 cantoneira em L e 2 buchas de 10 mm.</li>
+            <li>Aparafuse na face frontal de cada pontalete o toco de apoio de 18 cm (sobra dos Barrotes 1 e 2) onde a ponta traseira dos braços inclinados vai sentar.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Os 2 pontaletes do fundo e os 2 tocos de 18 cm estão firmes, no prumo e sem tocar a parede do vizinho.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Pontaletes de 79 e 41 cm, 2 tocos de 18 cm, 2 cantoneiras em L, 4 buchas 10 mm, furadeira, prumo e chave.</span></div>
+        <div class="tip-box">
+          <span class="step-label">Dica de técnica</span>
+          <p>Use a cantoneira em L bem encostada no pé do pontalete antes de marcar os furos na parede.</p>
+          <div class="tip-photos">
+            <figure><img src="img/passos/obra-1-pontalete-cantoneira.jpg" loading="lazy" alt="Pontalete fixado no topo da parede com cantoneira em L"><figcaption>Fixação com cantoneira</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="12"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-13">
+      <div class="step-top">
+        <div class="step-num">13</div>
+        <h3 class="step-title">Parafuse o pontalete curto no muro (44 cm) e o poste do fundo da faixa (194 cm)</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/13.webp?v=2611d" loading="lazy" alt="Passo 13: pontalete curto de 44 cm no muro esquerdo e poste de 194 cm no fundo da faixa">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=13">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Pontalete curto de <b>~44 cm</b> (Barrote 3) no muro esquerdo (<b>1,55 → 1,99 m</b>); poste de <b>194 cm</b> (seu Caibro A) em <b>(3,50; 0,05)</b> sobre o contrapiso.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Parafuse o pontalete curto de ~44 cm na face interna do muro esquerdo (de 1,55 m até 1,99 m) com 2 buchas de 10 mm.</li>
+            <li>Aprume o poste de 194 cm (seu Caibro A) sobre o contrapiso da faixa em (3,50; 0,05) e chumbe a base com 1 cantoneira em L e buchas de 10 mm (coloque arruela/borracha sob o pé da madeira para não puxar umidade).</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Os 4 apoios do fundo (muro esq, parede C1, parede C2 e poste da faixa) estão alinhados a 1,99 m de altura.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Pontalete de 44 cm (Barrote 3), poste de 194 cm (seu Caibro A), 1 cantoneira em L, 4 buchas 10 mm, furadeira e prumo.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="13"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-14">
+      <div class="step-top">
+        <div class="step-num">14</div>
+        <h3 class="step-title">Fixe os pontaletes frontais (37 e 18 cm), o calço do muro (44 cm) e o poste 2,20 m</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/14.webp?v=2611d" loading="lazy" alt="Passo 14: fixação dos pontaletes frontais de 37 e 18 cm, calço de 44 cm no muro e poste de eucalipto 2,20 m">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=14">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Da sua peça <b>90 × 13,5 × 6 aberta ao meio</b>: pontaletes frontais de <b>37 cm</b> (esq) e <b>18 cm</b> (dir) em z ≈ 0,95 m + calço de <b>44 cm</b> no muro esq (1,30 → 1,74 m, abaixo da pingadeira); poste eucalipto <b>Ø 4–6 × 2,20 m</b> (<b>sem serrar</b>: enterrar <b>46 cm</b> em 3,50; 1,40).</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Fixe os 2 pontaletes frontais (37 cm na parede do meio sobre 1 fiada extra e 18 cm na parede direita sobre 2 fiadas extras, em z ≈ 0,95 m) com cantoneiras em L e buchas de 10 mm.</li>
+            <li>Parafuse o calço de 44 cm no muro esquerdo em z = 1,40 m (de 1,30 m até 1,74 m, abaixo da pingadeira), com 2 buchas de 10 mm.</li>
+            <li>Enterre 46 cm do poste de eucalipto Ø 4–6 × 2,20 m bem socado em (3,50; 1,40), deixando 1,74 m livres até a viga da frente (zero desperdício de corte).</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Os 2 pontaletes frontais, o calço de 44 cm e o poste de eucalipto estão no prumo e nas alturas certas.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Peças cortadas da sua madeira 90 × 13,5 × 6 (37, 18 e 44 cm), 1 eucalipto Ø 4–6 × 2,20 m, 2 cantoneiras em L, 6 buchas 10 mm, cavadeira, furadeira e prumo.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="14"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-15">
+      <div class="step-top">
+        <div class="step-num">15</div>
+        <h3 class="step-title">Pregue a viga do fundo (2,81 m)</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/15.webp?v=2611d" loading="lazy" alt="Passo 15: viga do fundo de 2,81 m apoiada sobre os 3 pontaletes terminando sobre o apoio direito">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=15">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Viga de <b>2,81 m</b> (Barrote 1); topo a <b>2,05 m</b>; termina no meio do pontalete direito (<b>x = 2,83 m</b>); sobra de <b>18 cm</b> vira toco (1 cm vai na serra) de apoio do braço.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Corte o Barrote 1 (6 × 6 × 3,00 m) em 2,81 m e guarde o toco de 18 cm para aparafusar na frente do pontalete de 79 cm (apoio do braço inclinado).</li>
+            <li>Deite a viga sobre os 3 pontaletes do fundo, com a ponta direita terminando exatamente no meio do pontalete da direita (x = 2,83 m).</li>
+            <li>Faça pré-furo e pregue 2 pregos 22 × 48 em cada pontalete.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>A viga do fundo está firme nos 3 pontaletes e deixa metade do topo do pontalete direito livre para receber a emenda.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Barrote 1 (6 × 6 × 3,00 m), serrote, furadeira, 6 pregos 22 × 48 e martelo.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="15"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-16">
+      <div class="step-top">
+        <div class="step-num">16</div>
+        <h3 class="step-title">Emende a viga do fundo sobre o apoio (72 cm)</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/16.webp?v=2611d" loading="lazy" alt="Passo 16: emenda de 72 cm apoiada sobre o pontalete direito até o poste de 194 cm">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=16">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Emenda de <b>72 cm</b> (Barrote 3) de <b>x = 2,83 a 3,55 m</b>; 2 talas de <b>45 cm</b> (com pré-furo 3 mm); poste do fundo de <b>194 cm</b> (seu Caibro A) + mão-francesa curta de <b>35 cm</b>.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Aprume o poste de 194 cm (seu Caibro A) em (3,50; 0,05) sobre o contrapiso da faixa, preso com cantoneira em L (com arruela/borracha na base contra umidade).</li>
+            <li>Apoie a emenda de 72 cm (Barrote 3) sobre o pontalete direito (x = 2,83) até o topo do poste de 194 cm (x = 3,55).</li>
+            <li>Faça pré-furo de 3 mm nas 2 talas de ripa de 45 cm e pregue 4 pregos 18 × 27 por tala, mais a mão-francesa curta de 35 cm (sobra do Caibro A) travando o poste na viga.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>A emenda da viga do fundo está apoiada direto sobre o pontalete direito e travada no poste de 194 cm.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Seu Caibro A (194 + 35 cm), peça de 72 cm (Barrote 3), 1 ripa (2 talas de 45 cm), 1 cantoneira em L, furadeira (broca 3 mm), pregos 18 × 27 e 22 × 48 e martelo.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="16"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-17">
+      <div class="step-top">
+        <div class="step-num">17</div>
+        <h3 class="step-title">Monte a viga da frente (2,81 m + emenda 71 cm)</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/17.webp?v=2611d" loading="lazy" alt="Passo 17: viga da frente em z = 1,40 m apoiada no calço do muro, braços e poste de eucalipto">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=17">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Em <b>z = 1,40 m</b>, topo a <b>1,80 m</b>; viga de <b>2,81 m</b> (Barrote 2) + emenda de <b>71 cm</b> (<b>Metade 1 da sua peça 90 × 13,5 × 6</b>) com 2 talas de <b>45 cm</b> pré-furadas até o poste de eucalipto em (3,50; 1,40).</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Corte o Barrote 2 em 2,81 m (guarde o toco de 18 cm para o 2º braço no fundo) e apoie em z = 1,40 m, do calço de 44 cm no muro esquerdo até x = 2,83 m.</li>
+            <li>Apoie a emenda de 71 cm (cortada da Metade 1 da sua peça 90 × 13,5 × 6) de x = 2,83 m até o topo do poste de eucalipto em (3,50; 1,40).</li>
+            <li>Una a emenda com 2 talas de ripa de 45 cm (pré-furadas com broca 3 mm) e 4 pregos 18 × 27 por tala.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>A viga da frente está reta a 1,80 m de altura de ponta a ponta (x = 0,02 a 3,55 m).</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Barrote 2 (2,81 m), peça de 71 cm (sua 90 × 13,5 × 6), 1 ripa (2 talas de 45 cm), furadeira, pregos 18 × 27 e 22 × 48 e martelo.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="17"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-18">
+      <div class="step-top">
+        <div class="step-num">18</div>
+        <h3 class="step-title">Pregue os 2 braços inclinados (1,40 m)</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/18.webp?v=2611d" loading="lazy" alt="Passo 18: dois braços inclinados de 1,40 m sobre as paredes dos canis apoiados nos pontaletes frontais">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=18">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p><b>2 braços de 1,40 m</b> (esquerdo = seu Caibro B <b>em pé 5 cm</b> em <b>x = 1,375</b>; direito = Barrote 3 em <b>x = 2,825</b>), sentados nos tocos de <b>18 cm</b> no fundo e nos pontaletes frontais de <b>37 e 18 cm</b> em z ≈ 0,95 m.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Assente o braço esquerdo (1,40 m do seu Caibro B, sempre em pé com 5 cm na vertical) em x = 1,375 m e o braço direito (1,40 m do Barrote 3) em x = 2,825 m.</li>
+            <li>Apoie a traseira de cada braço nos tocos de 18 cm e a frente sobre os pontaletes de 37 cm (esq) e 18 cm (dir) em z ≈ 0,95 m, sustentando a viga da frente (inclusive a emenda em x = 2,83 m).</li>
+            <li>Trave os cruzamentos com pregos 22 × 48 (pré-furo) e cantoneiras em L contra vento.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Os 2 braços sustentam a viga da frente (inclusive a emenda em x = 2,83 m) sem jogo.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Peça de 1,40 m (seu Caibro B em pé), peça de 1,40 m (Barrote 3), 2 tocos de 18 cm, cantoneiras em L, pregos 22 × 48, furadeira e martelo.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="18"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-19">
+      <div class="step-top">
+        <div class="step-num">19</div>
+        <h3 class="step-title">Confira o nível das vigas e fixe os 4 suportes da calha (em pé)</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/19.webp?v=2611d" loading="lazy" alt="Passo 19: conferência com nível das duas vigas e fixação dos 4 suportes de madeira da calha em pé">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=19">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Viga do fundo reta a <b>2,05 m</b>; viga da frente reta a <b>1,80 m</b>; <b>4 suportes de ~48 cm sempre em pé (3,5 cm na vertical)</b> feitos das suas peças de 147 e 62 cm.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Confira com o nível de bolha o alinhamento das 2 vigas (em z = 0,05 e z = 1,40 m).</li>
+            <li>Corte 3 pedaços de ~48 cm da sua madeira de 147 × 3,5 × 2 cm e o 4º da peça de 62 × 3 × 2 cm.</li>
+            <li>Parafuse os suportes sempre em pé (3,5 cm na vertical): os 2 das pontas por baixo da viga da frente e os 2 centrais na face lateral dos braços inclinados (evitando colisão e reduzindo o balanço para 35 cm).</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>As 2 vigas estão niveladas e os 4 apoios da calha estão firmes até a linha do beiral (z = 1,80 m).</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Nível de bolha, suas peças de 147 cm e 62 cm, serrote, parafusos e parafusadeira.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="19"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-20">
+      <div class="step-top">
+        <div class="step-num">20</div>
+        <h3 class="step-title">Instale a calha nos 4 suportes de madeira</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/20.webp?v=2611d" loading="lazy" alt="Passo 20: instalação da calha no beiral com descida para a direita">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=20">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Calha de <b>~3,72 m</b> em <b>z = 1,80 m</b> com caimento p/ a direita e o <b>seu Cano 1 (1,80 m × Ø 4,5 cm)</b> na descida em <b>x ≈ 3,66 m</b> jogando água para fora.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Parafuse os 4 suportes da calha nas pontas dos 4 apoios de madeira (nunca pendure na borda da telha!), deixando leve caimento da esquerda para a direita.</li>
+            <li>Encaixe a calha com as cabeceiras e o bocal de saída na ponta direita (x ≈ 3,66 m).</li>
+            <li>Conecte o seu Cano 1 (1,80 m × Ø 4,5 cm) como tubo de descida e o joelho inferior direcionando a água para fora do patamar e longe do poste enterrado.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>A calha está firme nos 4 apoios de madeira e escoa toda a água para fora à direita.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Kit calha 4 m + 4 suportes + bocal + 2 joelhos + seu Cano 1 (1,80 m × Ø 4,5 cm), furadeira/parafusadeira.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="20"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-21">
+      <div class="step-top">
+        <div class="step-num">21</div>
+        <h3 class="step-title">Confira o balanço do beiral (máx. 40 cm)</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/21.webp?v=2611d" loading="lazy" alt="Passo 21: conferência do balanço máximo de 40 cm além da viga da frente">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=21">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Viga da frente em <b>z = 1,40 m</b> → beiral das telhas em <b>z = 1,80 m</b> (balanço exato de <b>40 cm</b>, limite da Eternit Tropical 5 mm).</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Meça a distância entre o eixo da viga do fundo (z = 0,05 m) e o da viga da frente (z = 1,40 m): 1,35 m de vão entre apoios.</li>
+            <li>Marque a linha de beiral a 40 cm para frente da viga frontal (z = 1,80 m), garantindo que a ponta da telha pingue dentro da calha.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>As 2 vigas estão prontas e conferidas para receber as 4 telhas com beiral alinhado na calha.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Trena e linha.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="21"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-22">
+      <div class="step-top">
+        <div class="step-num">22</div>
+        <h3 class="step-title">Corte a 4ª telha no comprimento</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/22.webp?v=2611d" loading="lazy" alt="Passo 22: corte longitudinal da quarta telha para ficar com 60 cm de largura">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=22">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Largura final de <b>~60 cm</b> (comprimento de <b>1,83 m</b> mantido).</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Se não pediu o corte na loja, apoie bem a 4ª telha e marque ~60 cm de largura seguindo o vale da onda.</li>
+            <li>Vista máscara PFF2 e óculos de proteção.</li>
+            <li>Corte no comprimento com disco diamantado, molhando o corte o tempo todo para não levantar pó.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>A 4ª telha tem ~60 cm de largura, borda reta e sem trincas.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> 4ª telha Eternit 1,10 × 1,83 m, trena, lápis, esmerilhadeira com disco diamantado, água, máscara PFF2 e óculos.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="22"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-23">
+      <div class="step-top">
+        <div class="step-num">23</div>
+        <h3 class="step-title">Assente as 4 telhas da esquerda para direita</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/23.webp?v=2611d" loading="lazy" alt="Passo 23: posicionamento das três telhas inteiras e da quarta telha cortada à direita">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=23">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Recobrimento lateral de <b>1/4 de onda (5 cm)</b>; balanço lateral máximo de <b>10 cm</b>; cobre desde <b>10 cm</b> antes do muro esquerdo até <b>75 cm</b> além da parede do Canil 2.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Coloque a 1ª telha inteira na esquerda passando 10 cm para fora do muro esquerdo.</li>
+            <li>Assente a 2ª e a 3ª telhas inteiras encaixando 1/4 de onda (5 cm) sobre a telha anterior.</li>
+            <li>Assente a 4ª telha cortada por último à direita, conferindo que o balanço além da terça não passa de 10 cm.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>As 4 telhas estão alinhadas, com encaixe de 5 cm entre ondas e balanço de até 10 cm.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> 3 telhas inteiras (1,10 × 1,80 m), 1 telha cortada (~60 × 1,83 m), trena e luvas.</span></div>
+        <div class="tip-box">
+          <span class="step-label">Dica de técnica</span>
+          <p>Veja o alinhamento e encaixe de telhas no vídeo <a href="https://www.youtube.com/watch?v=ZtxeuNQ40qc" target="_blank" rel="noopener">como instalar telha (YouTube)</a>.</p>
+        </div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="23"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-24">
+      <div class="step-top">
+        <div class="step-num">24</div>
+        <h3 class="step-title">Fure e parafuse as 4 telhas</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/24.webp?v=2611d" loading="lazy" alt="Passo 24: furação na crista da onda e aperto dos 16 parafusos com arruela de vedação">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=24">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Furo na telha <b>10 mm</b>; pré-furo na madeira (pinus) <b>5 mm</b>; na <b>2ª e 5ª crista</b> das 3 telhas inteiras e na <b>1ª e 3ª crista</b> da 4ª telha cortada; <b>16 parafusos 5/16" × 110 mm</b>.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Fure a 2ª e a 5ª crista das 3 telhas inteiras (e a 1ª e 3ª crista da 4ª telha de 60 cm) com broca de 10 mm, somente sobre a viga do fundo (z = 0,05 m) e a viga da frente (z = 1,40 m).</li>
+            <li>Faça o pré-furo na madeira por dentro do furo usando broca de madeira de 5 mm (garante pega firme da rosca no pinus).</li>
+            <li>Coloque os 16 parafusos com arruela metálica e arruela de vedação, apertando só até a borracha vedar (sem esmagar).</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Os 16 parafusos estão firmes nas cristas e as borrachas encostadas na telha sem deformar a onda.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Furadeira, broca 10 mm, broca de madeira 5 mm, 16 parafusos galvanizados 5/16" × 110 mm com arruelas, chave de boca.</span></div>
+        <div class="tip-box">
+          <span class="step-label">Dica de técnica</span>
+          <p>Nunca fure o vale (parte baixa) da onda, onde corre água. Veja no vídeo <a href="https://www.youtube.com/watch?v=ZtxeuNQ40qc" target="_blank" rel="noopener">parafusar telha (YouTube)</a> e nas fotos:</p>
+          <div class="tip-photos">
+            <figure><img src="img/passos/telha-1-furar-crista.jpg" loading="lazy" alt="Furar sempre na crista da onda"><figcaption>Furar na crista</figcaption></figure>
+            <figure><img src="img/passos/telha-2-parafusar-epdm.jpg" loading="lazy" alt="Apertar só até a borracha vedar"><figcaption>Borracha vedando</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="24"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-25">
+      <div class="step-top">
+        <div class="step-num">25</div>
+        <h3 class="step-title">Cole a fita aluminizada no muro do fundo</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/25.webp?v=2611d" loading="lazy" alt="Passo 25: colagem da fita aluminizada autoadesiva fechando a fresta entre telha e muro">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=25">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Comprimento de <b>~3,75 m</b>; altura de <b>2,10 m</b>; fecha fresta de <b>~2 cm</b>.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Limpe o pó da borda traseira das telhas e da faixa do muro do vizinho (a 2,10 m de altura).</li>
+            <li>Cole a fita aluminizada de ponta a ponta (~3,75 m): metade da largura na telha, metade no muro.</li>
+            <li>Aperte bem com um pano ou rolete para vedar a fresta de ~2 cm e não entrar água de chuva pelo muro.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Toda a fresta traseira está coberta e a fita está bem colada sem bolhas abertas.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Fita aluminizada autoadesiva (10–15 cm × 5 m), pano seco e escada.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="25"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-26">
+      <div class="step-top">
+        <div class="step-num">26</div>
+        <h3 class="step-title">Feche os vãos altos com tela soldada</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/26.webp?v=2611d" loading="lazy" alt="Passo 26: fechamento dos vãos acima das paredes com tela soldada de meia polegada">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=26">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p><b>2,90 m</b> de tela malha <b>1/2"</b> (1,00 m alt.) <b>cortados ao meio na largura</b> (2 tiras de <b>50 cm × 2,90 m</b>); 5 ripas suas como guia superior.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Pregue 5 das suas ripas como guia logo abaixo das telhas em z = 1,00, x = 0 e x = 2,90 m.</li>
+            <li>Corte um pano de 2,90 m da tela 1/2" ao meio no sentido do comprimento, formando 2 tiras de 50 cm × 2,90 m.</li>
+            <li>Use a Tira 1 (50 × 290 cm) para fechar todo o vão frontal acima dos canis (48 × 290 cm); da Tira 2, corte 1,00 m para o vão acima do muro esquerdo (z = 0..1,00) e 1,00 m para o vão lateral direito do Canil 2 (z = 0..1,00). Nunca amarre na telha.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Não sobra nenhum vão aberto acima das paredes por onde entre gambá, rato ou ave silvestre.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Tela soldada 1/2", alicate de corte, grampos 3/4", martelo (ou buchas e parafusos).</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="26"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-27">
+      <div class="step-top">
+        <div class="step-num">27</div>
+        <h3 class="step-title">Tire a lona das cerâmicas</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/27.webp?v=2611d" loading="lazy" alt="Passo 27: retirada da lona das cerâmicas agora protegidas pelo telhado">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=27">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Faixa coberta pela <b>4ª telha</b> a <b>~1,9–2,0 m</b> de altura.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Retire a lona que cobria a pilha de cerâmicas na faixa lateral.</li>
+            <li>Guarde a lona limpa para usar na grade do Canil 1 na Etapa 6.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>As cerâmicas estão secas sob o telhado novo e a lona guardada.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Apenas as mãos para dobrar e guardar a lona.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="27"> Feito</label>
+      </div>
+    </article>
+  </section>
+
+  <!-- ETAPA 4 -->
+  <section class="stage" id="etapa-4">
+    <div class="stage-head">
+      <h2>Etapa 4 · Cal</h2>
+      <div class="stage-dur">Duração: 2 dias · Passos 28 e 29</div>
+    </div>
+
+    <article class="step-card" id="passo-28">
+      <div class="step-top">
+        <div class="step-num">28</div>
+        <h3 class="step-title">Lave piso e paredes dos canis</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/28.webp?v=2611d" loading="lazy" alt="Passo 28: escovação de piso e paredes dos dois canis com água sanitária">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=28">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Usar até <b>2 L</b> de água sanitária diluída em água.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Misture água com água sanitária em um balde.</li>
+            <li>Escove bem o piso e todas as paredes dos dois canis, alcançando frestas e cantos.</li>
+            <li>Enxágue com água limpa e deixe secar completamente.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Paredes e piso estão limpos, enxaguados e secos ao toque.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Água sanitária, balde, vassoura ou escovão, luvas e mangueira.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="28"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-29">
+      <div class="step-top">
+        <div class="step-num">29</div>
+        <h3 class="step-title">Passe duas demãos de cal hidratada</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/29.webp?v=2611d" loading="lazy" alt="Passo 29: pintura com cal hidratada nas paredes, vigas e pontaletes internos">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=29">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p><b>4 kg</b> de cal hidratada; <b>2 demãos</b>; aguardar <b>24 h</b>.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Coloque máscara PFF2, óculos e luvas antes de mexer com a cal.</li>
+            <li>Dissolva a cal hidratada em água até ficar com consistência de tinta rala.</li>
+            <li>Pinte paredes, vigas e pontaletes por dentro, esperando secar entre a 1ª e a 2ª demão.</li>
+            <li>Aguarde 24 horas para secagem total.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Paredes e madeiras internas estão brancas por igual e secas após 24 horas.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Cal hidratada, balde, broxa ou pincel largo, máscara PFF2, óculos e luvas.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="29"> Feito</label>
+      </div>
+    </article>
+  </section>
+
+  <!-- ETAPA 5 -->
+  <section class="stage" id="etapa-5">
+    <div class="stage-head">
+      <h2>Etapa 5 · Solário</h2>
+      <div class="stage-dur">Duração: ~2 fins de semana · Passos 30 a 38</div>
+    </div>
+
+    <article class="step-card" id="passo-30">
+      <div class="step-top">
+        <div class="step-num">30</div>
+        <h3 class="step-title">Marque com linha a mureta do solário</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/30.webp?v=2611d" loading="lazy" alt="Passo 30: marcação com linha do contorno da mureta na frente e na lateral direita">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=30">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Frente: <b>2,90 m</b> a <b>4,50 m</b> do muro do fundo (<b>2,50 m</b> de terra + <b>1,00 m</b> de patamar = <b>10,15 m²</b>); lateral direita alinhada à parede do Canil 2 (<b>x = 2,90 m</b>, de <b>1,00 m</b> a <b>4,50 m</b>).</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Estique a linha marcando a frente do solário ampliado a 4,50 m do muro do fundo (2,50 m de área de terra após o patamar).</li>
+            <li>Estique a linha da lateral direita alinhada com a face externa da parede do Canil 2 (x = 2,90 m), de z = 1,00 m até 4,50 m.</li>
+            <li>Confira o esquadro. A guia do patamar só se marca no passo 34, no prumo da calha.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>As linhas da frente e da lateral direita estão esticadas e no esquadro.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Trena, esquadro, linha e pequenas estacas.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="30"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-31">
+      <div class="step-top">
+        <div class="step-num">31</div>
+        <h3 class="step-title">Cave primeiro os 5 buracos de 57 cm das estacas</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/31.webp?v=2611d" loading="lazy" alt="Passo 31: abertura dos 5 buracos de 57 cm de profundidade na terra antes do baldrame">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=31">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p><b>5 buracos</b> de <b>57 cm</b> de fundo na terra (<b>z ≥ 2,05 m</b>, até a frente em <b>z = 4,44 m</b>); deixa o topo das estacas a <b>1,63 m</b> (livre sob a calha).</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Cave os 5 buracos de 57 cm com a cavadeira articulada antes de concretar o baldrame.</li>
+            <li>3 pontos para as estacas grossas (Ø 8–10 cm): 2 cantos da frente (z = 4,44 m) e o 2º batente da porta (z = 2,93 m).</li>
+            <li>2 pontos para as estacas finas (Ø 4–6 cm): meio da frente (x = 1,45; z = 4,44 m) e início da terra à direita (z = 2,05 m, que já serve como 1º batente da porta!).</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Os 5 buracos têm 57 cm de profundidade nas posições marcadas.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Cavadeira articulada e trena.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="31"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-32">
+      <div class="step-top">
+        <div class="step-num">32</div>
+        <h3 class="step-title">Aprume e soque as 5 estacas em camadas</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/32.webp?v=2611d" loading="lazy" alt="Passo 32: fixação das 5 estacas de eucalipto socadas em camadas com topo a 1,63 m">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=32">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Estacas de <b>2,20 m</b> enterradas <b>57 cm</b> → topo livre a <b>1,63 m</b> (passa por baixo da calha sem bater); camadas de <b>10 cm</b>.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Posicione as 3 estacas grossas (Ø 8–10) nos 2 cantos da frente e em z = 2,93 m (2º batente da porta), e as 2 finas (Ø 4–6) no meio da frente e em z = 2,05 m (1º batente da porta).</li>
+            <li>Soque firme em camadas de 10 cm de terra misturada com pedra/brita, conferindo o prumo a cada camada.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>As 5 estacas estão imóveis, no prumo e com o topo alinhado a 1,63 m de altura.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> 3 estacas Ø 8–10 cm, 2 estacas Ø 4–6 cm, terra com pedra, soquete e prumo.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="32"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-33">
+      <div class="step-top">
+        <div class="step-num">33</div>
+        <h3 class="step-title">Abra a vala entre as estacas e faça o baldrame</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/33.webp?v=2611d" loading="lazy" alt="Passo 33: vala rasa e baldrame de concreto 10 por 15 cm abraçando as estacas">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=33">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Baldrame de <b>10 × 15 cm</b> na terra (frente em <b>z = 4,50 m</b> e lateral direita de <b>z = 2,00 a 4,50 m</b>); cura de <b>1 dia</b>.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Abra a vala rasa entre as estacas já fincadas na terra.</li>
+            <li>Preencha com concreto (cimento, areia média e brita 1) abraçando o pé das estacas e nivele o topo.</li>
+            <li>Aguarde 1 dia antes de assentar a mureta.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>O baldrame está nivelado e curado por 24 horas.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Enxada, cimento, areia média, brita 1, colher de pedreiro e nível.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="33"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-34">
+      <div class="step-top">
+        <div class="step-num">34</div>
+        <h3 class="step-title">Assente a mureta, o seu cano de dreno Ø 7,5 cm e a guia do patamar</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/34.webp?v=2611d" loading="lazy" alt="Passo 34: mureta de 1 fiada com dreno de 7,5 cm e guia de meio-tijolo deitado na borda do patamar">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=34">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Mureta de <b>1 fiada em pé (~20 cm)</b>; dreno de <b>30 cm × Ø 7,5 cm</b> (cortado do seu cano de 95 cm, com tela 1/2" na boca); guia de <b>meio-tijolo deitado (~10 cm)</b> no prumo da borda de fora da calha (<b>z ≈ 1,80–1,85 m</b>).</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Assente 1 fiada de tijolo em pé (~20 cm) na frente (z = 4,50 m) e na lateral direita, deixando 30 cm do seu cano Ø 7,5 cm como dreno no ponto mais baixo (com um retalho de tela 1/2" na boca contra rato).</li>
+            <li>Na calçada, desça um prumo da borda de fora da calha e assente ali a guia de meio-tijolo deitado (~10 cm de altura), em z ≈ 1,80–1,85 m: os ~80 cm cobertos recebem a maravalha e os ~15–20 cm descobertos ficam em cimento liso.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>A mureta, o dreno Ø 7,5 cm e a guia de tijolo do patamar estão firmes e alinhados.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Tijolos 8 furos, 30 cm do seu cano Ø 7,5 cm, argamassa, colher de pedreiro, linha e nível.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="34"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-35">
+      <div class="step-top">
+        <div class="step-num">35</div>
+        <h3 class="step-title">Fixe as barras Ø 4–6 cm, o seu Cano 2 na base e as ripas</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/35.webp?v=2611d" loading="lazy" alt="Passo 35: barras de eucalipto roliço Ø 4–6 cm no topo a 1,63 m e seu Cano 2 na base pós-porta">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=35">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Eucalipto roliço <b>Ø 4–6 cm</b> (4 × 3,00 m + 1 × 2,20 m) no topo a <b>1,63 m</b> (livre sob a calha!) e na base da frente; <b>seu Cano 2 (1,51 m × Ø 4,5 cm)</b> na base pós-porta + <b>2 ripas sobrepostas</b> na parede do canil + <b>toco de 30 cm</b> no muro esq (z = 1,80 m).</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Parafuse 1 toco vertical de 30 cm (feito de 1 ripa sua) no muro esquerdo em z = 1,80 m para apoiar a ponta traseira da barra superior esquerda.</li>
+            <li>Pregue as barras de eucalipto Ø 4–6 cm no topo (1,63 m, passando livre por baixo da calha) e na base da frente; na base direita pós-porta (z = 2,93 → 4,44 m) prenda o seu Cano 2 (cortado em 1,51 m) e no patamar (z = 1,00 → 2,05 m) a 2ª peça de 105 cm da barra Ø 4–6 × 2,20 m.</li>
+            <li>Na parede do Canil 2 (z = 1,00 m), parafuse 2 das suas ripas sobrepostas em pé (bucha 8 mm) e prenda o rolo da lona de temporal (3,00 × 1,60 m) no topo do patamar.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Todo o contorno do solário está fechado no topo (1,63 m) e na base para receber a tela hexagonal.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> 4 barras Ø 4–6 × 3,00 m, 1 barra Ø 4–6 × 2,20 m, seu Cano 2 (1,80 m × Ø 4,5 cm), 4 ripas suas, buchas 8 mm, pregos e furadeira.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="35"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-36">
+      <div class="step-top">
+        <div class="step-num">36</div>
+        <h3 class="step-title">Monte a porta (0,80 × 1,30 m) com suas tábuas de 1,30 e 0,80 m</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/36.webp?v=2611d" loading="lazy" alt="Passo 36: porta de 0,80 por 1,30 m feita com suas tábuas 130 por 15 e 80 por 11,5 abertas ao meio">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=36">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Porta de <b>0,80 × 1,30 m</b> feita com as <b>suas tábuas de 130 × 15 × 2 cm e 80 × 11,5 × 2 cm abertas ao meio</b> + diagonal da sobra da peça 186 (<b>0 sarrafos comprados!</b>), instalada entre as estacas de <b>z = 2,05 e 2,93 m</b>.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Abra a sua tábua de 130 × 15 × 2 cm ao meio na largura (2 montantes de 130 × 7,5 cm) e a de 80 × 11,5 × 2 cm ao meio na largura (2 travessas de 80 × 5,7 cm); passe stain nas faces cortadas.</li>
+            <li>Monte o quadro da porta com a diagonal (sobra da peça 186) e instale logo após o patamar (z = 2,09 → 2,89 m), abrindo livre entre a mureta (0,20 m) e a barra superior (1,58 m).</li>
+            <li>Fixe as 2 dobradiças, o ferrolho e o mosquetão/cadeado.</li>
+            <li>Feche o vão entre o topo da porta (1,50 m) e a barra de cima com a sobra de 90 cm da tela 1/2", grampeada nas 2 estacas do batente.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>A porta abre e fecha suave acima da mureta e trava firme com o ferrolho e mosquetão.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Suas tábuas 130 × 15 × 2 cm e 80 × 11,5 × 2 cm + sobra da 186 × 7 × 1 cm, stain, pregos 17 × 21, serrote, kit porta (2 dobradiças, ferrolho e mosquetão) e parafusadeira.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="36"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-37">
+      <div class="step-top">
+        <div class="step-num">37</div>
+        <h3 class="step-title">Estique os fios de arame no teto</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/37.webp?v=2611d" loading="lazy" alt="Passo 37: cinco fios de arame liso esticados no teto do solário a cada 50 cm">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=37">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p><b>5 fios</b> no teto a cada <b>50 cm</b> + <b>1 fio</b> sob o beiral; arame liso nº 14 (<b>20 m</b> no total).</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Estique 5 fios de arame liso nº 14 no alto do solário, espaçados a cada 50 cm, para sustentar a tela do teto.</li>
+            <li>Estique mais 1 fio sob o beiral, ligando as estacas, para fechar bem o encontro com o telhado.</li>
+            <li>Prenda bem as pontas enrolando nas estacas ou em pregos dobrados.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Os 6 fios estão bem esticados, sem barriga no meio.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Arame liso galvanizado nº 14, alicate e trena.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="37"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-38">
+      <div class="step-top">
+        <div class="step-num">38</div>
+        <h3 class="step-title">Grampeie a tela hexagonal nas laterais e teto</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/38.webp?v=2611d" loading="lazy" alt="Passo 38: fixação da tela hexagonal de 1 polegada nas laterais, porta e teto do solário">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=38">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Tela hexagonal malha <b>1" × 1,50 m</b> (<b>13 m</b> comprados · <b>12,40 m</b> usados c/ 2,50 m de terra); 2 panos do teto girados 90° (<b>2 × 2,75 m</b> frente→fundo).</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Grampeie 3,00 m na frente, 2,60 m na lateral direita (descontando o vão de 80 cm da porta) e corte 1,30 m para a folha da porta (0,70 × 1,30 m).</li>
+            <li>Pegue o retalho de 0,80 × 1,30 m que sobra ao lado da folha da porta, divida em 4 tiras de 20 × 130 cm e feche de graça os 8 cm acima do muro esquerdo e os 2 triângulos sob o beiral.</li>
+            <li>No teto, estenda 2 panos longitudinais de 2,75 × 1,50 m (sentido frente→fundo, z = 1,75 → 4,50 m), emendados exatamente sobre o fio de arame central (x = 1,50 m). Nunca prenda na telha.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>O solário inteiro está fechado com tela esticada, sem frestas nem pontas soltas.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Tela hexagonal 1", arame recozido nº 18, grampos 3/4", martelo, alicate e luvas.</span></div>
+        <div class="tip-box">
+          <span class="step-label">Dica de técnica</span>
+          <p>Amarre as emendas de tela com arame nº 18 bem torcido e dobre as pontas para fora.</p>
+          <div class="tip-photos">
+            <figure><img src="img/passos/obra-4-grampear-tela-arame.jpg" loading="lazy" alt="Grampear tela no sarrafo e amarrar no arame"><figcaption>Grampear e amarrar tela</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="38"> Feito</label>
+      </div>
+    </article>
+  </section>
+
+  <!-- ETAPA 6 -->
+  <section class="stage" id="etapa-6">
+    <div class="stage-head">
+      <h2>Etapa 6 · Interior</h2>
+      <div class="stage-dur">Duração: 1 dia · Passos 39 a 42</div>
+    </div>
+
+    <article class="step-card" id="passo-39">
+      <div class="step-top">
+        <div class="step-num">39</div>
+        <h3 class="step-title">Monte o dormitório no Canil 1</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/39.webp?v=2611d" loading="lazy" alt="Passo 39: dois poleiros soltos sobre suportes, maravalha no chão e lona na grade do Canil 1">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=39">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Suportes a <b>45 cm</b> do piso, a <b>30 cm</b> e <b>65 cm</b> do fundo; poleiros de <b>1,30 m</b>; maravalha <b>5–8 cm</b>; lona <b>1,30 × 0,60 m</b>.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Corte 4 suportes de ~20 cm (da peça 104,5 × 3,5 × 2 se não for tratada) e parafuse nas paredes laterais a 45 cm do piso, a 30 cm e 65 cm do fundo, com bucha 8 mm.</li>
+            <li>Lixe os 2 poleiros não tratados de 1,30 m e apoie soltos sobre os suportes (para tirar na limpeza).</li>
+            <li>Espalhe 5–8 cm de maravalha no piso.</li>
+            <li>Prenda tela 1/2" na grade e a lona na metade de baixo (60 cm) contra vento.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Os poleiros encaixam sem balançar, a maravalha cobre o piso e a grade protege contra vento e predadores.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> 4 suportes ~20 cm, 4 buchas 8 mm, 2 poleiros não tratados 1,30 m, lixa, maravalha, tela 1/2", lona, furadeira e broca 8 mm.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="39"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-40">
+      <div class="step-top">
+        <div class="step-num">40</div>
+        <h3 class="step-title">Instale os 3 ninhos no Canil 2</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/40.webp?v=2611d" loading="lazy" alt="Passo 40: três baldes-ninho com prateleira rígida de 3 tábuas e 6 calços de ripa no Canil 2">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=40">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p><b>3 baldes</b> de 20 L; <b>6 calços de 28 cm</b> (feitos de 2 ripas suas); prateleira de <b>27 × 80 cm</b> (<b>3 tábuas 80 × 7 × 2</b> espaçadas de 3 cm); teto inclinado com a <b>4ª tábua de 80 + 2 cortes da peça de 186</b>.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Deite 2 baldes de 20 L a 15 cm do piso travados com 4 calços de 28 cm (feitos de 2 das suas ripas) e monte a prateleira por cima usando 3 tábuas de 80 × 7 × 2 cm espaçadas de 3 cm (27 cm de profundidade uniforme e firme).</li>
+            <li>Trave o 3º balde em cima da prateleira com os outros 2 calços e prenda a 4ª tábua de 80 cm + 2 cortes de 80 cm da peça de 186 inclinados por cima (evita poleiro).</li>
+            <li>Coloque maravalha e 1 ovo falso em cada balde, maravalha no piso e 1,30 m de tela 1/2" na grade.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Os 3 baldes estão firmes com maravalha e ovo falso, sem área plana no topo para dormir.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> 3 baldes 20 L, 4 tábuas 80 × 7 × 2 cm, peça de 186 × 7 × 1 cm, 3 ripas suas, buchas 8 mm, 3 ovos falsos, maravalha e tela 1/2".</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="40"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-41">
+      <div class="step-top">
+        <div class="step-num">41</div>
+        <h3 class="step-title">Equipe o patamar com maravalha, água e comedouro (seu cano Ø 7,5 cm)</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/41.webp?v=2611d" loading="lazy" alt="Passo 41: patamar com 5 cm de maravalha contida pela guia de tijolo, comedouro, bebedouro e banho de areia">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=41">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p><b>5 cm de maravalha</b> apenas nos <b>~80 cm cobertos da calçada</b> (contida pela guia de meio-tijolo no prumo da calha, deixando os <b>~15–20 cm descobertos em cimento liso</b>); bebedouro <b>5 L</b> + comedouro caseiro (galão 20 L + <b>sobra de 65 cm do seu cano Ø 7,5 cm</b>) sobre <b>2 tijolos</b> cada.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Espalhe 5 cm de maravalha grossa somente na faixa coberta da calçada (~80 cm junto aos canis, antes da guia de meio-tijolo), deixando os ~15–20 cm descobertos em cimento liso para a chuva escorrer sem molhar a cama.</li>
+            <li>Monte o comedouro caseiro usando o galão de 20 L e a sobra de 65 cm do seu cano Ø 7,5 cm, e apoie comedouro e bebedouro sobre 2 tijolos cada (para não entrar maravalha quando ciscarem).</li>
+            <li>Coloque a caixa de banho de areia + cinza na faixa coberta e o pote de calcário/farinha de ostra.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>O patamar está forrado com maravalha seca e os equipamentos elevados sobre tijolos.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Maravalha grossa, bebedouro 5 L, galão 20 L + 65 cm do seu cano Ø 7,5 cm, tijolos, caixa com areia grossa e cinza, pote de calcário.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="41"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-42">
+      <div class="step-top">
+        <div class="step-num">42</div>
+        <h3 class="step-title">Prepare a drenagem do solário (brita + areia grossa + palha)</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/42.webp?v=2611d" loading="lazy" alt="Passo 42: faixa de brita junto ao patamar e camada de areia grossa com palha e folhas nos 2,50 m de terra">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=42">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Faixa de brita de <b>22 cm</b> (<b>z = 2,00 → 2,22 m</b>) + camada de <b>areia grossa lavada</b> e <b>palha/folhas secas</b> nos <b>2,50 m</b> de terra (<b>z = 2,22 → 4,50 m</b>).</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Espalhe 3 latas de brita 1 na faixa de 22 cm logo após a guia do patamar (z = 2,00 → 2,22 m) para drenar respingos sem formar lama.</li>
+            <li>Forre o restante da terra (z = 2,22 → 4,50 m) com areia grossa lavada por baixo e uma camada generosa de folhas secas / palha por cima.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Toda a terra do solário está drenante e coberta com areia grossa e folhas secas.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> 3 latas de brita 1, areia grossa lavada, folhas secas do quintal e rastelo.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="42"> Feito</label>
+      </div>
+    </article>
+  </section>
+
+  <!-- ETAPA 7 -->
+  <section class="stage" id="etapa-7">
+    <div class="stage-head">
+      <h2>Etapa 7 · Aves e rotina</h2>
+      <div class="stage-dur">Duração: dia da soltura e rotina diária · Passos 43 a 45</div>
+    </div>
+
+    <article class="step-card" id="passo-43">
+      <div class="step-top">
+        <div class="step-num">43</div>
+        <h3 class="step-title">Inspecione e solte as poedeiras</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/43.webp?v=2611d" loading="lazy" alt="Passo 43: soltura das poedeiras no galinheiro pronto após conferência sanitária">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=43">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Lotação ideal: <b>8 a 12 poedeiras</b> (solário ampliado de <b>10,15 m²</b> + <b>2,6 m²</b> de canis).</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Confirme que todas as eventuais iscas do passo 8 foram recolhidas.</li>
+            <li>Compre de fornecedor que vacina e olhe embaixo das asas de cada ave antes de soltar (verifique se não há parasitas ou feridas).</li>
+            <li>Solte as aves com calma no galinheiro.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>As 8–10 poedeiras estão soltas, ativas e com água e ração disponíveis.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Caixa de transporte e inspeção visual embaixo das asas.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="43"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-44">
+      <div class="step-top">
+        <div class="step-num">44</div>
+        <h3 class="step-title">Siga a rotina de manhã e à noite</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/44.webp?v=2611d" loading="lazy" alt="Passo 44: rotina diária de abrir grades de manhã e recolher comedouro e fechar à noite">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=44">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p><b>2 horários</b> por dia (manhã e noite); <b>2 grades</b> fechadas à noite.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>De manhã: abra as 2 grades dos canis, troque a água do bebedouro e leve o comedouro para o patamar.</li>
+            <li>À noite: recolha o comedouro para o Canil 1 (para não atrair ratos), confira se todas subiram no poleiro e feche as 2 grades.</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>Todas as aves dormem no poleiro com as grades fechadas e sem ração exposta à noite.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Água limpa e ração diária.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="44"> Feito</label>
+      </div>
+    </article>
+
+    <article class="step-card" id="passo-45">
+      <div class="step-top">
+        <div class="step-num">45</div>
+        <h3 class="step-title">Mantenha os cuidados de cama e prevenção</h3>
+      </div>
+      <div class="step-body">
+        <div class="step-media">
+          <img class="main-img" src="img/passos-v2/45.webp?v=2611d" loading="lazy" alt="Passo 45: manutenção periódica da cama de maravalha, prevenção de pixilinga e dreno em chuva forte">
+          <div class="media-bar"><span class="zoom-hint">Toque na imagem para ampliar</span><a class="link-3d" href="quintal-completo.html?passo=45">ver em 3D →</a></div>
+        </div>
+        <div class="medida-box">
+          <span class="step-label">Medida</span>
+          <p>Cama seca com <b>5–8 cm</b> nos canis e <b>5 cm</b> nos ~80 cm cobertos da calçada; dreno de <b>Ø 7,5 cm</b> (seu cano) protegido com tela <b>1/2"</b> contra rato.</p>
+        </div>
+        <div class="step-block">
+          <span class="step-label">Faça</span>
+          <ol>
+            <li>Revire ou complete a cama de maravalha (canis e faixa coberta da calçada) e as folhas secas do solário sempre que necessário.</li>
+            <li>Faça inspeção periódica contra pixilinga nos poleiros soltos e cantos.</li>
+            <li>Em chuva forte com vento, desenrole a lona anti-temporal no beiral; em risco de alagamento externo, feche o dreno de Ø 7,5 cm por fora (seguindo as seções 3 e 4 do CONTEXTO-COMPLETO-PROJETO.md).</li>
+          </ol>
+        </div>
+        <div class="pronto-box">
+          <span class="step-label">Pronto quando</span>
+          <p>O galinheiro segue seco, ventilado, sem parasitas e com as poedeiras saudáveis.</p>
+        </div>
+        <div class="use-line"><span aria-hidden="true">🧰</span><span><b>Use:</b> Maravalha de reposição e rotina de inspeção.</span></div>
+      </div>
+      <div class="step-done-row">
+        <label class="chk-label"><input type="checkbox" class="step-chk" data-step="45"> Feito</label>
+      </div>
+    </article>
+  </section>
+
+  <!-- RECOLHÍVEIS NO FIM -->
+  <div class="extras">
+    <details class="extra-box" id="lista-compras">
+      <summary>Lista de compras</summary>
+      <div class="extra-content">
+        <h3>Madeireira (orçamento tabela Tapajós otimizado: R$ 320,90 p/ 2,50 m de terra)</h3>
+        <ul class="buy-list">
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="m1"><span><b>3</b> — Barrote <b>6 × 6 cm × 3,00 m</b> (cotar madeira mista até ~R$ 40; se pinus R$ 28,90/un, passar cupinicida + stain · <i>o 4º barrote foi eliminado usando sua peça de 90 × 13,5 × 6 cm aberta ao meio!</i>)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="m2"><span><b>3</b> — Estaca eucalipto tratado <b>Ø 8–10 cm × 2,20 m</b> (R$ 33,00/un · 2 cantos da frente + 2º batente da porta em z = 2,93)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="m3"><span><b>4</b> — Estaca/barra eucalipto tratado <b>Ø 4–6 cm × 2,20 m</b> (R$ 13,90/un · 1 estaca meio frente + 1 estaca/1º batente porta em z = 2,05 + <b>1 poste frente da faixa em 3,50; 1,40 enterrado 46 cm</b> + 1 barra lateral p/ topo do patamar)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="m4"><span><b>4</b> — Barra eucalipto tratado <b>Ø 4–6 cm × 3,00 m</b> (R$ 19,90/un · topo e base da frente + topo esquerdo 2,64 m + topo direito da terra 2,39 m · <i>0 sarrafos de pinus: a porta sai das suas tábuas 130 × 15 × 2 e 80 × 11,5 × 2 abertas ao meio!</i>)</span></label></li>
         </ul>
-      </li>
-      <li><b>Canil 2 (dividido 50% / 50%):</b>
-        <ul>
-          <li>A **`65 cm`** da parede do meio (`X_DIV = 2,10 m`), monte uma **divisória vertical** de sarrafo + tela `1/2"`, isolando as pilhas de **cerâmicas à direita** (`65 cm`).</li>
-          <li>À esquerda (`65 cm`): monte **3 baldes de 20 L deitados** (plástico sem emenda, com borda na boca, fáceis de lavar com mangueira): **2 embaixo, lado a lado, a `15 cm` do piso, e 1 em cima, sobre uma tábua, com uma tábua inclinada por cima** (contra poleiro), e 1 ovo falso cada. Cubra a grade com tela `1/2"`.</li>
-        </ul>
-      </li>
-      <li><b>Patamar coberto (`1,00 m`, cimento liso):</b>
-        <ul>
-          <li>Encoste o **comedouro** e o **bebedouro (5 L)** sobre **1 tijolo cada** junto à parede dos canis (sob o beiral; chuva com vento ainda respinga). <b>À noite, passe o comedouro para dentro do Canil 1</b>: o patamar só tem tela `1"`, e rato passa nela (ou use comedouro de pedal anti-rato).</li>
-          <li>Coloque a **caixa de banho de terra** (areia + cinza) e pote de **calcário/farinha de ostra**.</li>
-        </ul>
-      </li>
-    </ol>
-    <div class="diagram-box">
-      <svg viewBox="0 0 420 230">
-        <rect x="20" y="30" width="170" height="160" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
-        <text x="105" y="20" font-size="11" font-weight="bold" text-anchor="middle">Canil 1 (1,30 m)</text>
-        <rect x="24" y="172" width="162" height="16" fill="#fde68a"/>
-        <text x="105" y="184" font-size="9.5" fill="#92400e" text-anchor="middle">Maravalha grossa (5–8 cm)</text>
-        <line x1="22" y1="115" x2="188" y2="115" stroke="#92400e" stroke-width="6"/>
-        <text x="105" y="106" font-size="10" fill="#78350f" text-anchor="middle">2 poleiros a 45 cm</text>
-        <rect x="215" y="30" width="185" height="160" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
-        <text x="307" y="20" font-size="11" font-weight="bold" text-anchor="middle">Canil 2 (dividido 50% / 50%)</text>
-        <line x1="307" y1="30" x2="307" y2="190" stroke="#0369a1" stroke-width="3" stroke-dasharray="5 3"/>
-        <text x="307" y="208" font-size="10" fill="#0369a1" text-anchor="middle" font-weight="bold">Divisória vertical (tela + sarrafo)</text>
-        <rect x="220" y="135" width="40" height="40" fill="#d97706" opacity=".8" stroke="#78350f"/>
-        <rect x="263" y="135" width="40" height="40" fill="#d97706" opacity=".8" stroke="#78350f"/>
-        <rect x="220" y="90" width="40" height="40" fill="#d97706" opacity=".8" stroke="#78350f"/>
-        <polygon points="220,90 260,90 260,82" fill="#92400e"/>
-        <text x="262" y="75" font-size="9.5" fill="#78350f" text-anchor="middle">3 baldes (2+1)</text>
-        <rect x="315" y="135" width="76" height="52" fill="#94a3b8" stroke="#475569"/>
-        <line x1="315" y1="148" x2="391" y2="148" stroke="#475569"/>
-        <line x1="315" y1="161" x2="391" y2="161" stroke="#475569"/>
-        <line x1="315" y1="174" x2="391" y2="174" stroke="#475569"/>
-        <text x="353" y="126" font-size="10" fill="#334155" text-anchor="middle" font-weight="bold">Cerâmicas</text>
-      </svg>
-    </div>
-  </div>
-  <div class="res3d-row">
-    <div class="res3d">
-      <img src="img/3d/etapa-3.png" alt="Resultado 3D Etapa 3">
-      <div class="bar">
-        <span>🧊 3D após Etapa 3: Poleiros, Ninhos 50/50, Comedouro e Lona</span>
-        <a href="quintal-completo.html?etapa=3&view=galinheiroClose" target="_blank">Abrir Etapa 3 em 3D →</a>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ETAPA 4 -->
-<section id="etapa4">
-  <h2><span class="badge">Etapa 4 · Rotina</span> Chegada das aves, folhas secas e resultado final</h2>
-  <ol class="steps">
-    <li><b>Lotação recomendada:</b> com solário de `9 m²` e metade do Canil 2 para cerâmicas, <b>8 a 10 poedeiras</b> (Lohmann, Isa Brown ou Embrapa 051 — só fêmeas) vivem com mais conforto.</li>
-    <li><b>Cama na terra:</b> espalhe <b>folhas secas do quintal</b> na terra do solário e revire com ancinho 1×/semana (absorve o cocô e vira adubo sem cheiro).</li>
-    <li><b>Rotina diária (2 minutos):</b> de manhã, abra as duas grades, troque a água e leve o comedouro ao patamar; raspe os cocôs do patamar; à noite, recolha o comedouro para o Canil 1, confira se todas subiram no poleiro e feche as duas grades.</li>
-    <li><b>Enchente:</b> o piso dos canis fica só <b>`2–3 cm` acima do patamar</b> (medido), ou seja, `~12–13 cm` da terra. <b>Água acima de `~12 cm` já entra nos canis.</b> Quando a previsão for de chuva forte: tampe o dreno da mureta por fora (senão a água de fora entra por ele), suba ração e água num caixote/tijolos acima de `35 cm` e tire os ovos dos ninhos de baixo (`15 cm` do piso). As aves ficam a salvo no poleiro (`~57 cm` da terra). Depois, troque a maravalha molhada. A mureta de `20 cm` segura enxurrada até essa altura.</li>
-  </ol>
+        <h3>Loja de material de construção</h3>
+        <ul class="buy-list">
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l1"><span><b>1</b> — Telha Eternit <b>Tropical 5 mm 1,10 × 1,83 m</b> (igual às suas; alinhar pelo beiral da frente)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l2"><span><b>20</b> — Parafuso galvanizado <b>5/16" (8 mm) × 110 mm</b> + arruela metálica + arruela de vedação (16 usados + 4 de reserva)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l3"><span><b>8</b> — Cantoneira em L reforçada com parafusos (2 pontaletes do fundo + 2 pontaletes 57/56 cm + 1 base do poste 194 cm + 3 nos cruzamentos braços/vigas)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l4"><span><b>16</b> — Bucha <b>10 mm</b> com parafuso</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l5"><span><b>12</b> — Bucha <b>8 mm</b> com parafuso (suportes dos poleiros, tábuas do ninho, ripas verticais na parede do canil e toco de 30 cm no muro esq.)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l6"><span><b>½ kg</b> — Prego <b>22 × 48</b> (barrotes/vigas)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l7"><span><b>1 kg</b> — Prego <b>17 × 21</b> e <b>18 × 27</b> (sarrafos, talas com pré-furo, tela)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l8"><span><b>1 rolo</b> (ou 2 de 3 m) — Fita aluminizada autoadesiva <b>10–15 cm × 5 m</b> (fresta da telha com a parede do fundo, ~3,75 m)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l24"><span><b>1 kit (sem tubo de descida)</b> — Calha PVC/galvanizada (<b>4,0 m</b>) + 2 cabeceiras + 1 bocal + 4 suportes + 2 joelhos (<i>o tubo de descida já é o seu Cano 1 de 1,80 m × Ø 4,5 cm!</i>)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l9"><span><b>75</b> — Tijolo 8 furos (38 muretas + 10 guia do patamar no prumo da calha + <b>25 p/ subir 1 fiada na frente dos canis e 2 na direita do Canil 2</b> + 2 p/ base de comedouro/bebedouro)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l10"><span><b>2</b> — Cimento <b>50 kg</b> (contrapiso da faixa, mureta, baldrame, guia do patamar, fiadas extras e furos dos tijolos · <i>cortado o saco extra de 25 kg</i>)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l12"><span><b>11 latas de 18 L</b> — Areia média (8 alvenaria + 3 da faixa)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l25"><span><b>15 latas de 18 L</b> — Areia grossa lavada (camada drenante do solário de 2,50 m de terra + caixa de banho de areia)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l13"><span><b>7 latas de 18 L</b> — Brita 1 (4 do baldrame + 3 da faixa de drenagem z = 2,00–2,22 m)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l15"><span><b>13 m</b> — Tela hexagonal <b>1" × 1,50 m</b> fio BWG 22 (12,40 m usados c/ 2,50 m de terra; ou <b>11 m</b> se mantiver 2,00 m de terra)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l16"><span><b>6 m</b> — Tela <b>1/2"</b> (<b>1,00 m</b> alt. · <b>5,50 m usados</b> cortando 2,90 m ao meio nos vãos altos · soldada fio fino BWG 22/23 pela internet ou pinteiro 1/2")</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l17"><span><b>20 m</b> — Arame liso galvanizado nº 14 (16,4 m nos fios do teto + 3,6 m de sobra p/ amarrações; opcional +200 g de arame recozido nº 18 avulso)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l19"><span><b>1 pacote</b> — Grampo <b>3/4"</b></span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l20"><span><b>1</b> — Kit porta: 2 dobradiças + ferrolho + mosquetão/cadeado</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l26"><span><b>1 lata (~900 mL) + 1 pincel 2"</b> — Stain impregnante (não verniz) para madeira externa</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l27"><span><b>1 lata (~900 mL)</b> — Cupinicida incolor para madeira (se os 3 barrotes forem de pinus)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l21"><span><b>4 kg</b> — Cal hidratada</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l22"><span><b>2 L</b> — Água sanitária</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="l23"><span><b>1</b> — Disco diamantado para esmerilhadeira (ou peça para a loja cortar a 4ª telha)</span></label></li>
+        </ul>
 
-  <h3>Pixilinga (ácaros e piolhos de galinha)</h3>
-  <p style="font-size:13px;color:var(--mut);margin:4px 0 8px">O ácaro vermelho passa o dia escondido em <b>fresta de madeira, emenda de ninho e trinca de parede</b>, e sobe nas aves à noite. Por isso:</p>
-  <ul style="font-size:13.5px;line-height:1.6;margin:0 0 12px;padding-left:20px">
-    <li><b>Sem esconderijo:</b> caiar (cal hidratada com água) as paredes internas dos canis e as vigas antes de as aves entrarem (também tira o limo verde), e tirar toda a tralha e tábuas velhas soltas de perto dos canis.</li>
-    <li><b>Poleiros removíveis:</b> ficam <b>soltos, apoiados nos suportes</b> parafusados na parede, sem parafuso no próprio poleiro — assim saem inteiros para escaldar e tomar sol.</li>
-    <li><b>Ninhos de balde:</b> 3 baldes de 20 L deitados, de plástico, sem emenda, com borda na boca — lava fácil com mangueira.</li>
-    <li><b>Banho de terra:</b> caixa ou canto com areia e cinza de lenha (é o que elas fazem por conta própria contra parasita).</li>
-    <li><b>Pardal fora:</b> comedouro recolhido/protegido e tela no solário inteiro (pássaro de fora traz ácaro).</li>
-    <li><b>Ave nova:</b> comprar de fornecedor que vacina; antes de entrar no bando, olhar embaixo das asas e em volta da cloaca; manter 2–3 semanas separada.</li>
-    <li><b>Conferência 1× por mês, à noite:</b> passar papel branco ou lenço embaixo do poleiro e nas emendas. Pontinhos vermelhos ou cinza que se mexem são ácaro.</li>
-    <li><b>Se aparecer:</b> trocar toda a cama, escaldar os poleiros e os baldes, caiar de novo e tratar as aves com produto para aves da casa agropecuária, seguindo a bula. <b>Não verifiquei nenhum produto ou dose.</b> Pergunte lá ou a um veterinário.</li>
-  </ul>
-  <div class="res3d-row">
-    <div class="res3d">
-      <img src="img/3d/etapa-4.png" alt="Resultado Final 3D Etapa 4">
-      <div class="bar">
-        <span>🧊 Resultado Final em 3D (Etapa 4): Galinheiro Completo + Aves</span>
-        <a href="quintal-completo.html?etapa=4&view=galinheiro" target="_blank">Abrir Obra Completa em 3D →</a>
+        <h3>Agropecuária / casa</h3>
+        <ul class="buy-list">
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="a1"><span><b>4 sacos grandes</b> — Maravalha grossa (2 canis + 5 cm no patamar)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="a2"><span><b>3</b> — Baldes de 20 L, sem emenda, com borda na boca (ninhos)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="a3"><span><b>1</b> — Bebedouro 5 L</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="a4"><span><b>1</b> — Comedouro: galão 20 L + cano 100 mm (caseiro)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="a5"><span><b>1 + 1</b> — Lona/ráfia <b>1,30 × 0,60 m</b> (grade do Canil 1) + lona <b>3,00 × 1,60 m</b> (cortina anti-temporal no patamar)</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="a6"><span><b>1 pote</b> — Calcário ou farinha de ostra</span></label></li>
+          <li><label class="buy-item"><input type="checkbox" class="buy-chk" data-buy="a7"><span><b>3</b> — Ovos falsos</span></label></li>
+        </ul>
+
+        <h3>Ferramentas (comprar ou emprestar)</h3>
+        <p>Furadeira, broca de madeira <b>5 mm</b> (pré-furo da telha em pinus) e <b>3 mm</b> (pré-furo das talas), brocas vídea <b>8 mm</b> e <b>10 mm</b>, serrote, esquadro, trena, prumo, nível, linha, colher de pedreiro, enxada, cavadeira articulada, alicate, chave de boca ou parafusadeira, esmerilhadeira (ou corte na loja), luvas, máscara PFF2 e óculos.</p>
       </div>
-    </div>
+    </details>
+
+        <details class="extra-box" id="madeira-existente">
+      <summary>Madeira e canos que você já tem (100% aproveitados)</summary>
+      <div class="extra-content">
+        <ul class="clean-list">
+          <li><b>Caibro A (235 × 5 × 4 cm):</b> <b>194 cm</b> = poste do fundo da faixa em (3,50; 0,05) sobre o contrapiso + <b>35 cm</b> = mão-francesa curta travando o poste na viga do fundo.</li>
+          <li><b>Caibro B (235 × 5 × 4 cm):</b> <b>140 cm (usar em pé: 5 cm alt.)</b> = braço inclinado esquerdo (x = 1,375) + <b>79 cm</b> = pontalete do fundo na parede C1.</li>
+          <li><b>14 ripas (99 × 2,5 × 2 cm):</b> <b>2 ripas</b> = 4 talas de 45 cm (pré-furadas) para as emendas das vigas (x = 2,83); <b>5 ripas</b> = guias sob a telha em z = 1,00, x = 0 e x = 2,90 para grampear a tela 1/2"; <b>2 ripas sobrepostas</b> = montante vertical na parede do Canil 2 (z = 1,00, elimina 1 sarrafo de pinus!); <b>1 ripa (2 × 30 cm)</b> = toco vertical no muro esquerdo (z = 1,80) para apoiar a ponta da barra topo-esq; <b>1 ripa</b> de reserva (a ripa de 99 cm não fechava o vão de 1,05 m do patamar); <b>2 ripas</b> = 6 calços de 28 cm dos 3 baldes; <b>1 ripa</b> = travessas da prateleira do ninho. (1 ripa de reserva).</li>
+          <li><b>4 tábuas (80 × 7 × 2 cm) + peça de 186 × 7 × 1 cm:</b> <b>3 tábuas de 80 × 7 × 2</b> espaçadas de 3 cm = prateleira uniforme de 27 cm (espessura 2 cm) para o 3º balde; <b>4ª tábua de 80 + 2 cortes de 80 cm da peça de 186</b> = teto inclinado por cima.</li>
+          <li><b>104,5 × 3,5 × 2 cm:</b> 4 suportes de poleiro de <b>~20 cm</b> (poleiros 2 × 1,30 m improvisados fora do orçamento com madeira não tratada).</li>
+          <li><b>147 × 3,5 × 2</b> e <b>62 × 3 × 2 cm:</b> viram os <b>4 suportes de ~48 cm (sempre em pé: 3,5 cm na vertical)</b> para segurar a calha (os 2 centrais parafusados na lateral dos braços inclinados).</li>
+          <li><b>90 × 13,5 × 6 cm:</b> <b>aberta ao meio no comprimento (2 peças de 90 × 6,5 × 6 cm)</b>: Metade #1 = <b>71 cm</b> (emenda da viga da frente) + <b>18 cm</b> (pontalete frontal dir); Metade #2 = <b>44 cm</b> (calço frontal muro esq) + <b>37 cm</b> (pontalete frontal esq) → <b>elimina o 4º Barrote 6 × 6 × 3,00 m na Tapajós (-R$ 28,90)!</b></li>
+          <li><b>130 × 15 × 2 cm</b> e <b>80 × 11,5 × 2 cm:</b> <b>abertas ao meio na largura</b>: a de 130 × 15 × 2 vira os <b>2 montantes verticais da porta (2 × 130 × 7,5 cm)</b> e a de 80 × 11,5 × 2 vira as <b>2 travessas horizontais da porta (2 × 80 × 5,7 cm)</b> → <b>elimina os 2 sarrafos de pinus na Tapajós (-R$ 21,00)!</b></li>
+          <li><b>2 canos de 180 cm × Ø 4,5 cm:</b> <b>Cano 1 (180 cm)</b> = tubo vertical de descida da calha em x = 3,66 m (elimina a compra do tubo na loja!); <b>Cano 2 (cortado em 151 cm)</b> = barra inferior pós-porta sobre a mureta direita (z = 2,93 → 4,44 m, elimina 1 barra de eucalipto Ø 4–6 × 2,20 m na Tapajós: -R$ 13,90!).</li>
+          <li><b>1 cano de 95 cm × Ø 7,5 cm:</b> <b>30 cm</b> = dreno da mureta frontal (com tela 1/2" na boca contra rato, elimina a compra do cano 40 mm na loja!); <b>65 cm restantes</b> = tubo/bocal do comedouro caseiro (elimina a compra do cano de 100 mm!).</li>
+        </ul>
+        <p style="margin-top:12px"><b>Atenção:</b> se alguma dessas madeiras for <b>tratada</b>, ela não vai em suporte de poleiro, ninho nem comedouro (as aves bicam). Nesse caso, os calços/suportes saem das sobras da peça 186 ou de 1 sarrafo de pinus extra.</p>
+      </div>
+    </details>
+
+        <details class="extra-box" id="plano-corte">
+      <summary>Plano de corte (telhado c/ 3 barrotes, solário 2,50 m de terra e telas)</summary>
+      <div class="extra-content">
+        <p>Medidas em <b>cm</b> para os <b>3 barrotes novos (6 × 6 cm × 3,00 m)</b>, sua peça <b>90 × 13,5 × 6 cm</b> aberta ao meio, seus <b>2 caibros (235 × 5 × 4 cm)</b> e os eucaliptos. Meça a altura real das paredes no local (medidas reais) antes de serrar os pontaletes.</p>
+        <ul class="clean-list">
+          <li><b>Seu Caibro A (235 cm):</b> <b>194 cm</b> poste do fundo da faixa (sobre os 5 cm do contrapiso) + <b>35 cm</b> mão-francesa curta de travamento · <i>sobra 6 cm</i></li>
+          <li><b>Seu Caibro B (235 cm):</b> <b>140 cm</b> braço inclinado esquerdo (x = 1,375, em pé 5 cm) + <b>79 cm</b> pontalete do fundo (parede C1) · <i>sobra 16 cm</i></li>
+          <li><b>Barrote 1 (300 cm):</b> <b>281 cm</b> viga do fundo (termina sobre o pontalete direito em x = 2,83) + <b>18 cm</b> toco de apoio sob o braço esq no fundo · <i>sobra 1 cm (serra)</i></li>
+          <li><b>Barrote 2 (300 cm):</b> <b>281 cm</b> viga da frente (termina sobre o braço direito em x = 2,83) + <b>18 cm</b> toco de apoio sob o braço dir no fundo · <i>sobra 1 cm (serra)</i></li>
+          <li><b>Barrote 3 (300 cm):</b> <b>140 cm</b> braço inclinado direito (x = 2,825) + <b>72 cm</b> emenda da viga do fundo (x = 2,83 → 3,55) + <b>44 cm</b> pontalete do fundo no muro esq + <b>41 cm</b> pontalete do fundo na parede C2 (sobre as 2 fiadas extras) · <i>sobra 3 cm</i></li>
+          <li><b>Sua peça 90 × 13,5 × 6 cm (aberta ao meio = 2 × 90 × 6,5 × 6 cm):</b> <b>Metade #1 (90 cm)</b> = <b>71 cm</b> emenda da viga da frente (x = 2,83 → 3,54) + <b>18 cm</b> pontalete frontal do braço dir (sobre as 2 fiadas extras); <b>Metade #2 (90 cm)</b> = <b>44 cm</b> calço frontal no muro esq + <b>37 cm</b> pontalete frontal do braço esq (sobre a 1 fiada extra) · <i>sobra 1 e 9 cm</i></li>
+          <li><b>Poste frente da faixa (eucalipto Ø 4–6 × 220 cm):</b> <b>sem serrar</b> (46 cm enterrado em 3,50; 1,40 e 1,74 m livres até a viga) · <i>sobra 0 cm</i></li>
+          <li><b>4 Barras Ø 4–6 × 300 cm (solário 2,50 m terra):</b> #1 = <b>288 cm</b> topo frente; #2 = <b>288 cm</b> base frente; #3 = <b>264 cm</b> topo esq (z = 1,80 → 4,44); #4 = <b>239 cm</b> topo dir terra (z = 2,05 → 4,44).</li>
+          <li><b>1 Barra Ø 4–6 × 220 cm + Seu Cano 2 (180 × Ø 4,5 cm):</b> barra #1 = <b>105 + 105 cm</b> (topo e base direitos do patamar z = 1,00 → 2,05; sobra 10 cm); <b>seu Cano 2 = 151 cm</b> (base direita pós-porta sobre a mureta z = 2,93 → 4,44).</li>
+          <li><b>Suas tábuas 130 × 15 × 2 e 80 × 11,5 × 2 cm (porta 0,80 × 1,30 m):</b> 130 × 15 × 2 aberta ao meio = <b>2 montantes de 130 × 7,5 cm</b>; 80 × 11,5 × 2 aberta ao meio = <b>2 travessas de 80 × 5,7 cm</b> (diagonal sai da sobra da peça 186).</li>
+        </ul>
+        <h4 style="margin:14px 0 6px">Plano de corte otimizado das telas (metros lineares)</h4>
+        <ul class="clean-list">
+          <li><b>Tela 1/2" (rolo 1,00 m alt. · comprar só 6 m!):</b> <b>1,30 + 1,30 m</b> (grades dos 2 canis = 2,60 m) + <b>2,90 m cortados ao meio na largura (2 tiras de 50 cm × 2,90 m)</b>: a Tira 1 fecha o vão frontal acima dos canis (48 × 290 cm, sobre 1 fiada extra de tijolo); da Tira 2, 1,00 m fecha o vão acima do muro esquerdo nos canis (z = 0..1,00), 1,00 m fecha o vão lateral direito do Canil 2 (z = 0..1,00, sobre 2 fiadas extras) e os 90 cm que sobram fecham o vão acima da porta = <b>5,50 m usados</b>.</li>
+          <li><b>Tela hexagonal 1" (rolo 1,50 m alt. · comprar 13 m p/ 2,50 m de terra ou 11 m p/ 2,00 m):</b> <b>3,00 m</b> (frente) + <b>2,60 m</b> (lateral direita sem o vão da porta) + <b>1,30 m</b> (folha da porta 0,70 × 1,30 m; o retalho lateral de 0,80 × 1,30 m vira 4 tiras de 20 × 130 cm que fecham de graça os 8 cm acima do muro esquerdo e os 2 triângulos sob o beiral) + <b>2,75 + 2,75 m</b> (2 panos do teto girados 90° no sentido frente→fundo z = 1,75..4,50, emendados sobre o fio central x = 1,50) = <b>12,40 m usados</b>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="extra-box" id="nao-verificado">
+      <summary>Não verificado</summary>
+      <div class="extra-content">
+        <ul>
+          <li>Se a 4ª telha de <b>1,83 m</b> da loja é do mesmo perfil das suas (Tropical 5 mm <b>1,10 × 1,80</b>): levar uma foto da etiqueta.</li>
+          <li>A altura exata de cada parede dos canis e do muro esquerdo no local (medir no passo 3 antes de serrar os pontaletes) e a posição da tubulação da fossa perto do furo de <b>(3,50; 1,40)</b>.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="extra-box" id="glossario">
+      <summary>Mini-glossário da obra</summary>
+      <div class="extra-content">
+        <ul class="clean-list">
+          <li><b>Pontalete:</b> toco de madeira em pé que apoia as terças sobre as paredes ou no muro.</li>
+          <li><b>Terça:</b> viga horizontal de madeira que atravessa o telhado de um lado ao outro para apoiar os caibros.</li>
+          <li><b>Caibro inclinado:</b> madeira inclinada que vai do fundo até a frente, apoiada nas terças.</li>
+          <li><b>Testeira:</b> madeira presa na borda da frente, na ponta dos caibros, onde também se parafusa a frente da telha.</li>
+          <li><b>Mão-francesa:</b> escora em diagonal que segura a ponta nova da terça na parede lateral do Canil 2.</li>
+          <li><b>Tala:</b> pedaço de ripa pregado dos dois lados para unir uma madeira na outra na emenda.</li>
+          <li><b>Crista (da telha):</b> parte alta da onda da telha, onde se faz o furo do parafuso (nunca no vale).</li>
+          <li><b>Prego 22 × 48:</b> prego grande e grosso usado para pregar caibros e terças (sempre com pré-furo para não rachar).</li>
+          <li><b>Baldrame:</b> viga de concreto rasa no chão que serve de base firme para a mureta de tijolos.</li>
+        </ul>
+      </div>
+    </details>
   </div>
-</section>
 
 </main>
 
-<div id="lb" onclick="this.classList.remove('open')">
+<div class="stage-drawer" id="stage-drawer" aria-label="Ir para etapa">
+  <a href="#etapa-1"><span>Etapa 1 · Faixa lateral</span><span class="d-meta">1–5</span></a>
+  <a href="#etapa-2"><span>Etapa 2 · Limpeza dos canis</span><span class="d-meta">6–8</span></a>
+  <a href="#etapa-3"><span>Etapa 3 · Telhado</span><span class="d-meta">9–27</span></a>
+  <a href="#etapa-4"><span>Etapa 4 · Cal</span><span class="d-meta">28–29</span></a>
+  <a href="#etapa-5"><span>Etapa 5 · Solário</span><span class="d-meta">30–38</span></a>
+  <a href="#etapa-6"><span>Etapa 6 · Interior</span><span class="d-meta">39–42</span></a>
+  <a href="#etapa-7"><span>Etapa 7 · Aves e rotina</span><span class="d-meta">43–45</span></a>
+  <a href="#lista-compras"><span>Lista de compras e extras</span><span class="d-meta">fim</span></a>
+</div>
+
+<nav class="bottom-nav" aria-label="Navegação entre passos">
+  <div class="bottom-nav-inner">
+    <div class="nav-pager">
+      <button type="button" class="nav-btn" id="btn-prev" aria-label="Passo anterior">◀</button>
+      <span class="nav-pos" id="nav-pos">Passo 1/45</span>
+      <button type="button" class="nav-btn" id="btn-next" aria-label="Próximo passo">▶</button>
+    </div>
+    <button type="button" class="nav-stages-btn" id="btn-stages">Etapas</button>
+  </div>
+</nav>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <button type="button" id="lb-close" aria-label="Fechar imagem">✕ Fechar</button>
   <img id="lb-img" src="" alt="">
   <div id="lb-cap"></div>
 </div>
 
 <script>
-let tStep = 1, tTimer = null;
-function setTelhadoStep(n) {
-  tStep = n;
-  for (let i = 1; i <= 4; i++) {
-    document.getElementById('t_p' + i).style.opacity = i <= n ? '1' : '0.12';
-  }
-  document.querySelectorAll('[data-ts]').forEach(b => b.classList.toggle('on', +b.dataset.ts === n));
-}
-function toggleTelhadoAnim() {
-  const btn = document.getElementById('btnPlayT');
-  if (tTimer) { clearInterval(tTimer); tTimer = null; btn.textContent = '▶️ Auto'; }
-  else {
-    tTimer = setInterval(() => setTelhadoStep((tStep % 4) + 1), 2200);
-    btn.textContent = '⏸️ Auto';
-  }
-}
-setTelhadoStep(1);
-tTimer = setInterval(() => setTelhadoStep((tStep % 4) + 1), 2200);
+(function(){
+  var KEY_STEPS = 'galinheiro_v2_steps';
+  var KEY_BUY = 'galinheiro_v2_buy';
+  var currentStep = 1;
+  var TOTAL_STEPS = 45;
 
-// Lightbox para qualquer imagem do guia
-document.querySelectorAll('img').forEach(img => {
-  if (img.id === 'lb-img') return;
-  img.addEventListener('click', () => {
-    document.getElementById('lb-img').src = img.src;
-    document.getElementById('lb-cap').textContent = img.alt || '';
-    document.getElementById('lb').classList.add('open');
+  function loadMap(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+  function saveMap(key, map) {
+    try {
+      localStorage.setItem(key, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  var navPos = document.getElementById('nav-pos');
+  var btnPrev = document.getElementById('btn-prev');
+  var btnNext = document.getElementById('btn-next');
+  var btnStages = document.getElementById('btn-stages');
+  var drawer = document.getElementById('stage-drawer');
+
+  function updateNav(n) {
+    currentStep = Math.max(1, Math.min(TOTAL_STEPS, n));
+    if (navPos) navPos.textContent = 'Passo ' + currentStep + '/' + TOTAL_STEPS;
+    if (btnPrev) btnPrev.disabled = currentStep <= 1;
+    if (btnNext) btnNext.disabled = currentStep >= TOTAL_STEPS;
+  }
+
+  function goToStep(n) {
+    var target = document.getElementById('passo-' + n);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      updateNav(n);
+    }
+  }
+
+  if (btnPrev) btnPrev.addEventListener('click', function() { goToStep(currentStep - 1); });
+  if (btnNext) btnNext.addEventListener('click', function() { goToStep(currentStep + 1); });
+  if (btnStages && drawer) {
+    btnStages.addEventListener('click', function() {
+      drawer.classList.toggle('open');
+    });
+    drawer.querySelectorAll('a').forEach(function(a) {
+      a.addEventListener('click', function() {
+        drawer.classList.remove('open');
+      });
+    });
+  }
+
+  var stepState = loadMap(KEY_STEPS);
+  document.querySelectorAll('.step-chk').forEach(function(chk) {
+    var id = chk.dataset.step;
+    var num = parseInt(id, 10);
+    var card = chk.closest('.step-card');
+    if (stepState[id]) {
+      chk.checked = true;
+      if (card) card.classList.add('done');
+    }
+    chk.addEventListener('change', function() {
+      stepState[id] = chk.checked;
+      if (card) card.classList.toggle('done', chk.checked);
+      saveMap(KEY_STEPS, stepState);
+      if (chk.checked && num < TOTAL_STEPS) {
+        setTimeout(function() { goToStep(num + 1); }, 180);
+      }
+    });
   });
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lb').classList.remove('open'); });
+
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.id || '';
+          var m = id.match(/^passo-(\d+)$/);
+          if (m) updateNav(parseInt(m[1], 10));
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+    document.querySelectorAll('.step-card').forEach(function(c) { obs.observe(c); });
+  }
+  updateNav(1);
+
+  var buyState = loadMap(KEY_BUY);
+  document.querySelectorAll('.buy-chk').forEach(function(chk) {
+    var id = chk.dataset.buy;
+    var label = chk.closest('.buy-item');
+    if (buyState[id]) {
+      chk.checked = true;
+      if (label) label.classList.add('checked');
+    }
+    chk.addEventListener('change', function() {
+      buyState[id] = chk.checked;
+      if (label) label.classList.toggle('checked', chk.checked);
+      saveMap(KEY_BUY, buyState);
+    });
+  });
+
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-cap');
+  var lbClose = document.getElementById('lb-close');
+
+  document.querySelectorAll('img').forEach(function(img) {
+    if (img.id === 'lb-img') return;
+    img.addEventListener('click', function() {
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || '';
+      lbCap.textContent = img.alt || '';
+      lb.classList.add('open');
+    });
+  });
+
+  if (lbClose) lbClose.addEventListener('click', function() { lb.classList.remove('open'); });
+  lb.addEventListener('click', function(e) {
+    if (e.target === lb) lb.classList.remove('open');
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      lb.classList.remove('open');
+      if (drawer) drawer.classList.remove('open');
+    }
+  });
+})();
 </script>
 </body>
 </html>

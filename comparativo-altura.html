@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulação Animada — Altura dos Canis e Ergonomia</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  h1 { font-size: 1.3rem; font-weight: 700; }
+  .sub { color: var(--muted); font-size: 0.9rem; }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .card-btn {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .card-btn:hover { border-color: #64748b; }
+  .card-btn.active {
+    border-color: var(--accent);
+    background: #172554;
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .card-btn .title {
+    font-weight: 700;
+    font-size: 0.98rem;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .badge {
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .badge.green { background: rgba(34,197,94,0.2); color: #4ade80; }
+  .badge.amber { background: rgba(245,158,11,0.2); color: #fbbf24; }
+  .badge.blue { background: rgba(56,189,248,0.2); color: #38bdf8; }
+  .card-btn .desc { font-size: 0.83rem; color: var(--muted); line-height: 1.35; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: var(--panel);
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+  }
+  .toolbar label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+  .action-btn {
+    background: #334155;
+    color: var(--text);
+    border: 1px solid #475569;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .action-btn.active {
+    background: var(--accent);
+    color: #0f172a;
+    border-color: var(--accent);
+  }
+  .slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .stage-wrap {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 78%, #292524 78%, #1c1917 100%);
+    border-radius: 8px;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .metric {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .metric .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .metric .v { font-size: 1.05rem; font-weight: 700; margin-top: 3px; }
+  .metric .s { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Corte Lateral Animado (Escala Real) — Mexer ou Não na Altura dos Canis?</h1>
+    <div class="sub">Veja como fica a sua postura (em escala real) ao entrar no solário, pisar no patamar, abrir a grade e limpar o canil com o rodo.</div>
+  </div>
+</header>
+
+<div class="controls">
+  <button class="card-btn" id="btn-baixo" onclick="setModo('baixo')">
+    <div class="title">
+      <span>1. Sem subir telhado (telha 1,80 m inteira)</span>
+      <span class="badge amber">Mais barato · Bate cabeça</span>
+    </div>
+    <div class="desc">
+      Telha apoia direto nas paredes atuais (`1,45 m` fundo → `1,15 m` beiral). Como a telha tem `1,80 m`, ela avança **`75 cm` sobre o patamar a `1,15 m` de altura**: você precisa agachar antes de chegar na porta.
+    </div>
+  </button>
+
+  <button class="card-btn active" id="btn-baixo_curto" onclick="setModo('baixo_curto')">
+    <div class="title">
+      <span>2. Sem subir telhado + Beiral curto (`30 cm`)</span>
+      <span class="badge green">Melhor custo-benefício</span>
+    </div>
+    <div class="desc">
+      Mantém os canis na altura original (`1,45 m → 1,23 m`), mas a telha do canil avança só `30 cm` (`z = 1,30 m`) e o teto do solário (`1,70 m`) cobre o resto. **Você fica em pé no patamar** e gasta só **`3 m` de tela `1/2"`**!
+    </div>
+  </button>
+
+  <button class="card-btn" id="btn-alto" onclick="setModo('alto')">
+    <div class="title">
+      <span>3. Subindo o telhado (v2 atual: `2,06 → 1,73 m`)</span>
+      <span class="badge blue">Mais alto · Mais caro</span>
+    </div>
+    <div class="desc">
+      Sobe o telhado todo sobre pontaletes de `80 cm` e `58 cm`. Você caminha em pé sob o beiral (`1,73 m`), mas abre vãos altos de `55–80 cm` acima das paredes dos canis (exige `+3 a 6 m` de tela e mais madeira).
+    </div>
+  </button>
+</div>
+
+<div class="toolbar">
+  <label>Ação da simulação:</label>
+  <button class="action-btn active" id="act-andar" onclick="setAcao('andar')">1. Caminhar e abrir a grade</button>
+  <button class="action-btn" id="act-rodo" onclick="setAcao('rodo')">2. Limpar canil com rodo (de fora)</button>
+  <button class="action-btn" id="act-ovos" onclick="setAcao('ovos')">3. Pegar ovos / abastecer comedouro</button>
+
+  <div class="slider-wrap">
+    <label for="alturaPessoa">Sua altura:</label>
+    <input type="range" id="alturaPessoa" min="1.60" max="1.90" step="0.01" value="1.75" oninput="atualizarAltura(this.value)">
+    <span id="alturaVal" style="font-weight:700; font-size:0.9rem;">1,75 m</span>
+  </div>
+</div>
+
+<div class="stage-wrap">
+  <canvas id="simCanvas" width="1100" height="520"></canvas>
+</div>
+
+<div class="metrics" id="metricsBox"></div>
+
+<script>
+const canvas = document.getElementById('simCanvas');
+const ctx = canvas.getContext('2d');
+
+let modo = 'baixo_curto'; // 'baixo' | 'baixo_curto' | 'alto'
+let acao = 'andar';       // 'andar' | 'rodo' | 'ovos'
+let alturaUsuario = 1.75; // metros
+let t = 0;
+
+const DADOS = {
+  baixo: {
+    nome: '1. Telhado Baixo c/ Telha Inteira (1,80 m)',
+    telaCanil: '3,0 m de tela 1/2" (~R$ 55 a R$ 90)',
+    madeiraExtra: 'Só 2 barrotes de apoio sobre a alvenaria (sem pontaletes altos nem braços)',
+    ergonomia: 'Ruim perto da grade: beiral a 1,15 m avança 75 cm no patamar (obriga a curvar as costas a 75 cm da porta)',
+    protecaoChuva: 'Lateral e fundo 100% parede de tijolo até a telha (sem vão alto de tela)',
+    corStatus: '#f59e0b'
+  },
+  baixo_curto: {
+    nome: '2. Telhado Baixo + Beiral Curto (30 cm) + Marquise Alta',
+    telaCanil: '3,0 m de tela 1/2" (~R$ 55 a R$ 90)',
+    madeiraExtra: 'Só 2 barrotes sobre a parede + tira cortada da telha vira pingadeira alta a 1,70 m no patamar',
+    ergonomia: 'Boa! Você pisa no patamar em pé (teto a 1,70 m) até 30 cm da grade; só inclina o braço para abrir o ferrolho',
+    protecaoChuva: 'Lateral e fundo 100% parede de tijolo + faixa de 45 cm da telha reaproveitada no topo (1,70 m) cobrindo o patamar',
+    corStatus: '#22c55e'
+  },
+  alto: {
+    nome: '3. Telhado Alto sobre Pontaletes (2,06 m → 1,73 m)',
+    telaCanil: '5,5 m (cortada ao meio) a 10 m de tela 1/2" (~R$ 110 a R$ 690)',
+    madeiraExtra: '4 barrotes 6×6 + 2 caibros + poste eucalipto 2,50 m + 8 cantoneiras + pontaletes de 80 e 58 cm',
+    ergonomia: 'Excelente: 1,73 m livre na ponta do beiral (caminha 100% ereto até encostar na grade)',
+    protecaoChuva: 'Abre vãos de 55–80 cm de tela acima das paredes de tijolo (vento forte pode soprar respingo)',
+    corStatus: '#38bdf8'
+  }
+};
+
+function atualizarAltura(val) {
+  alturaUsuario = parseFloat(val);
+  document.getElementById('alturaVal').textContent = alturaUsuario.toFixed(2).replace('.', ',') + ' m';
+}
+
+function setModo(m) {
+  modo = m;
+  document.querySelectorAll('.card-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + m).classList.add('active');
+  t = 0;
+  renderMetrics();
+}
+
+function setAcao(a) {
+  acao = a;
+  document.querySelectorAll('.action-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('act-' + a).classList.add('active');
+  t = 0;
+}
+
+function renderMetrics() {
+  const d = DADOS[modo];
+  document.getElementById('metricsBox').innerHTML = `
+    <div class="metric" style="border-left: 4px solid ${d.corStatus}">
+      <div class="k">Gasto com Tela 1/2" (Canis)</div>
+      <div class="v">${d.telaCanil}</div>
+      <div class="s">Para fechar as 2 grades de ferro e frestas</div>
+    </div>
+    <div class="metric">
+      <div class="k">Estrutura de Madeira do Telhado</div>
+      <div class="v" style="font-size:0.92rem">${d.madeiraExtra}</div>
+    </div>
+    <div class="metric">
+      <div class="k">Ergonomia no Dia a Dia</div>
+      <div class="v" style="font-size:0.92rem">${d.ergonomia}</div>
+    </div>
+    <div class="metric">
+      <div class="k">Proteção dos Canis (Chuva/Vento/Rato)</div>
+      <div class="v" style="font-size:0.92rem">${d.protecaoChuva}</div>
+    </div>
+  `;
+}
+
+// Conversão de coordenadas do mundo (z em metros da esquerda p/ direita, y em metros de baixo p/ cima)
+const ORIGIN_X = 110;
+const GROUND_Y = 415;
+const SCALE = 195; // pixels por metro
+
+function wx(z) { return ORIGIN_X + z * SCALE; }
+function wy(y) { return GROUND_Y - y * SCALE; }
+
+function drawLine(z1, y1, z2, y2, color, width = 2, dash = []) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.setLineDash(dash);
+  ctx.beginPath();
+  ctx.moveTo(wx(z1), wy(y1));
+  ctx.lineTo(wx(z2), wy(y2));
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawRectWorld(z, yTop, w, h, fill, stroke = null) {
+  ctx.save();
+  ctx.fillStyle = fill;
+  ctx.fillRect(wx(z), wy(yTop), w * SCALE, h * SCALE);
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(wx(z), wy(yTop), w * SCALE, h * SCALE);
+  }
+  ctx.restore();
+}
+
+function drawText(txt, z, y, color = '#e2e8f0', align = 'center', font = '600 12px system-ui') {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = align;
+  ctx.fillText(txt, wx(z), wy(y));
+  ctx.restore();
+}
+
+function drawHen(z, yFloor) {
+  const x = wx(z);
+  const y = wy(yFloor);
+  ctx.save();
+  // Corpo
+  ctx.fillStyle = '#c2410c';
+  ctx.beginPath();
+  ctx.ellipse(x, y - 18, 16, 12, -0.1, 0, Math.PI * 2);
+  ctx.fill();
+  // Cabeça
+  ctx.beginPath();
+  ctx.arc(x + 14, y - 28, 7, 0, Math.PI * 2);
+  ctx.fill();
+  // Crista
+  ctx.fillStyle = '#ef4444';
+  ctx.beginPath();
+  ctx.arc(x + 15, y - 35, 3.5, 0, Math.PI * 2);
+  ctx.fill();
+  // Bico
+  ctx.fillStyle = '#facc15';
+  ctx.beginPath();
+  ctx.moveTo(x + 20, y - 29);
+  ctx.lineTo(x + 26, y - 27);
+  ctx.lineTo(x + 20, y - 25);
+  ctx.fill();
+  // Pernas
+  ctx.strokeStyle = '#facc15';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x - 3, y - 7); ctx.lineTo(x - 3, y);
+  ctx.moveTo(x + 4, y - 7); ctx.lineTo(x + 4, y);
+  ctx.stroke();
+  ctx.restore();
+}
+
+// Desenha o humano articulado (em metros) com detecção de teto
+function drawHuman(zFoot, yFloor, hTotal, roofAtZFn, actMode, phase) {
+  // Altura máxima disponível na posição da cabeça
+  const zShoulder = zFoot - 0.08;
+  const roofY = roofAtZFn(zFoot - 0.15);
+  const maxHeadY = roofY - 0.06; // 6 cm de margem para não bater na telha
+
+  const legLen = hTotal * 0.47;
+  const torsoLen = hTotal * 0.34;
+  const headRadius = 0.11;
+
+  const hipZ = zFoot;
+  const hipY = yFloor + legLen;
+
+  // Inclinação do tronco: se o teto for mais baixo que a altura da pessoa, ou se estiver pegando ovos embaixo
+  let bendAngle = 0; // 0 = reto vertical, positivo = inclinado para a esquerda (frente do canil)
+  const naturalHeadY = yFloor + hTotal;
+
+  let collision = false;
+  if (naturalHeadY > maxHeadY) {
+    collision = true;
+    const neededTorsoY = Math.max(0.15, maxHeadY - hipY - headRadius * 2.1);
+    const ratio = Math.min(1, Math.max(-0.2, neededTorsoY / torsoLen));
+    bendAngle = Math.acos(ratio);
+  }
+
+  // Se estiver na ação de pegar ovos/comedouro, inclina um pouco mais no final
+  if (actMode === 'ovos' && phase > 0.45) {
+    const extraBend = Math.sin((phase - 0.45) / 0.55 * Math.PI) * 0.55;
+    bendAngle = Math.max(bendAngle, extraBend);
+  }
+  if (actMode === 'rodo') {
+    bendAngle = Math.max(bendAngle, 0.18);
+  }
+
+  const shoulderZ = hipZ - Math.sin(bendAngle) * torsoLen;
+  const shoulderY = hipY + Math.cos(bendAngle) * torsoLen;
+
+  const headZ = shoulderZ - Math.sin(bendAngle * 0.7) * (headRadius * 1.45);
+  const headY = shoulderY + Math.cos(bendAngle * 0.7) * (headRadius * 1.45);
+
+  const bodyColor = collision ? '#fbbf24' : '#38bdf8';
+
+  ctx.save();
+  ctx.strokeStyle = bodyColor;
+  ctx.fillStyle = bodyColor;
+  ctx.lineWidth = 6;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // Pernas (caminhada suave)
+  const stride = (actMode === 'andar' && phase < 0.6) ? Math.sin(phase * Math.PI * 8) * 0.12 : 0.05;
+  ctx.beginPath();
+  ctx.moveTo(wx(hipZ), wy(hipY));
+  ctx.lineTo(wx(zFoot - stride), wy(yFloor));
+  ctx.moveTo(wx(hipZ), wy(hipY));
+  ctx.lineTo(wx(zFoot + stride), wy(yFloor));
+  ctx.stroke();
+
+  // Tronco
+  ctx.beginPath();
+  ctx.moveTo(wx(hipZ), wy(hipY));
+  ctx.lineTo(wx(shoulderZ), wy(shoulderY));
+  ctx.stroke();
+
+  // Cabeça
+  ctx.beginPath();
+  ctx.arc(wx(headZ), wy(headY), headRadius * SCALE, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Braços conforme ação
+  ctx.lineWidth = 4.5;
+  if (actMode === 'andar') {
+    // Estica a mão para o ferrolho da grade (z = 1,00, y = 1,05) quando chega perto
+    const reach = phase > 0.55 ? Math.min(1, (phase - 0.55) / 0.25) : 0;
+    const handZ = shoulderZ * (1 - reach) + 1.02 * reach;
+    const handY = (shoulderY - 0.35) * (1 - reach) + 1.05 * reach;
+    ctx.beginPath();
+    ctx.moveTo(wx(shoulderZ), wy(shoulderY));
+    ctx.lineTo(wx(handZ), wy(handY));
+    ctx.stroke();
+  } else if (actMode === 'rodo') {
+    // Segurando cabo do rodo e puxando maravalha de z = 0.15 até z = 0.95
+    const pull = (Math.sin(phase * Math.PI * 2) + 1) / 2; // 0..1
+    const handZ = shoulderZ - 0.25 - pull * 0.12;
+    const handY = shoulderY - 0.22;
+    ctx.beginPath();
+    ctx.moveTo(wx(shoulderZ), wy(shoulderY));
+    ctx.lineTo(wx(handZ), wy(handY));
+    ctx.stroke();
+
+    // Cabo do rodo (1,35 m) entrando pela porta do canil até lá no fundo sem a pessoa entrar!
+    const rakeTipZ = 0.12 + pull * 0.72;
+    const rakeTipY = 0.15;
+    ctx.strokeStyle = '#a3e635';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(wx(handZ + 0.15), wy(handY + 0.08));
+    ctx.lineTo(wx(rakeTipZ), wy(rakeTipY));
+    ctx.stroke();
+    // Base do rodo
+    ctx.fillStyle = '#a3e635';
+    ctx.fillRect(wx(rakeTipZ) - 4, wy(rakeTipY) - 14, 8, 14);
+  } else if (actMode === 'ovos') {
+    // Estica a mão para pegar ovos nos baldes (z = 0.75, y = 0.55)
+    const handZ = 0.85;
+    const handY = 0.65;
+    ctx.beginPath();
+    ctx.moveTo(wx(shoulderZ), wy(shoulderY));
+    ctx.lineTo(wx(handZ), wy(handY));
+    ctx.stroke();
+    // Ovo na mão
+    ctx.fillStyle = '#fef08a';
+    ctx.beginPath();
+    ctx.ellipse(wx(handZ), wy(handY), 6, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Alerta visual se precisou abaixar a cabeça por causa do beiral
+  if (collision && bendAngle > 0.28) {
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = 'bold 13px system-ui';
+    ctx.textAlign = 'left';
+    ctx.fillText('⚠ Precisa curvar o tronco/cabeça sob o beiral baixo!', wx(headZ + 0.18), wy(headY + 0.08));
+  } else {
+    ctx.fillStyle = '#4ade80';
+    ctx.font = 'bold 13px system-ui';
+    ctx.textAlign = 'left';
+    ctx.fillText('✓ Postura confortável em pé no patamar', wx(shoulderZ + 0.18), wy(headY + 0.12));
+  }
+
+  ctx.restore();
+}
+
+function drawScene() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Régua de fundo (z = 0 a 4,00 m)
+  for (let z = 0; z <= 4.0; z += 0.5) {
+    drawLine(z, 0, z, 2.3, 'rgba(148,163,184,0.08)', 1);
+    drawText(z.toFixed(1).replace('.', ',') + 'm', z, -0.14, '#64748b', 'center', '11px monospace');
+  }
+  for (let y = 0.5; y <= 2.0; y += 0.5) {
+    drawLine(0, y, 4.0, y, 'rgba(148,163,184,0.08)', 1);
+    drawText(y.toFixed(1).replace('.', ',') + 'm', -0.18, y - 0.02, '#64748b', 'right', '11px monospace');
+  }
+
+  // 1. Muro do vizinho no fundo (z = -0.12..0, altura 2.40m)
+  drawRectWorld(-0.12, 2.35, 0.12, 2.35, '#334155', '#475569');
+  drawText('Muro do fundo (vizinho)', -0.06, 2.40, '#94a3b8', 'left', '11px system-ui');
+
+  // 2. Piso dos canis (z = 0..1.00, y = 0.13) e Patamar (z = 1.00..2.00, y = 0.10)
+  drawRectWorld(0, 0.13, 1.00, 0.13, '#475569', '#64748b');
+  drawRectWorld(0.05, 0.18, 0.90, 0.05, '#ca8a04'); // maravalha canil
+  drawText('CANIL (1,00 m fundo)', 0.50, -0.28, '#cbd5e1', 'center', 'bold 12px system-ui');
+
+  drawRectWorld(1.00, 0.10, 1.00, 0.10, '#64748b', '#94a3b8');
+  drawRectWorld(1.02, 0.15, 0.92, 0.05, '#eab308'); // maravalha patamar
+  drawRectWorld(1.94, 0.20, 0.09, 0.10, '#b45309', '#78350f'); // guia meio-tijolo
+  drawText('PATAMAR (1,00 m)', 1.50, -0.28, '#cbd5e1', 'center', 'bold 12px system-ui');
+
+  // Faixa de brita (z = 2.03..2.25) e Terra c/ areia+palha (z = 2.25..4.00)
+  drawRectWorld(2.03, 0.06, 0.22, 0.06, '#94a3b8');
+  drawRectWorld(2.25, 0.05, 1.70, 0.05, '#854d0e');
+  drawText('SOLÁRIO DE TERRA (2,00 m)', 3.00, -0.28, '#cbd5e1', 'center', 'bold 12px system-ui');
+
+  // Mureta frontal do solário (z = 3.90..4.00, y = 0.20) + Estaca frontal (y = 1.70)
+  drawRectWorld(3.90, 0.20, 0.10, 0.20, '#b45309', '#f59e0b');
+  drawRectWorld(3.92, 1.70, 0.07, 1.50, '#78350f'); // estaca eucalipto
+  drawLine(3.95, 0.20, 3.95, 1.70, '#22c55e', 2, [4, 4]); // tela frontal
+
+  // 3. Parede divisória/lateral existente dos canis (z = 0..1.00, altura 1,35m fundo -> 1,28m frente da terra)
+  ctx.save();
+  ctx.fillStyle = 'rgba(180, 83, 9, 0.38)';
+  ctx.strokeStyle = '#d97706';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(wx(0), wy(0.13));
+  ctx.lineTo(wx(0), wy(1.38));
+  ctx.lineTo(wx(1.00), wy(1.28));
+  ctx.lineTo(wx(1.00), wy(0.13));
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+  drawText('Parede de tijolo atual (~1,28 m)', 0.50, 1.15, '#fdba74', 'center', '11px system-ui');
+
+  // Grade frontal do canil em z = 1,00 (y = 0.13..1.28)
+  drawLine(1.00, 0.13, 1.00, 1.28, '#f8fafc', 4, [6, 4]);
+  drawText('Grade (1,20m)', 1.00, 0.75, '#f8fafc', 'right', 'bold 11px system-ui');
+
+  // Poleiros (z = 0.30 e 0.65, y = 0.58) e Galinha
+  drawRectWorld(0.28, 0.60, 0.05, 0.05, '#fde047');
+  drawRectWorld(0.63, 0.60, 0.05, 0.05, '#fde047');
+  drawHen(0.45, 0.18);
+
+  // Ninho balde (tracejado para referência) em z = 0.65..0.95
+  drawRectWorld(0.68, 0.48, 0.26, 0.24, 'rgba(56,189,248,0.18)', '#38bdf8');
+  drawText('Baldes/Ninho', 0.81, 0.36, '#7dd3fc', 'center', '10px system-ui');
+
+  // 4. Geometria do Telhado e do Teto do Solário conforme o Modo escolhido
+  let roofAtZFn;
+
+  if (modo === 'baixo') {
+    // Telhado baixo original com telha inteira de 1,80 m (z = 0..1.75, y = 1.46 -> 1.15)
+    // Calço de 8 cm no fundo + barrote
+    drawRectWorld(0.03, 1.46, 0.06, 0.08, '#fde047');
+    drawRectWorld(0.95, 1.32, 0.06, 0.06, '#fde047');
+    drawLine(0.02, 1.47, 1.76, 1.15, '#ef4444', 7);
+    drawText('Telha Eternit 1,80 m inteira (beiral a 1,15 m!)', 0.95, 1.45, '#fca5a5', 'center', 'bold 12px system-ui');
+
+    // Cota de avanço do beiral (75 cm sobre o patamar)
+    drawLine(1.00, 1.15, 1.76, 1.15, '#fbbf24', 1.5, [3, 3]);
+    drawText('← 75 cm de beiral baixo (1,15 m alt.) →', 1.38, 1.05, '#fbbf24', 'center', 'bold 11px system-ui');
+
+    // Teto de tela do solário (sai de z = 1.70 a y = 1.70 até z = 3.95 a y = 1.70)
+    drawLine(1.00, 1.28, 1.00, 1.70, '#a16207', 4); // sarrafo vertical
+    drawLine(1.00, 1.70, 3.95, 1.70, '#22c55e', 2.5, [6, 4]);
+    drawText('Teto de tela do solário (1,70 m)', 2.65, 1.75, '#4ade80', 'center', '12px system-ui');
+
+    roofAtZFn = (z) => {
+      if (z < 1.82) {
+        // Debaixo da telha baixa
+        const tZ = Math.max(0, Math.min(1.76, z));
+        return 1.47 - (tZ / 1.76) * (1.47 - 1.15);
+      }
+      return 1.70;
+    };
+
+  } else if (modo === 'baixo_curto') {
+    // Telhado baixo sob medida: telha nos canis vai só até z = 1,30 (y = 1,46 -> 1,23)
+    // E a tira de 50 cm que sobra da telha pode ir lá em cima a 1,72 m (z = 1,25..1,75) como marquise alta do patamar!
+    drawRectWorld(0.03, 1.46, 0.06, 0.08, '#fde047');
+    drawRectWorld(0.95, 1.32, 0.06, 0.06, '#fde047');
+    drawLine(0.02, 1.47, 1.30, 1.23, '#22c55e', 7);
+    drawText('Telha nos canis até z = 1,30 m (beiral curto 30 cm)', 0.65, 1.46, '#4ade80', 'center', 'bold 12px system-ui');
+
+    // Sarrafo vertical em z = 1.00 subindo até 1.75 m + marquise alta c/ a sobra de 50 cm da telha!
+    drawLine(1.00, 1.28, 1.00, 1.76, '#a16207', 5);
+    drawLine(1.00, 1.76, 1.55, 1.68, '#38bdf8', 5); // sobra de 50 cm da telha lá no alto!
+    drawText('Sobra da telha (50 cm) lá no alto (1,70 m)', 1.45, 1.82, '#38bdf8', 'center', 'bold 11px system-ui');
+
+    // Teto de tela do solário a 1,70 m
+    drawLine(1.50, 1.70, 3.95, 1.70, '#22c55e', 2.5, [6, 4]);
+    drawText('Teto de tela do solário (1,70 m — você fica em pé!)', 2.75, 1.75, '#4ade80', 'center', '12px system-ui');
+
+    roofAtZFn = (z) => {
+      if (z < 1.32) {
+        const tZ = Math.max(0, Math.min(1.30, z));
+        return 1.47 - (tZ / 1.30) * (1.47 - 1.23);
+      }
+      return 1.70;
+    };
+
+  } else {
+    // Modo 'alto' (v2 atual: pontaletes de 80 cm e 58 cm, telha a 2,06 -> 1,73 m)
+    drawRectWorld(0.03, 2.05, 0.06, 0.67, '#fde047'); // pontalete 80 cm
+    drawRectWorld(0.93, 1.82, 0.06, 0.54, '#fde047'); // pontalete 58 cm
+    drawLine(0.03, 2.05, 1.42, 1.78, '#eab308', 5);   // braço inclinado
+    drawLine(0.02, 2.07, 1.80, 1.73, '#38bdf8', 7);   // telha alta
+    drawText('Telha Alta v2 (2,06 m → 1,73 m no beiral)', 0.90, 2.13, '#38bdf8', 'center', 'bold 12px system-ui');
+
+    // Vão alto fechado com tela 1/2"
+    ctx.save();
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
+    ctx.beginPath();
+    ctx.moveTo(wx(0.05), wy(1.38));
+    ctx.lineTo(wx(0.05), wy(2.04));
+    ctx.lineTo(wx(1.00), wy(1.84));
+    ctx.lineTo(wx(1.00), wy(1.28));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+    drawLine(1.00, 1.28, 1.00, 1.84, '#38bdf8', 3, [4, 4]);
+    drawText('Vão alto de tela 1/2" (55–70 cm)', 0.52, 1.65, '#7dd3fc', 'center', 'bold 11px system-ui');
+
+    // Teto de tela do solário
+    drawLine(1.42, 1.70, 3.95, 1.70, '#22c55e', 2.5, [6, 4]);
+    drawText('Teto de tela do solário (1,70 m)', 2.75, 1.75, '#4ade80', 'center', '12px system-ui');
+
+    roofAtZFn = (z) => {
+      if (z < 1.80) {
+        const tZ = Math.max(0, Math.min(1.80, z));
+        return 2.07 - (tZ / 1.80) * (2.07 - 1.73);
+      }
+      return 1.70;
+    };
+  }
+
+  // 5. Animação da pessoa conforme a ação escolhida
+  const cycle = (t % 240) / 240; // 0..1
+  let zPerson = 1.45;
+  let yFloorPerson = 0.15;
+
+  if (acao === 'andar') {
+    // Caminha de z = 3.10 até a frente da grade do canil (z = 1.22) e para lá um pouco
+    const walkPhase = Math.min(1, cycle / 0.65);
+    const smooth = walkPhase < 0.5
+      ? 2 * walkPhase * walkPhase
+      : 1 - Math.pow(-2 * walkPhase + 2, 2) / 2;
+    zPerson = 3.10 - smooth * (3.10 - 1.22);
+    yFloorPerson = zPerson < 2.02 ? 0.15 : 0.05;
+  } else if (acao === 'rodo') {
+    // Fica parado no patamar em z = 1.42 usando o rodo de cabo longo lá dentro do canil
+    zPerson = 1.42;
+    yFloorPerson = 0.15;
+  } else if (acao === 'ovos') {
+    // Fica bem perto da porta do canil (z = 1.18) alcançando os baldes/comedouro
+    zPerson = 1.18;
+    yFloorPerson = 0.15;
+  }
+
+  drawHuman(zPerson, yFloorPerson, alturaUsuario, roofAtZFn, acao, cycle);
+
+  t++;
+  requestAnimationFrame(drawScene);
+}
+
+renderMetrics();
+requestAnimationFrame(drawScene);
+</script>
+</body>
+</html>

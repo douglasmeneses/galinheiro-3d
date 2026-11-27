@@ -27,6 +27,16 @@
   .lbl.horta{border-left:3px solid var(--acc)}
   .lbl.med{font-size:12px;font-weight:700;background:rgba(10,15,25,.95);color:#fff;border:1px solid rgba(250,204,21,.6);border-left:4px solid #facc15;padding:4px 9px}
   .lbl.ref{font-size:12px;font-weight:700;background:rgba(10,15,25,.95);color:#fff;border:1px solid rgba(56,189,248,.6);border-left:4px solid #38bdf8;padding:4px 9px}
+  .lbl.passo{font-size:13px;font-weight:700;background:rgba(10,15,25,.94);color:#fef08a;border:1px solid rgba(250,204,21,.75);border-left:4px solid #facc15;padding:5px 10px;max-width:300px;white-space:normal;text-align:center}
+  .lbl.isca{font-size:11px;font-weight:700;background:rgba(154,52,18,.95);color:#fff;border:1px solid #fb923c;padding:2px 6px;border-radius:4px}
+  #passoBar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:15;display:none;flex-direction:column;gap:8px;width:min(640px,calc(100vw - 32px));background:var(--bg);backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  #passoBar.open{display:flex}
+  .passo-row{display:flex;align-items:center;gap:10px}
+  .passo-info{flex:1;min-width:0}
+  .passo-kicker{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#f97316}
+  .passo-tit{font-size:13px;font-weight:600;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .passo-nav{padding:6px 11px;font-size:14px;font-weight:700;flex-shrink:0}
+  #passoRange{width:100%;accent-color:#f97316;cursor:pointer}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
@@ -37,16 +47,24 @@
 <aside id="ui">
   <div class="kicker">Renderização PBR + SSAO</div>
   <h1>Quintal 12,0 × 10,0 m</h1>
-  <div class="sub">Galinheiro (3 × 4 m) + Hortas (6 m² e 12 m²)</div>
-  <a href="guia-montagem.html" style="display:block;text-align:center;padding:8px 10px;margin-bottom:10px;border-radius:7px;background:#15803d;color:#fff;text-decoration:none;font-weight:600;font-size:12px">📖 Guia Passo a Passo + Materiais</a>
+  <div class="sub">Galinheiro (3 × 4 m) + Hortas (Principal 12 m² + Compl.)</div>
+  <a href="projeto-quintal.html" style="display:block;text-align:center;padding:8px 10px;margin-bottom:6px;border-radius:7px;background:#0284c7;color:#fff;text-decoration:none;font-weight:600;font-size:12px">🌿 Projeto Unificado (Horta + Galinheiro)</a>
+  <a href="guia-montagem.html" style="display:block;text-align:center;padding:8px 10px;margin-bottom:10px;border-radius:7px;background:#15803d;color:#fff;text-decoration:none;font-weight:600;font-size:12px">📖 Guia Galinheiro + Materiais</a>
   <h2>Câmeras</h2>
   <div class="views">
     <button data-view="geral" class="active">Perspectiva</button>
     <button data-view="daCasa">Da Casa</button>
-    <button data-view="horta1">Horta 1 (2×3)</button>
-    <button data-view="horta2">Horta 2 (2×6)</button>
+    <button data-view="hortaComp">Horta Compl.</button>
+    <button data-view="horta2">Horta Principal</button>
     <button data-view="galinheiro">Galinheiro</button>
     <button data-view="planta">Planta</button>
+  </div>
+  <h2>Sol Real (Fotos 19/11)</h2>
+  <div class="views" id="solCtrl">
+    <button data-sol="padrao" class="active">Padrão</button>
+    <button data-sol="0630">06:30</button>
+    <button data-sol="1200">12:00</button>
+    <button data-sol="1500">15:00</button>
   </div>
   <h2>Etapa da Obra (3D)</h2>
   <div class="views" id="etapasCtrl">
@@ -57,23 +75,16 @@
     <button data-etapa="2B">2B · Tela/Porta</button>
     <button data-etapa="3">3 · Interior</button>
     <button data-etapa="4" class="active" style="grid-column:span 2">4 · Obra Completa + Aves</button>
-    <button data-versao="v1" style="grid-column:span 2">v1 · Só Canil 1</button>
-    <button data-versao="sobreposto" style="grid-column:span 2">🔀 v1 sobre v2</button>
-    <div id="sobBtns" style="display:none;grid-column:span 2;gap:4px;grid-template-columns:1fr 1fr">
-      <button data-view="sobreposto">Geral</button>
-      <button data-view="sobrepostoTopo">De cima</button>
-    </div>
-    <div id="sobLegenda" style="display:none;grid-column:span 2;font-size:11px;line-height:1.4;padding:7px 9px;border-radius:7px;background:rgba(15,23,42,.9);border:1px solid rgba(249,115,22,.5);color:#f8fafc"></div>
-    <button data-versao="medidas" style="grid-column:span 2">📏 Medidas</button>
-    <div id="medBtns" style="display:none;grid-column:span 2;gap:4px;grid-template-columns:1fr 1fr 1fr">
-      <button data-view="medidas-frente">M1 · M4</button>
-      <button data-view="medidas-vaos">M2</button>
-      <button data-view="medidas-muro">M3</button>
-    </div>
+    <button data-versao="medidas" style="grid-column:span 2">📏 Exibir todas as medidas</button>
+    <button data-versao="passo" style="grid-column:span 2">🪜 Passo a passo (1–45)</button>
+    <div id="sobLegenda" style="display:block;grid-column:span 2;font-size:11px;line-height:1.4;padding:7px 9px;border-radius:7px;background:rgba(15,23,42,.9);border:1px solid rgba(249,115,22,.5);color:#f8fafc">Azul = suas madeiras (Caibros A/B, 90×13,5×6, 130×15, 80×11,5, ripas) e seus 3 canos · Laranja = 3 barrotes novos (6×6×3 m) · Marrom = eucaliptos novos</div>
+    <div id="sobBtns" style="display:none"></div>
+    <div id="medBtns" style="display:none"></div>
   </div>
   <h2>Camadas</h2>
+  <label><input type="checkbox" id="cMedidas"> 📏 Todas as medidas na tela</label>
   <label><input type="checkbox" id="cMangueira" checked> Árvore principal (Mangueira)</label>
-  <label><input type="checkbox" id="cHortas" checked> Hortas (H1 6 m² + H2 12 m²)</label>
+  <label><input type="checkbox" id="cHortas" checked> Hortas (Principal 12 m² + Compl.)</label>
   <label><input type="checkbox" id="cCopas" checked> Árvores jovens</label>
   <label><input type="checkbox" id="cTelhado" checked> Cobertura fibrocimento</label>
   <label><input type="checkbox" id="cTela" checked> Fechamento em tela</label>
@@ -83,19 +94,32 @@
   <h2>Quadro de Áreas</h2>
   <div class="specs">
     <span>Terreno</span><span>12,0 × 10,0 m (120 m²)</span>
-    <span>Galinheiro</span><span>3,0 × 4,0 m (solário 9 m²)</span>
-    <span>Canil 2</span><span>50% ninhos · 50% cerâmicas</span>
-    <span>Horta 1</span><span>2,0 × 3,0 m (6 m² · tijolo 25 cm)</span>
-    <span>Horta 2</span><span>2,0 × 6,0 m (12 m² · tijolo 30 cm)</span>
+    <span>Galinheiro</span><span>3,0 × 4,5 m (solário 10,15 m²)</span>
+    <span>Canil 2</span><span>ninhos + área livre</span>
+    <span>Faixa lateral</span><span>cerâmicas (coberta)</span>
+    <span>Horta Principal</span><span>2,0 × 6,0 m (12 m² · tijolo 25–30 cm)</span>
+    <span>Horta Compl.</span><span>0,85 × 2,5 m (frente mangueira · sol tarde)</span>
   </div>
-  <h2>Proposta Hortas (pré-fotos)</h2>
+  <h2>Definição Solar (19/11)</h2>
   <div class="specs">
-    <span>H1 (Folhosas*)</span><span>Alface, couve, temperos</span>
-    <span>H2 (Sol pleno*)</span><span>Tomate, pepino, raízes</span>
-    <span>Fotos do sol</span><span>06:30 · 09:30 · 12:00 · 14:00 · 17:00</span>
+    <span>Área 1 (sobra)</span><span>Sombra total — sem plantio</span>
+    <span>Horta Principal</span><span>~6–7 h manhã/meio-dia · sombra 15h</span>
+    <span>Horta Compl.</span><span>Sol forte meio-dia/tarde (frutos)</span>
   </div>
   <div style="font-size:10.5px;color:#64748b;margin-top:6px;line-height:1.35">*Layout e cultivos sujeitos a ajuste após análise das fotos do sol. Veja <b>PROJETO-HORTAS.md</b>.</div>
 </aside>
+
+<div id="passoBar" role="region" aria-label="Navegação passo a passo">
+  <div class="passo-row">
+    <button id="passoPrev" class="passo-nav" type="button" title="Passo anterior (←)">◀</button>
+    <div class="passo-info">
+      <div class="passo-kicker" id="passoKicker">Passo 1/45</div>
+      <div class="passo-tit" id="passoTit">—</div>
+    </div>
+    <button id="passoNext" class="passo-nav" type="button" title="Próximo passo (→)">▶</button>
+  </div>
+  <input id="passoRange" type="range" min="1" max="45" step="1" value="1" aria-label="Selecionar passo da obra">
+</div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -109,12 +133,12 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const QX = 12.0, QZ = 10.0;
 const C1 = [0, 1.30], C2 = [1.45, 2.75], X_EXT = 2.90, W = 3.00;
-const Z_CANIL = 1.00, Z_PATAMAR = 2.00, Z_FRENTE = 4.00;
+const Z_CANIL = 1.00, Z_PATAMAR = 2.00, Z_FRENTE = 4.50;
 const Y_PATAMAR = 0.10, Y_PISO = 0.125, Y_TETO_CANIL = 1.20;
 const Z_BEIRAL = 1.75, Y_BEIRAL = 1.75, Y_TELHADO_FUNDO = 2.10; // 3 folhas 1,10 × 1,80 m (~19%; Tropical 5 mm pede no mínimo 18%)
-const MURETA = 0.20, TOPO = 1.70; // 20 cm de mureta + tela de 1,50 m = topo
+const MURETA = 0.20, TOPO = 1.63; // estacas enterradas 57 cm -> topo a 1,63 m (passa livre sob a calha!)
 const Y_CANIL_TELHA = Y_TELHADO_FUNDO - (Y_TELHADO_FUNDO - Y_BEIRAL) * (1.00 / (Z_BEIRAL + 0.04)) - 0.06;
-const PORTA = [Z_FRENTE - 0.95, Z_FRENTE - 0.15];
+const PORTA = [2.09, 2.89];
 const ABERTA = 1.25;
 
 // ---------- Renderer & Post-Processing (SSAO + ACES) ----------
@@ -168,21 +192,30 @@ sol.shadow.bias = -0.00025;
 sol.shadow.normalBias = 0.015;
 scene.add(sol);
 
-function updateSun(noite) {
+let horaSol = 'padrao', lastEnvKey = '';
+function updateSun(noite, hora = horaSol) {
+  horaSol = hora;
   const u = sky.material.uniforms;
   u['turbidity'].value = noite ? 2 : 3.5;
   u['rayleigh'].value = noite ? 0.4 : 1.45;
   u['mieCoefficient'].value = 0.0035;
   u['mieDirectionalG'].value = 0.80;
-  const elev = noite ? -3 : 33;
-  const azim = 242;
+  let elev = 33, azim = 242;
+  if (!noite) {
+    if (hora === '0630') { elev = 18; azim = 285; }
+    else if (hora === '1200') { elev = 74; azim = 210; }
+    else if (hora === '1500') { elev = 36; azim = 105; }
+  } else {
+    elev = -3;
+  }
   sunVec.setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - elev), THREE.MathUtils.degToRad(azim));
   u['sunPosition'].value.copy(sunVec);
   sol.position.copy(sunVec).multiplyScalar(28).add(new THREE.Vector3(6, 0, 5));
-  sol.intensity = noite ? 0.14 : 2.4;
+  sol.intensity = noite ? 0.14 : (hora === '1200' ? 2.8 : 2.3);
   hemi.intensity = noite ? 0.25 : 0.58;
   scene.fog.color.setHex(noite ? 0x111722 : 0xdce6ef);
-  scene.environment = pmrem.fromScene(sky).texture;
+  const envKey = (noite ? 'N' : 'D') + ':' + hora;
+  if (envKey !== lastEnvKey) { lastEnvKey = envKey; scene.environment = pmrem.fromScene(sky).texture; }
 }
 
 // ---------- High-Res Procedural PBR & Voronoi Textures ----------
@@ -373,9 +406,13 @@ Object.values(G).forEach(g => scene.add(g));
 const E = {
   e0: new THREE.Group(), e1a: new THREE.Group(), e1b: new THREE.Group(),
   e2a: new THREE.Group(), e2b: new THREE.Group(), e3: new THREE.Group(), e4: new THREE.Group(),
-  v1: new THREE.Group(), medidas: new THREE.Group()
+  v1: new THREE.Group(), medidas: new THREE.Group(), passo: new THREE.Group(), v2simples: new THREE.Group(), v3: new THREE.Group(), v2baixa: new THREE.Group()
 };
 Object.values(E).forEach(g => G.obra.add(g));
+E.passo.visible = false;
+E.v2simples.visible = false;
+E.v3.visible = false;
+E.v2baixa.visible = false;
 const ORDEM_ETAPAS = ['0', '1A', '1B', '2A', '2B', '3', '4'];
 
 function caixa(x0, x1, y0, y1, z0, z1, m, pai = G.obra) {
@@ -536,8 +573,8 @@ arvoreJovem(9.6, 0.90, 2.4, 0.85);
 arvoreJovem(11.3, 2.1, 2.2, 0.70);
 
 // Tampa com alças
-caixa(3.15, 3.90, 0, 0.14, 0.18, 0.72, M.cimento);
-for (const x of [3.30, 3.75]) barra(0.008, [x, 0.14, 0.45], [x, 0.22, 0.45], M.ferro);
+caixa(3.60, 4.35, 0, 0.14, 0.18, 0.72, M.cimento);
+for (const x of [3.75, 4.20]) barra(0.008, [x, 0.14, 0.45], [x, 0.22, 0.45], M.ferro);
 
 // ---------- HORTAS (H1: 2 × 3 m = 6 m² | H2: 2 × 6 m = 12 m²) ----------
 function canteiro(x0, x1, z0, z1, h = 0.25, tutor = false) {
@@ -566,15 +603,17 @@ function canteiro(x0, x1, z0, z1, h = 0.25, tutor = false) {
     barra(0.012, [xm, h + 1.05, z0 + 0.35], [xm, h + 1.05, z1 - 0.35], M.madeira, G.hortas);
   }
 }
-canteiro(0.12, 0.92, 5.45, 8.45, 0.25, false);
-canteiro(1.12, 1.92, 5.45, 8.45, 0.25, false);
-rotulo('Horta 1 · 6 m² (tijolo 25 cm · folhosas*)', 1.02, 0.80, 6.95, 'horta', G.hortas);
+// Área 1 (sob a mangueira) descartada para plantio — fica livre para circulação/apoio
+// Horta Complementar (frente da mangueira, diagonal entre solário e Horta Principal)
+canteiro(5.00, 7.50, 3.00, 3.85, 0.25, true);
+const rotuloHortaComp = rotulo('Horta Compl. · Sol forte tarde (frutos)', 6.25, 0.95, 3.42, 'horta', G.hortas);
 
+// Horta Principal (muro de tijolo, 2,0 × 6,0 m)
 canteiro(QX - 1.92, QX - 1.12, 2.55, 5.35, 0.30, true);
-canteiro(QX - 0.92, QX - 0.12, 2.55, 5.35, 0.30, false);
+canteiro(QX - 0.92, QX - 0.12, 2.55, 5.35, 0.25, false);
 canteiro(QX - 1.92, QX - 1.12, 5.60, 8.45, 0.30, false);
-canteiro(QX - 0.92, QX - 0.12, 5.60, 8.45, 0.30, false);
-rotulo('Horta 2 · 12 m² (tijolo 30 cm · frutos/raízes*)', QX - 1.0, 0.85, 5.50, 'horta', G.hortas);
+canteiro(QX - 0.92, QX - 0.12, 5.60, 8.45, 0.25, false);
+const rotuloHortaPrinc = rotulo('Horta Principal · 12 m² (folhosas muro / raízes fora)', QX - 1.0, 0.85, 5.50, 'horta', G.hortas);
 
 // =====================================================================
 // 2. GALINHEIRO (3,00 × 4,00 m) — ORGANIZADO POR ETAPAS DE OBRA
@@ -583,27 +622,37 @@ rotulo('Horta 2 · 12 m² (tijolo 30 cm · frutos/raízes*)', QX - 1.0, 0.85, 5.
 caixa(0, W, 0, 0.006, Z_PATAMAR, Z_FRENTE, M.terra, E.e0);
 caixa(0, W, 0, Y_PATAMAR, 0, Z_PATAMAR, M.cimento, E.e0);
 caixa(0, X_EXT, Y_PATAMAR, Y_PISO, 0, Z_CANIL, M.cimento, E.e0);
-caixa(C1[1], C2[0], Y_PISO, Y_TETO_CANIL, 0, Z_CANIL, M.cal, E.e0);
-caixa(C2[1], X_EXT, Y_PISO, Y_TETO_CANIL, 0, Z_CANIL, M.cal, E.e0);
-caixa(0, X_EXT, Y_TETO_CANIL - 0.10, Y_TETO_CANIL, Z_CANIL - 0.10, Z_CANIL, M.cal, E.e0);
-caixa(0, X_EXT, Y_PISO, Y_TETO_CANIL, 0, 0.01, M.cal, E.e0);
-caixa(0, 0.01, Y_PISO, Y_TETO_CANIL, 0, Z_CANIL, M.cal, E.e0);
+const canisParedes = [
+  caixa(C1[1], C2[0], Y_PISO, Y_TETO_CANIL, 0, Z_CANIL, M.cal, E.e0),
+  caixa(C2[1], X_EXT, Y_PISO, Y_TETO_CANIL, 0, Z_CANIL, M.cal, E.e0),
+  caixa(0, X_EXT, Y_TETO_CANIL - 0.10, Y_TETO_CANIL, Z_CANIL - 0.10, Z_CANIL, M.cal, E.e0),
+  caixa(0, X_EXT, Y_PISO, Y_TETO_CANIL, 0, 0.01, M.cal, E.e0),
+  caixa(0, 0.01, Y_PISO, Y_TETO_CANIL, 0, Z_CANIL, M.cal, E.e0),
+];
 
 // Etapa 3: Interior dos Canis & Patamar
-caixa(C1[0], C1[1], Y_PISO, Y_PISO + 0.05, 0, Z_CANIL - 0.1, M.maravalha, E.e3);
-const X_DIV = 2.10;
-caixa(C2[0], X_DIV, Y_PISO, Y_PISO + 0.05, 0, Z_CANIL - 0.1, M.maravalha, E.e3);
-caixa(X_DIV - 0.015, X_DIV + 0.015, Y_PISO, Y_TETO_CANIL, 0.01, 0.04, M.madeira, E.e3);
-caixa(X_DIV - 0.015, X_DIV + 0.015, Y_PISO, Y_TETO_CANIL, Z_CANIL - 0.05, Z_CANIL - 0.02, M.madeira, E.e3);
-tela('fina', [X_DIV, Y_PISO + 0.03, 0.04], [X_DIV, Y_TETO_CANIL - 0.13, Z_CANIL - 0.05], E.e3);
+const e3Canil1 = new THREE.Group(), e3Canil2 = new THREE.Group(), e3Patamar = new THREE.Group(), e3Solario = new THREE.Group();
+E.e3.add(e3Canil1, e3Canil2, e3Patamar, e3Solario);
+caixa(C1[0], C1[1], Y_PISO, Y_PISO + 0.05, 0, Z_CANIL - 0.1, M.maravalha, e3Canil1);
+caixa(C2[0], C2[1], Y_PISO, Y_PISO + 0.05, 0, Z_CANIL - 0.1, M.maravalha, e3Canil2);
+// Maravalha no patamar até o prumo da borda de fora da calha (z = 1,00..1,81 m) + guia de meio-tijolo deitado ali (o resto da calçada fica em cimento liso) + faixa de brita (z = 2,00..2,22) + areia grossa e palha no solário
+caixa(0.01, W - 0.10, Y_PATAMAR, Y_PATAMAR + 0.05, Z_CANIL, Z_BEIRAL + 0.06, M.maravalha, e3Patamar);
+caixa(0.01, W - 0.10, Y_PATAMAR, Y_PATAMAR + 0.10, Z_BEIRAL + 0.06, Z_BEIRAL + 0.15, M.tijolo, e3Patamar);
+// Faixa de brita na borda do patamar (z = 2,00..2,22) + cama drenante no solário (areia grossa + palha)
+caixa(0.01, W - 0.10, 0.006, 0.045, Z_PATAMAR, Z_PATAMAR + 0.22, M.pedra, e3Patamar);
+caixa(0.02, W - 0.10, 0.006, 0.030, Z_PATAMAR + 0.22, Z_FRENTE - 0.10, M.areia, e3Solario);
+caixa(0.04, W - 0.12, 0.030, 0.045, Z_PATAMAR + 0.24, Z_FRENTE - 0.12, M.palha, e3Solario);
 
+const matSeu = new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x1d4ed8, emissiveIntensity: 0.22, roughness: 0.62 });
+const matCanoSeu = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.20, roughness: 0.38 });
 const Y_POLEIRO = Y_PISO + 0.45, Z_POLEIROS = [0.30, 0.65];
 function poleiroComSuportes(z, pai) {
-  caixa(C1[0] + 0.01, C1[0] + 0.06, Y_POLEIRO - 0.068, Y_POLEIRO - 0.018, z - 0.025, z + 0.025, M.madeira, pai);
-  caixa(C1[1] - 0.05, C1[1], Y_POLEIRO - 0.068, Y_POLEIRO - 0.018, z - 0.025, z + 0.025, M.madeira, pai);
+  // 4 suportes de ~20 cm feitos da sua peça 104,5 × 3,5 × 2 cm (em azul = sua madeira)
+  caixa(C1[0] + 0.01, C1[0] + 0.06, Y_POLEIRO - 0.068, Y_POLEIRO - 0.018, z - 0.025, z + 0.025, matSeu, pai);
+  caixa(C1[1] - 0.05, C1[1], Y_POLEIRO - 0.068, Y_POLEIRO - 0.018, z - 0.025, z + 0.025, matSeu, pai);
   barra(0.022, [C1[0] + 0.01, Y_POLEIRO, z], [C1[1] - 0.01, Y_POLEIRO, z], M.madeira, pai);
 }
-for (const z of Z_POLEIROS) poleiroComSuportes(z, E.e3);
+for (const z of Z_POLEIROS) poleiroComSuportes(z, e3Canil1);
 
 const matBaldeNinho = new THREE.MeshStandardMaterial({ color: 0x3b6e8c, roughness: 0.42, side: THREE.DoubleSide });
 function ninhoBalde(xc, yBot, z0, pai) {
@@ -617,34 +666,39 @@ function ninhoBalde(xc, yBot, z0, pai) {
   borda.position.set(xc, yc, z0 + L - 0.005); borda.castShadow = borda.receiveShadow = true; pai.add(borda);
   const aro = new THREE.Mesh(new THREE.TorusGeometry(R, 0.011, 8, 24), matBaldeNinho);
   aro.position.set(xc, yc, z0 + L); aro.castShadow = true; pai.add(aro);
-  caixa(xc - 0.12, xc - 0.09, yBot, yBot + 0.04, z0 + 0.04, z0 + L - 0.04, M.madeira, pai);
-  caixa(xc + 0.09, xc + 0.12, yBot, yBot + 0.04, z0 + 0.04, z0 + L - 0.04, M.madeira, pai);
+  // Calços de 28 cm feitos de 2 das suas ripas 99 × 2,5 × 2 cm (em azul)
+  caixa(xc - 0.12, xc - 0.09, yBot, yBot + 0.04, z0 + 0.04, z0 + L - 0.04, matSeu, pai);
+  caixa(xc + 0.09, xc + 0.12, yBot, yBot + 0.04, z0 + 0.04, z0 + L - 0.04, matSeu, pai);
   caixa(xc - 0.09, xc + 0.09, yBot + 0.015, yBot + 0.055, z0 + 0.04, z0 + L - 0.03, M.palha, pai);
 }
 
 const Y_NINHO = Y_PISO + 0.15, H_NINHO = 0.32, W_NINHO = 0.31;
 const NINHOS = [[1.46, 0], [1.78, 0], [1.46, 1]];
-caixa(1.46, 2.09, Y_NINHO - 0.02, Y_NINHO, 0.02, 0.37, M.madeira, E.e3);
-caixa(1.46, 1.80, Y_NINHO + 0.31, Y_NINHO + 0.33, 0.02, 0.37, M.madeira, E.e3);
-for (const [x0, andar] of NINHOS) ninhoBalde(x0 + W_NINHO / 2, Y_NINHO + andar * 0.33, 0.02, E.e3);
+// Base e prateleira (3 tábuas 80×7×2 espaçadas de 3 cm = 27 cm) + teto inclinado (4ª tábua 80×7×2 + 2 cortes da 186×7×1), tudo da sua madeira (em azul)
+caixa(1.46, 2.26, Y_NINHO - 0.02, Y_NINHO, 0.02, 0.30, matSeu, e3Canil2);
+for (const zTab of [0.02, 0.12, 0.22]) caixa(1.46, 2.26, Y_NINHO + 0.31, Y_NINHO + 0.33, zTab, zTab + 0.07, matSeu, e3Canil2);
+for (const [x0, andar] of NINHOS) ninhoBalde(x0 + W_NINHO / 2, Y_NINHO + andar * 0.33, 0.02, e3Canil2);
 {
-  const teto = caixa(-0.18, 0.18, -0.008, 0.008, -0.19, 0.19, M.madeira, E.e3);
-  teto.position.set(1.46 + W_NINHO / 2, Y_NINHO + 0.67, 0.20);
-  teto.rotation.x = Math.atan2(0.09, 0.38);
+  const teto = caixa(-0.40, 0.40, -0.01, 0.01, -0.14, 0.14, matSeu, e3Canil2);
+  teto.position.set(1.86, Y_NINHO + 0.67, 0.16);
+  teto.rotation.x = Math.atan2(0.09, 0.28);
 }
-for (let i = 0; i < 6; i++) caixa(2.20, 2.65, Y_PISO + i * 0.045, Y_PISO + i * 0.045 + 0.04, 0.08, 0.53, i % 2 ? M.cimento : M.madeira, E.e3);
-for (let i = 0; i < 5; i++) caixa(2.22, 2.67, Y_PISO + i * 0.04, Y_PISO + i * 0.04 + 0.035, 0.58, 0.88, i % 2 ? M.pedra : M.madeira, E.e3);
 
-caixa(1.43, 1.67, Y_PATAMAR, Y_PATAMAR + 0.09, 1.14, 1.36, M.tijolo, E.e3);
-barra(0.13, [1.55, Y_PATAMAR + 0.09, 1.25], [1.55, Y_PATAMAR + 0.27, 1.25], new THREE.MeshStandardMaterial({ color: 0x7fb3d5, transparent: true, opacity: 0.85, roughness: 0.15 }), E.e3, 24);
+const e3Comedouro = new THREE.Group();
+e3Patamar.add(e3Comedouro);
+caixa(1.43, 1.67, Y_PATAMAR, Y_PATAMAR + 0.09, 1.14, 1.36, M.tijolo, e3Patamar);
+barra(0.13, [1.55, Y_PATAMAR + 0.09, 1.25], [1.55, Y_PATAMAR + 0.27, 1.25], new THREE.MeshStandardMaterial({ color: 0x7fb3d5, transparent: true, opacity: 0.85, roughness: 0.15 }), e3Patamar, 24);
 {
   const x = 1.88, z = 1.25;
-  caixa(x - 0.10, x + 0.10, Y_PATAMAR, Y_PATAMAR + 0.09, z - 0.10, z + 0.10, M.tijolo, E.e3);
-  barra(0.11, [x, Y_PATAMAR + 0.09, z], [x, Y_PATAMAR + 0.13, z], new THREE.MeshStandardMaterial({ color: 0xb83227, roughness: 0.4 }), E.e3, 20);
-  barra(0.08, [x, Y_PATAMAR + 0.13, z], [x, Y_PATAMAR + 0.41, z], new THREE.MeshStandardMaterial({ color: 0xeef3f5, transparent: true, opacity: 0.85, roughness: 0.12 }), E.e3, 20);
+  caixa(x - 0.10, x + 0.10, Y_PATAMAR, Y_PATAMAR + 0.09, z - 0.10, z + 0.10, M.tijolo, e3Comedouro);
+  barra(0.11, [x, Y_PATAMAR + 0.09, z], [x, Y_PATAMAR + 0.13, z], new THREE.MeshStandardMaterial({ color: 0xb83227, roughness: 0.4 }), e3Comedouro, 20);
+  barra(0.08, [x, Y_PATAMAR + 0.13, z], [x, Y_PATAMAR + 0.41, z], new THREE.MeshStandardMaterial({ color: 0xeef3f5, transparent: true, opacity: 0.85, roughness: 0.12 }), e3Comedouro, 20);
+  // Sobra de 65 cm do seu cano Ø 7,5 cm acoplada ao comedouro (em azul-ciano = seu cano)
+  barra(0.0375, [x + 0.09, Y_PATAMAR + 0.12, z], [x + 0.09, Y_PATAMAR + 0.62, z], matCanoSeu, e3Comedouro, 14);
+  barra(0.0375, [x + 0.02, Y_PATAMAR + 0.12, z], [x + 0.14, Y_PATAMAR + 0.12, z], matCanoSeu, e3Comedouro, 12);
 }
-caixa(2.00, 2.60, Y_PATAMAR, Y_PATAMAR + 0.12, 1.25, 1.75, M.madeira, E.e3);
-caixa(2.02, 2.58, Y_PATAMAR + 0.08, Y_PATAMAR + 0.11, 1.27, 1.73, M.areia, E.e3);
+caixa(2.05, 2.65, Y_PATAMAR, Y_PATAMAR + 0.12, 1.08, 1.52, M.madeira, e3Patamar);
+caixa(2.07, 2.63, Y_PATAMAR + 0.08, Y_PATAMAR + 0.11, 1.10, 1.50, M.areia, e3Patamar);
 
 const gradeExtras = [];
 function grade(x0, x1, comLona) {
@@ -667,9 +721,13 @@ function marcar(o, nome, estrutural = true) {
   o.name = nome; o.userData.estrutural = estrutural; return o;
 }
 
-// Etapa 1A (Madeiramento do telhado) + Etapa 1B (Telhas Eternit + Tela 1/2" nos vãos)
+// Etapa 1A (Madeiramento do telhado + Faixa lateral) + Etapa 1B (4 Telhas Eternit + Tela 1/2" nos vãos)
+const V2_TELHADO_DZ = Z_BEIRAL + 0.04, V2_TELHADO_DY = Y_TELHADO_FUNDO - Y_BEIRAL;
+const V2_Y_PAREDE = Y_TELHADO_FUNDO - V2_TELHADO_DY * (0.97 / V2_TELHADO_DZ) - 0.05;
+const V2_Y_PONTA = Y_TELHADO_FUNDO - V2_TELHADO_DY * (1.45 / V2_TELHADO_DZ) - 0.02;
+const V2_REF = { pontaletesFundo: [], pontaletesFrente: [], maosFrancesas: [], caibros: [], telasVaos: [], estacas: [], muretas: [], sarrafos: [], telasSolario: [], aramesSolario: [], faixaCim: null, faixaCer: [], tercaFundo: null, tercaParede: null, testeira: null, telha3: null, telha4: null, dreno: null, porta: null, portaTela: null };
 {
-  const dz = Z_BEIRAL + 0.04, dy = Y_TELHADO_FUNDO - Y_BEIRAL, comp = Math.hypot(dz, dy);
+  const dz = V2_TELHADO_DZ, dy = V2_TELHADO_DY, comp = Math.hypot(dz, dy);
   const geo = new THREE.PlaneGeometry(W + 0.12, comp, 64, 1);
   const pos = geo.attributes.position;
   for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.sin(pos.getX(i) * 35) * 0.024);
@@ -677,69 +735,97 @@ function marcar(o, nome, estrutural = true) {
   const t = marcar(new THREE.Mesh(geo, M.fibro), 'v2-telhado-novo');
   t.rotation.x = -Math.PI / 2 + Math.atan2(dy, dz);
   t.position.set(W / 2, (Y_TELHADO_FUNDO + Y_BEIRAL) / 2 + 0.02, (Z_BEIRAL - 0.04) / 2);
-  t.castShadow = t.receiveShadow = true; E.e1b.add(t);
+  t.castShadow = t.receiveShadow = true; E.e1b.add(t); V2_REF.telha3 = t;
+  // 4ª telha (~0,60 m de largura, cobrindo x 3,05–3,65 sobre a faixa lateral)
+  const geo4 = new THREE.PlaneGeometry(0.60, comp, 16, 1);
+  const pos4 = geo4.attributes.position;
+  for (let i = 0; i < pos4.count; i++) pos4.setZ(i, Math.sin(pos4.getX(i) * 35) * 0.024);
+  geo4.computeVertexNormals();
+  const t4 = marcar(new THREE.Mesh(geo4, M.fibro), 'v2-telhado-4a');
+  t4.rotation.x = -Math.PI / 2 + Math.atan2(dy, dz);
+  t4.position.set(3.35, (Y_TELHADO_FUNDO + Y_BEIRAL) / 2 + 0.02, (Z_BEIRAL - 0.04) / 2);
+  t4.castShadow = t4.receiveShadow = true; E.e1b.add(t4); V2_REF.telha4 = t4;
+  // Calha no beiral (z = Z_BEIRAL = 1,75) + descida à direita (x = 3,66) para não molhar a cama do patamar
+  const matCalha = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.45, metalness: 0.35 });
+  caixa(-0.04, 3.68, Y_BEIRAL - 0.07, Y_BEIRAL - 0.01, Z_BEIRAL - 0.02, Z_BEIRAL + 0.06, matCalha, E.e1b);
+  barra(0.024, [3.66, Y_BEIRAL - 0.04, Z_BEIRAL + 0.02], [3.66, 0.10, Z_BEIRAL + 0.02], matCanoSeu, E.e1b, 12);
+  barra(0.024, [3.66, 0.10, Z_BEIRAL + 0.02], [3.86, 0.06, Z_BEIRAL + 0.02], matCanoSeu, E.e1b, 12);
   // Terça do fundo (z=0,05) sobre pontaletes próprios: a parede do fundo é do vizinho e não pode ser furada
-  [1.34, 2.80].forEach((x, i) => marcar(caixa(x, x + 0.07, Y_TETO_CANIL, Y_TELHADO_FUNDO - 0.11, 0.02, 0.08, M.madeira, E.e1a), `v2-pontalete-fundo-${i + 1}`));
-  marcar(caixa(0.01, 0.08, 1.55, Y_TELHADO_FUNDO - 0.11, 0.02, 0.08, M.madeira, E.e1a), 'v2-pontalete-fundo-esq');
-  // Terça de apoio exatamente sobre a parede dos canis (z=0,97)
-  const yParede = Y_TELHADO_FUNDO - dy * (0.97 / dz) - 0.05;
-  marcar(caixa(0.02, W, Y_TELHADO_FUNDO - 0.11, Y_TELHADO_FUNDO - 0.05, 0.02, 0.08, M.madeira, E.e1a), 'v2-terca-fundo');
-  marcar(caixa(0.02, W, yParede - 0.06, yParede, 0.94, 1.00, M.madeira, E.e1a), 'v2-terca-parede');
+  [1.34, 2.80].forEach((x, i) => V2_REF.pontaletesFundo.push(marcar(caixa(x, x + 0.07, Y_TETO_CANIL, Y_TELHADO_FUNDO - 0.11, 0.02, 0.08, M.madeira, E.e1a), `v2-pontalete-fundo-${i + 1}`)));
+  V2_REF.pontaleteFundoEsq = marcar(caixa(0.01, 0.08, 1.55, Y_TELHADO_FUNDO - 0.11, 0.02, 0.08, M.madeira, E.e1a), 'v2-pontalete-fundo-esq');
+  // Terça de apoio exatamente sobre a parede dos canis (z=0,97), estendida até x=3,55
+  const yParede = V2_Y_PAREDE;
+  V2_REF.tercaFundo = marcar(caixa(0.02, 3.55, Y_TELHADO_FUNDO - 0.11, Y_TELHADO_FUNDO - 0.05, 0.02, 0.08, M.madeira, E.e1a), 'v2-terca-fundo');
+  V2_REF.tercaParede = marcar(caixa(0.02, 3.55, yParede - 0.06, yParede, 0.94, 1.00, M.madeira, E.e1a), 'v2-terca-parede');
+  // 2 mãos-francesas de caibro 5×5 no plano x-y (da parede lateral do Canil 2 x=2,90 até embaixo da ponta da terça x=3,45)
+  V2_REF.maosFrancesas.push(marcar(barra(0.028, [X_EXT, 1.00, 0.05], [3.45, Y_TELHADO_FUNDO - 0.11, 0.05], M.madeira, E.e1a, 8), 'v2-mao-francesa-fundo'));
+  V2_REF.maosFrancesas.push(marcar(barra(0.028, [X_EXT, 1.00, 0.98], [3.45, yParede - 0.06, 0.98], M.madeira, E.e1a, 8), 'v2-mao-francesa-frente'));
   // 3 pontaletes: 2 nas paredes dos canis (1,20 -> 1,86 m) + 1 curto no muro esquerdo (1,55 -> 1,86 m)
-  [1.34, 2.80].forEach((x, i) => marcar(caixa(x, x + 0.07, Y_TETO_CANIL, yParede - 0.06, 0.94, 1.00, M.madeira, E.e1a), `v2-pontalete-frente-${i + 1}`));
-  marcar(caixa(0.01, 0.08, 1.55, yParede - 0.06, 0.94, 1.00, M.madeira, E.e1a), 'v2-pontalete-frente-esq');
-  // 3 caibros inclinados (z=0 até z=1,45 m -> balanço livre da telha cai para apenas 30 cm!)
-  [0.06, 1.37, 2.83].forEach((x, i) => {
-    marcar(barra(0.032, [x, Y_TELHADO_FUNDO - 0.02, 0.02], [x, Y_TELHADO_FUNDO - dy * (1.45 / dz) - 0.02, 1.45], M.madeira, E.e1a, 8), `v2-caibro-${i + 1}`);
+  [1.34, 2.80].forEach((x, i) => V2_REF.pontaletesFrente.push(marcar(caixa(x, x + 0.07, Y_TETO_CANIL, yParede - 0.06, 0.94, 1.00, M.madeira, E.e1a), `v2-pontalete-frente-${i + 1}`)));
+  V2_REF.pontaletesFrente.push(marcar(caixa(0.01, 0.08, 1.55, yParede - 0.06, 0.94, 1.00, M.madeira, E.e1a), 'v2-pontalete-frente-esq'));
+  // 4 caibros inclinados (z=0 até z=1,45 m; 4º caibro em x=3,50)
+  [0.06, 1.37, 2.83, 3.50].forEach((x, i) => {
+    V2_REF.caibros.push(marcar(barra(0.032, [x, Y_TELHADO_FUNDO - 0.02, 0.02], [x, Y_TELHADO_FUNDO - dy * (1.45 / dz) - 0.02, 1.45], M.madeira, E.e1a, 8), `v2-caibro-${i + 1}`));
   });
-  // Testeira na ponta dos caibros: apoio da telha em toda a largura para os parafusos da frente
-  const yPonta = Y_TELHADO_FUNDO - dy * (1.45 / dz) - 0.02;
-  marcar(caixa(0.02, W, yPonta - 0.03, yPonta + 0.03, 1.42, 1.47, M.madeira, E.e1a), 'v2-testeira');
+  // Testeira na ponta dos caibros até x=3,55
+  const yPonta = V2_Y_PONTA;
+  V2_REF.testeira = marcar(caixa(0.02, 3.55, yPonta - 0.03, yPonta + 0.03, 1.42, 1.47, M.madeira, E.e1a), 'v2-testeira');
+  // Faixa lateral: contrapiso cimento (x 2,90–3,60, z 0–1,10, y 0–0,05) + 5 pilhas de cerâmicas sobre ele
+  V2_REF.faixaCim = marcar(caixa(X_EXT, 3.60, 0, 0.05, 0, 1.10, M.cimento, E.e1a), 'v2-faixa-contrapiso');
+  const matCeramicaV2 = new THREE.MeshStandardMaterial({ color: 0xc2b8a3, roughness: 0.75 });
+  for (let i = 0; i < 5; i++) {
+    V2_REF.faixaCer.push(marcar(caixa(2.98, 3.38, 0.05 + i * 0.10, 0.05 + (i + 1) * 0.10, 0.30, 0.60, matCeramicaV2, E.e1a), `v2-faixa-ceramica-${i + 1}`, false));
+  }
   // Tela de 1/2" fechando exatamente o vão aberto acima dos canis (frente + direita + acima do muro esquerdo de 1,55 m)
-  tela('fina', [0.02, Y_TETO_CANIL, 1.00], [X_EXT, yParede, 1.00], E.e1b);
-  telaTrapezio('fina', X_EXT, 0.02, 1.00, Y_TETO_CANIL, Y_TELHADO_FUNDO - 0.05, yParede, E.e1b);
-  telaTrapezio('fina', 0.01, 0.02, 1.00, 1.55, Y_TELHADO_FUNDO - 0.05, yParede, E.e1b);
+  V2_REF.telasVaos.push(tela('fina', [0.02, Y_TETO_CANIL, 1.00], [X_EXT, yParede, 1.00], E.e1b));
+  V2_REF.telasVaos.push(telaTrapezio('fina', X_EXT, 0.02, 1.00, Y_TETO_CANIL, Y_TELHADO_FUNDO - 0.05, yParede, E.e1b));
+  V2_REF.telasVaos.push(telaTrapezio('fina', 0.01, 0.02, 1.00, 1.55, Y_TELHADO_FUNDO - 0.05, yParede, E.e1b));
 }
 
-// Etapa 2A (mureta de 1 fiada na frente e na lateral direita + dreno + 5 estacas socadas)
+// Etapa 2A (mureta de 1 fiada na frente e na lateral direita + dreno + 5 estacas socadas a 57 cm -> topo 1,63 m livre sob a calha)
 const XS = W - 0.06, ZS = Z_FRENTE - 0.06, S = 0.05, E_SAR = 0.025, XT = W - 0.02;
-[[0.06, ZS, 'v2-estaca-frente-esq'], [1.50, ZS, 'v2-estaca-frente-meio'], [XS, ZS, 'v2-estaca-frente-dir'], [XS, 2.05, 'v2-estaca-dir-patamar'], [XS, PORTA[0] - 0.04, 'v2-estaca-dir-porta']].forEach(([x, z, nm]) => {
-  marcar(barra(0.04, [x, 0, z], [x, TOPO, z], M.eucalipto, E.e2a), nm);
+[[0.06, ZS, 'v2-estaca-frente-esq'], [1.50, ZS, 'v2-estaca-frente-meio'], [XS, ZS, 'v2-estaca-frente-dir'], [XS, 2.05, 'v2-estaca-dir-patamar'], [XS, PORTA[1] + 0.04, 'v2-estaca-dir-porta']].forEach(([x, z, nm]) => {
+  V2_REF.estacas.push(marcar(barra(0.04, [x, 0, z], [x, TOPO, z], M.eucalipto, E.e2a), nm));
 });
-marcar(caixa(0, W, 0, MURETA, Z_FRENTE - 0.10, Z_FRENTE - 0.01, M.tijolo, E.e2a), 'v2-mureta-frente');
-marcar(caixa(W - 0.10, W - 0.01, 0, MURETA, Z_CANIL, Z_FRENTE - 0.10, M.tijolo, E.e2a), 'v2-mureta-dir');
-barra(0.02, [0.30, 0.05, Z_FRENTE - 0.13], [0.30, 0.05, Z_FRENTE + 0.04], new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.5 }), E.e2a, 12);
+V2_REF.muretas.push(marcar(caixa(0, W, 0, MURETA, Z_FRENTE - 0.10, Z_FRENTE - 0.01, M.tijolo, E.e2a), 'v2-mureta-frente'));
+V2_REF.muretas.push(marcar(caixa(W - 0.10, W - 0.01, 0, MURETA, Z_CANIL, Z_FRENTE - 0.10, M.tijolo, E.e2a), 'v2-mureta-dir'));
+V2_REF.dreno = barra(0.0375, [0.30, 0.05, Z_FRENTE - 0.13], [0.30, 0.05, Z_FRENTE + 0.04], matCanoSeu, E.e2a, 14);
 
-// Etapa 2B (Sarrafos no topo + base sobre a mureta + Porta 0,80 m + Tela hexagonal + Arames de amarração)
-marcar(caixa(0, W, TOPO - S, TOPO, ZS - 0.06, ZS - 0.035, M.madeira, E.e2b), 'v2-sarrafo-topo-frente');
-marcar(caixa(XS - 0.06, XS - 0.035, TOPO - S, TOPO, Z_CANIL, ZS, M.madeira, E.e2b), 'v2-sarrafo-topo-dir');
-marcar(caixa(0.06 - E_SAR / 2, 0.06 + E_SAR / 2, TOPO - S, TOPO, Z_BEIRAL, ZS, M.madeira, E.e2b), 'v2-sarrafo-topo-esq');
-// Sarrafo de base em cima da mureta (madeira longe da terra; a tela de 1,50 m vai dele até o topo)
-marcar(caixa(0, W, MURETA, MURETA + S, ZS - 0.06, ZS - 0.035, M.madeira, E.e2b), 'v2-sarrafo-base-frente');
-marcar(caixa(XS - 0.06, XS - 0.035, MURETA, MURETA + S, Z_CANIL, PORTA[0], M.madeira, E.e2b), 'v2-sarrafo-base-dir-1');
-marcar(caixa(XS - 0.06, XS - 0.035, MURETA, MURETA + S, PORTA[1], ZS, M.madeira, E.e2b), 'v2-sarrafo-base-dir-2');
-tela('hex', [0, MURETA, Z_FRENTE - 0.015], [W, TOPO, Z_FRENTE - 0.015], E.e2b);
+// Etapa 2B (Topo e base em eucalipto roliço Ø4–6 + 2 ripas sobrepostas em pé na parede do canil + toco 30 cm no muro esq + barra Ø4–6 na base do patamar + seu Cano 2 na base pós-porta + Porta 0,80×1,30 m com suas tábuas 130×15 e 80×11,5 abertas ao meio)
+V2_REF.sarrafos.push(marcar(barra(0.025, [0.02, TOPO - 0.025, ZS - 0.04], [W - 0.02, TOPO - 0.025, ZS - 0.04], M.eucalipto, E.e2b, 10), 'v2-sarrafo-topo-frente'));
+V2_REF.sarrafos.push(marcar(barra(0.025, [XS - 0.04, TOPO - 0.025, Z_CANIL], [XS - 0.04, TOPO - 0.025, ZS], M.eucalipto, E.e2b, 10), 'v2-sarrafo-topo-dir'));
+V2_REF.sarrafos.push(marcar(barra(0.025, [0.06, TOPO - 0.025, Z_BEIRAL], [0.06, TOPO - 0.025, ZS], M.eucalipto, E.e2b, 10), 'v2-sarrafo-topo-esq'));
+// Toco vertical de 30 cm (sua ripa, em azul) no muro esquerdo em z=1,80 para apoiar a ponta traseira da barra topo-esq e o fio do beiral
+V2_REF.sarrafos.push(marcar(caixa(0.01, 0.05, 1.38, TOPO, Z_BEIRAL - 0.02, Z_BEIRAL + 0.03, matSeu, E.e2b), 'v2-toco-muro-esq'));
+// Eucalipto Ø4–6 na base da frente + barra Ø4–6 na base do patamar + seu Cano 2 (azul-ciano) na base pós-porta + 2 ripas sobrepostas (azul) na parede do canil
+V2_REF.sarrafos.push(marcar(barra(0.025, [0.02, MURETA + 0.025, ZS - 0.04], [W - 0.02, MURETA + 0.025, ZS - 0.04], M.eucalipto, E.e2b, 10), 'v2-sarrafo-base-frente'));
+V2_REF.sarrafos.push(marcar(barra(0.025, [XS - 0.04, MURETA + 0.025, Z_CANIL], [XS - 0.04, MURETA + 0.025, PORTA[0]], M.eucalipto, E.e2b, 10), 'v2-sarrafo-base-dir-1'));
+V2_REF.sarrafos.push(marcar(barra(0.024, [XS - 0.04, MURETA + 0.025, PORTA[1]], [XS - 0.04, MURETA + 0.025, ZS], matCanoSeu, E.e2b, 12), 'v2-sarrafo-base-dir-2'));
+V2_REF.sarrafos.push(marcar(caixa(XS - 0.06, XS - 0.035, MURETA, TOPO, Z_CANIL, Z_CANIL + S, matSeu, E.e2b), 'v2-sarrafo-parede-canil'));
+V2_REF.telasSolario.push(tela('hex', [0, MURETA, Z_FRENTE - 0.015], [W, TOPO, Z_FRENTE - 0.015], E.e2b));
 // Lateral esquerda: acima do muro de 1,55 m até a linha do teto (1,70 m) + triângulo sob o telhado (1,00..1,75 m)
-tela('hex', [0.005, 1.55, Z_BEIRAL], [0.005, TOPO, Z_FRENTE], E.e2b);
-telaTrapezio('hex', 0.005, Z_CANIL, Z_BEIRAL, 1.55, Y_CANIL_TELHA, Y_BEIRAL, E.e2b);
+V2_REF.telasSolario.push(tela('hex', [0.005, 1.55, Z_BEIRAL], [0.005, TOPO, Z_FRENTE], E.e2b));
+V2_REF.telasSolario.push(telaTrapezio('hex', 0.005, Z_CANIL, Z_BEIRAL, 1.55, Y_CANIL_TELHA, Y_BEIRAL, E.e2b));
 // Lateral direita: da parede do canil até a porta + pós-porta + fechamento triangular sob o telhado (1,00..1,75 m)
-tela('hex', [XT, MURETA, Z_CANIL], [XT, TOPO, PORTA[0]], E.e2b);
-tela('hex', [XT, MURETA, PORTA[1]], [XT, TOPO, Z_FRENTE - 0.015], E.e2b);
-telaTrapezio('hex', XT, Z_CANIL, Z_BEIRAL, TOPO, Y_CANIL_TELHA, Y_BEIRAL, E.e2b);
+V2_REF.telasSolario.push(tela('hex', [XT, MURETA, Z_CANIL], [XT, TOPO, PORTA[0]], E.e2b));
+V2_REF.telasSolario.push(tela('hex', [XT, MURETA, PORTA[1]], [XT, TOPO, Z_FRENTE - 0.015], E.e2b));
+V2_REF.telasSolario.push(telaTrapezio('hex', XT, Z_CANIL, Z_BEIRAL, TOPO, Y_CANIL_TELHA, Y_BEIRAL, E.e2b));
 // Teto do solário (1,75..4,00 m) + 5 fios de arame nº 14 (a cada 50 cm, por causa das mangas) + fio transversal no beiral (tela NÃO amarra na telha!)
-tela('hex', [0, TOPO + 0.003, Z_BEIRAL], [W, TOPO + 0.003, Z_FRENTE], E.e2b);
-tela('hex', [0, Y_BEIRAL, Z_BEIRAL], [W, TOPO, Z_BEIRAL], E.e2b);
-barra(0.006, [0.06, TOPO, Z_BEIRAL], [XS, TOPO, Z_BEIRAL], M.ferro, E.e2b, 8);
-for (const x of [0.50, 1.00, 1.50, 2.00, 2.50]) barra(0.005, [x, TOPO, Z_BEIRAL], [x, TOPO, ZS], M.ferro, E.e2b, 6);
+V2_REF.telasSolario.push(tela('hex', [0, TOPO + 0.003, Z_BEIRAL], [W, TOPO + 0.003, Z_FRENTE], E.e2b));
+V2_REF.telasSolario.push(tela('hex', [0, Y_BEIRAL, Z_BEIRAL], [W, TOPO, Z_BEIRAL], E.e2b));
+V2_REF.telasSolario.push(barra(0.038, [0.04, Y_BEIRAL - 0.10, Z_BEIRAL + 0.02], [W - 0.10, Y_BEIRAL - 0.10, Z_BEIRAL + 0.02], M.lona, E.e2b, 12));
+V2_REF.aramesSolario.push(barra(0.006, [0.06, TOPO, Z_BEIRAL], [XS, TOPO, Z_BEIRAL], M.ferro, E.e2b, 8));
+for (const x of [0.50, 1.00, 1.50, 2.00, 2.50]) V2_REF.aramesSolario.push(barra(0.005, [x, TOPO, Z_BEIRAL], [x, TOPO, ZS], M.ferro, E.e2b, 6));
 {
-  const w = PORTA[1] - PORTA[0], h = TOPO - MURETA;
-  const p = new THREE.Group(); p.position.set(XT, MURETA, PORTA[0]); p.rotation.y = 0.45;
-  marcar(caixa(-0.015, 0.015, 0, S, 0, w, M.madeira, p), 'v2-porta-inf');
-  marcar(caixa(-0.015, 0.015, h - S, h, 0, w, M.madeira, p), 'v2-porta-sup');
-  marcar(caixa(-0.015, 0.015, S, h - S, 0, S, M.madeira, p), 'v2-porta-mont-1');
-  marcar(caixa(-0.015, 0.015, S, h - S, w - S, w, M.madeira, p), 'v2-porta-mont-2');
-  marcar(barra(0.016, [0, 0.03, 0.03], [0, h - 0.03, w - 0.03], M.madeira, p, 6), 'v2-porta-diag');
-  tela('hex', [0, S, S], [0, h - S, w - S], p); E.e2b.add(p);
+  // Porta 0,80 × 1,30 m feita das suas tábuas 130×15×2 (2 montantes de 130×7,5 cm) e 80×11,5×2 (2 travessas de 80×5,7 cm) + diagonal da 186×7×1 (em azul = sua madeira!)
+  const w = PORTA[1] - PORTA[0], h = 1.30;
+  const p = new THREE.Group(); p.position.set(XT, MURETA + 0.02, PORTA[0]); p.rotation.y = 0.45;
+  marcar(caixa(-0.015, 0.015, 0, 0.057, 0, w, matSeu, p), 'v2-porta-inf');
+  marcar(caixa(-0.015, 0.015, h - 0.057, h, 0, w, matSeu, p), 'v2-porta-sup');
+  marcar(caixa(-0.015, 0.015, 0.057, h - 0.057, 0, 0.075, matSeu, p), 'v2-porta-mont-1');
+  marcar(caixa(-0.015, 0.015, 0.057, h - 0.057, w - 0.075, w, matSeu, p), 'v2-porta-mont-2');
+  marcar(barra(0.016, [0, 0.03, 0.03], [0, h - 0.03, w - 0.03], matSeu, p, 6), 'v2-porta-diag');
+  V2_REF.portaTela = tela('hex', [0, 0.057, 0.075], [0, h - 0.057, w - 0.075], p); E.e2b.add(p); V2_REF.porta = p;
 }
 
 function criarAve(pai) {
@@ -776,13 +862,12 @@ function criarTelhaVelha(pai, opacidade = 1, cor = 0xc9cfd5) {
   return { tv, dz, dy, yEm: z => Y_TV_FUNDO - dy * (z / dz) };
 }
 
-// Versão v1 (PVC): cercado provisório x 0–1,40, z 1–2,50, h 1,50 m na frente + Canil 1 (5 frangas)
+// Versão v1 (eucalipto + sarrafo): cercado provisório x 0–2,90, z 1–2,50, h 1,50 m na frente + Canis 1 e 2 (5 frangas)
 let telhaVelhaV1 = null;
 {
-  const XV1 = 1.40, ZV1 = 2.50, HV1 = 1.50, Y_S1 = 1.28;
+  const XV1 = 2.90, ZV1 = 2.50, HV1 = 1.50, Y_S1 = 1.28;
   const fica = o => { o.userData.fica = true; o.userData.estrutural = false; return o; };
   const temp = (o, nome, estrutural = false) => { o.name = nome; o.userData.temporaria = true; o.userData.estrutural = estrutural; return o; };
-  const matPvc = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35 });
 
   // Telha velha + 4 tiras 1/2" nos vãos do Canil 1 (temporárias; saem com o telhado novo)
   const { tv, yEm } = criarTelhaVelha(E.v1);
@@ -793,8 +878,9 @@ let telhaVelhaV1 = null;
   temp(telaTrapezio('fina', C1[1], 0.02, 1.00, Y_TETO_CANIL, Y_TV_FUNDO, yFrente, E.v1), 'v1-tira-dir');
   temp(telaTrapezio('fina', 0.01, 0.02, 1.00, Y_TETO_CANIL, Y_TV_FUNDO, yFrente, E.v1), 'v1-tira-esq');
 
-  // Sarrafos S1 (parede Canil 1, abaixo da telha), S2 (inclinado no muro) e S3 (patamar em x = 1,40)
-  temp(caixa(0, XV1, Y_S1 - 0.05, Y_S1, Z_CANIL, Z_CANIL + 0.025, M.madeira, E.v1), 'v1-sarrafo-s1', true);
+  // Sarrafos S1 (parede Canil 1), S1b (parede Canil 2), S2 (inclinado no muro) e S3 (patamar em x = 2,90)
+  temp(caixa(0, 1.40, Y_S1 - 0.05, Y_S1, Z_CANIL, Z_CANIL + 0.025, M.madeira, E.v1), 'v1-sarrafo-s1', true);
+  temp(caixa(1.40, XV1, Y_S1 - 0.05, Y_S1, Z_CANIL, Z_CANIL + 0.025, M.madeira, E.v1), 'v1-sarrafo-s1b', true);
   {
     const dzS2 = ZV1 - Z_CANIL, dyS2 = HV1 - Y_S1, compS2 = Math.hypot(dzS2, dyS2);
     const s2 = temp(caixa(0, 0.025, -0.025, 0.025, -compS2 / 2, compS2 / 2, M.madeira, E.v1), 'v1-sarrafo-s2', true);
@@ -803,19 +889,17 @@ let telhaVelhaV1 = null;
   }
   temp(caixa(XV1 - 0.025, XV1, Y_PATAMAR, Y_PATAMAR + 0.025, Z_CANIL, Z_PATAMAR, M.madeira, E.v1), 'v1-sarrafo-s3', true);
 
-  // Canos PVC brancos Ø 25 mm: 2 pés na frente (0,05; 2,50) e (1,40; 2,50), pé da divisória (1,40; 1,00), barras topo e 3 joelhos
-  const R_PVC = 0.014;
-  temp(barra(R_PVC, [0.05, 0, ZV1], [0.05, HV1, ZV1], matPvc, E.v1, 12), 'v1-pvc-pe-esq', true);
-  temp(barra(R_PVC, [XV1, 0, ZV1], [XV1, HV1, ZV1], matPvc, E.v1, 12), 'v1-pvc-pe-dir', true);
-  temp(barra(R_PVC, [XV1, Y_PATAMAR, Z_CANIL + 0.015], [XV1, HV1, Z_CANIL + 0.015], matPvc, E.v1, 12), 'v1-pvc-pe-div', true);
-  temp(barra(R_PVC, [0.05, HV1, ZV1], [XV1, HV1, ZV1], matPvc, E.v1, 12), 'v1-pvc-barra-frente', true);
-  temp(barra(R_PVC, [XV1, HV1, Z_CANIL + 0.015], [XV1, HV1, ZV1], matPvc, E.v1, 12), 'v1-pvc-barra-lado', true);
-  [[0.05, ZV1, 'esq'], [XV1, ZV1, 'dir'], [XV1, Z_CANIL + 0.015, 'div']].forEach(([x, z, k]) => {
-    const j = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 10), matPvc);
-    j.position.set(x, HV1, z); j.castShadow = true; E.v1.add(temp(j, `v1-pvc-joelho-${k}`, true));
-  });
+  // 3 estacas de eucalipto (Ø ~10 cm) em (0,05; 2,50), (1,40; 2,50) e (2,90; 2,50), 2 pés na calçada e barras do topo (sarrafos 2,5×5 cm)
+  temp(barra(0.05, [0.05, 0, ZV1], [0.05, 1.70, ZV1], M.eucalipto, E.v1, 12), 'v1-estaca-esq', true);
+  temp(barra(0.05, [1.40, 0, ZV1], [1.40, 1.70, ZV1], M.eucalipto, E.v1, 12), 'v1-estaca-meio', true);
+  temp(barra(0.05, [XV1, 0, ZV1], [XV1, 1.70, ZV1], M.eucalipto, E.v1, 12), 'v1-estaca-dir', true);
+  temp(caixa(1.40 - 0.025, 1.40 + 0.025, Y_PATAMAR, HV1, Z_CANIL + 0.0025, Z_CANIL + 0.0275, M.madeira, E.v1), 'v1-sarrafo-pe-div', true);
+  temp(caixa(XV1 - 0.025, XV1 + 0.025, Y_PATAMAR, HV1, Z_CANIL + 0.0025, Z_CANIL + 0.0275, M.madeira, E.v1), 'v1-sarrafo-pe-dir', true);
+  temp(caixa(0.05, XV1, HV1 - 0.05, HV1, ZV1 - 0.0125, ZV1 + 0.0125, M.madeira, E.v1), 'v1-sarrafo-barra-frente', true);
+  temp(caixa(1.40 - 0.0125, 1.40 + 0.0125, HV1 - 0.05, HV1, Z_CANIL, ZV1, M.madeira, E.v1), 'v1-sarrafo-barra-meio', true);
+  temp(caixa(XV1 - 0.0125, XV1 + 0.0125, HV1 - 0.05, HV1, Z_CANIL, ZV1, M.madeira, E.v1), 'v1-sarrafo-barra-lado', true);
 
-  // Telas hexagonais do cercado: lado direito (patamar + terra), teto inclinado S1->frente, frente amarrada c/ 5 ganchos, saia 30 cm
+  // Telas hexagonais do cercado: lado direito (patamar + terra), teto inclinado S1/S1b->frente, frente amarrada c/ ganchos, saia 30 cm
   temp(tela('hex', [XV1, Y_PATAMAR, Z_CANIL], [XV1, HV1, Z_PATAMAR], E.v1), 'v1-tela-dir-patamar');
   temp(tela('hex', [XV1, 0, Z_PATAMAR], [XV1, HV1, ZV1], E.v1), 'v1-tela-dir-terra');
   {
@@ -827,7 +911,7 @@ let telhaVelhaV1 = null;
     E.v1.add(temp(teto, 'v1-tela-teto'));
   }
   temp(tela('hex', [0, 0, ZV1], [XV1, HV1, ZV1], E.v1), 'v1-tela-frente');
-  for (const x of [0.16, 0.44, 0.72, 1.00, 1.28]) {
+  for (const x of [0.18, 0.56, 0.94, 1.32, 1.70, 2.08, 2.46, 2.80]) {
     const g = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.005, 6, 12), M.ferro);
     g.rotation.y = Math.PI / 2; g.position.set(x, HV1, ZV1); E.v1.add(temp(g, 'v1-gancho-frente'));
   }
@@ -841,6 +925,42 @@ let telhaVelhaV1 = null;
   telaSaia(0, XV1 + 0.30, ZV1, ZV1 + 0.30, 'v1-saia-frente');
   telaSaia(XV1, XV1 + 0.30, Z_PATAMAR, ZV1, 'v1-saia-dir');
 
+  // Faixa lateral (x 2,90–3,60, z 0–1,10): contrapiso, 2 mãos-francesas, apoios, telha ondulada e cerâmicas empilhadas
+  temp(caixa(2.90, 3.60, 0, 0.05, 0, 1.10, M.cimento, E.v1), 'v1-faixa-contrapiso', true);
+  for (const [suf, zc] of [['fundo', 0.05], ['frente', 1.05]]) {
+    temp(caixa(2.90, 2.925, 0.95, 1.35, zc - 0.0125, zc + 0.0125, M.madeira, E.v1), `v1-faixa-mf-montante-${suf}`, true);
+    {
+      const dx = 3.35 - 2.925, dy = 1.25 - 1.35, comp = Math.hypot(dx, dy);
+      const b = temp(caixa(-comp / 2, comp / 2, -0.025, 0.025, -0.0125, 0.0125, M.madeira, E.v1), `v1-faixa-mf-braco-${suf}`, true);
+      b.position.set((2.925 + 3.35) / 2, (1.35 + 1.25) / 2, zc);
+      b.rotation.z = Math.atan2(dy, dx);
+    }
+    {
+      const dx = 3.34 - 2.925, dy = 1.25 - 0.97, comp = Math.hypot(dx, dy);
+      const d = temp(caixa(-comp / 2, comp / 2, -0.025, 0.025, -0.0125, 0.0125, M.madeira, E.v1), `v1-faixa-mf-diag-${suf}`, true);
+      d.position.set((2.925 + 3.34) / 2, (0.97 + 1.25) / 2, zc);
+      d.rotation.z = Math.atan2(dy, dx);
+    }
+  }
+  temp(caixa(2.90, 2.925, 1.35, 1.40, 0, 1.10, M.madeira, E.v1), 'v1-faixa-apoio-cima', true);
+  temp(caixa(3.3375, 3.3625, 1.25, 1.30, 0, 1.10, M.madeira, E.v1), 'v1-faixa-apoio-baixo', true);
+  {
+    const geoTF = new THREE.PlaneGeometry(0.75, 1.10, 1, 24);
+    const posTF = geoTF.attributes.position;
+    for (let i = 0; i < posTF.count; i++) posTF.setZ(i, Math.sin(posTF.getY(i) * 35) * 0.025);
+    geoTF.computeVertexNormals();
+    const tf = new THREE.Mesh(geoTF, M.fibro);
+    tf.rotation.x = -Math.PI / 2;
+    tf.rotation.y = Math.atan2(1.41 - 1.25, 0.70);
+    tf.position.set(3.26, (1.41 + 1.25) / 2, 0.55);
+    tf.castShadow = tf.receiveShadow = true;
+    E.v1.add(temp(tf, 'v1-faixa-telha', true));
+  }
+  const matCeramica = new THREE.MeshStandardMaterial({ color: 0xc2b8a3, roughness: 0.75 });
+  for (let i = 0; i < 4; i++) {
+    temp(caixa(2.95, 3.25, 0.05 + i * 0.10, 0.05 + (i + 1) * 0.10, 0.35, 0.75, matCeramica, E.v1), 'v1-faixa-ceramica');
+  }
+
   // Interior do Canil 1 + balde de bicos no S1 (sobre o patamar) + banho de terra (fica na v2)
   const gInt = new THREE.Group();
   poleiroComSuportes(0.30, gInt);
@@ -851,6 +971,7 @@ let telhaVelhaV1 = null;
   caixa(C1[1] - 0.02, C1[1], Y_PISO, Y_PISO + 0.05, 0.03, 0.53, M.madeira, gInt);
   caixa(C1[0] + 0.03, C1[1] - 0.02, Y_PISO + 0.01, Y_PISO + 0.04, 0.03, 0.53, M.areia, gInt);
   caixa(C1[0] + 0.01, C1[1], Y_PISO, Y_PISO + 0.08, 0.55, Z_CANIL - 0.03, M.maravalha, gInt);
+  caixa(C2[0], C2[1], Y_PISO, Y_PISO + 0.08, 0.01, Z_CANIL - 0.03, M.maravalha, gInt);
   caixa(0.02, 0.34, Y_NINHO - 0.02, Y_NINHO, 0.60, 0.95, M.madeira, gInt);
   ninhoBalde(0.18, Y_NINHO, 0.60, gInt);
   {
@@ -888,87 +1009,103 @@ const DIA_V1 = [
 const NOITE_V1 = Array.from({ length: 5 }, (_, i) => [C1[0] + 0.17 + i * 0.24, 0.30, Y_POLEIRO + 0.02, -Math.PI / 2]);
 E.v1.visible = false;
 
-// Modo "Medidas a tirar": quintal como está hoje (base + telha velha) com cotas M1A..M4
-const medFrente = new THREE.Group(), medMuro = new THREE.Group(), medVaos = new THREE.Group();
-E.medidas.add(medFrente, medMuro, medVaos);
-const rotulosMed = new THREE.Group(), rotulosMedFrente = new THREE.Group(), rotulosMedMuro = new THREE.Group(), rotulosMedVaos = new THREE.Group();
-rotulosMed.add(rotulosMedFrente, rotulosMedMuro, rotulosMedVaos);
+// Modo "Exibir todas as medidas": mostra a obra v2 completa com todas as cotas e medidas de cada estrutura
+const matAmarelo = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+const matLaranja = new THREE.MeshBasicMaterial({ color: 0xf97316 });
+const matRef = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+function cota(a, b, mat = matAmarelo, tickAxis = [1, 0, 0], pai = E.medidas, rL = 0.009, cR = 0.026, cH = 0.065) {
+  const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b);
+  const dir = new THREE.Vector3().subVectors(vb, va), len = dir.length();
+  const u = dir.clone().normalize(), up = new THREE.Vector3(0, 1, 0);
+  const hCone = Math.min(cH, len * 0.34), rCone = cR * (hCone / cH);
+  const linha = new THREE.Mesh(new THREE.CylinderGeometry(rL, rL, Math.max(0.005, len - hCone * 1.4), 8), mat);
+  linha.position.copy(va).addScaledVector(dir, 0.5);
+  linha.quaternion.setFromUnitVectors(up, u);
+  pai.add(linha);
+  for (const [pt, s] of [[va, -1], [vb, 1]]) {
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(rCone, hCone, 10), mat);
+    cone.position.copy(pt).addScaledVector(u, -s * (hCone / 2));
+    cone.quaternion.setFromUnitVectors(up, u.clone().multiplyScalar(s));
+    pai.add(cone);
+    const tick = new THREE.Mesh(new THREE.CylinderGeometry(rL * 0.7, rL * 0.7, 0.08, 6), mat);
+    tick.position.copy(pt);
+    tick.quaternion.setFromUnitVectors(up, new THREE.Vector3(...tickAxis).normalize());
+    pai.add(tick);
+  }
+}
+const medFrente = new THREE.Group(), medMuro = new THREE.Group(), medVaos = new THREE.Group(), medLateral = new THREE.Group();
+E.medidas.add(medFrente, medMuro, medVaos, medLateral);
+const rotulosMed = new THREE.Group(), rotulosMedFrente = new THREE.Group(), rotulosMedMuro = new THREE.Group(), rotulosMedVaos = new THREE.Group(), rotulosMedLateral = new THREE.Group();
+rotulosMed.add(rotulosMedFrente, rotulosMedMuro, rotulosMedVaos, rotulosMedLateral);
 G.rotulos.add(rotulosMed);
 {
-  const { yEm } = criarTelhaVelha(E.medidas, 0.28, 0x64748b);
-  const matAmarelo = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
-  const matLaranja = new THREE.MeshBasicMaterial({ color: 0xf97316 });
-  const matRef = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-  function cota(a, b, mat = matAmarelo, tickAxis = [1, 0, 0], pai = E.medidas, rL = 0.009, cR = 0.026, cH = 0.065) {
-    const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b);
-    const dir = new THREE.Vector3().subVectors(vb, va), len = dir.length();
-    const u = dir.clone().normalize(), up = new THREE.Vector3(0, 1, 0);
-    const hCone = Math.min(cH, len * 0.34), rCone = cR * (hCone / cH);
-    const linha = new THREE.Mesh(new THREE.CylinderGeometry(rL, rL, Math.max(0.005, len - hCone * 1.4), 8), mat);
-    linha.position.copy(va).addScaledVector(dir, 0.5);
-    linha.quaternion.setFromUnitVectors(up, u);
-    pai.add(linha);
-    for (const [pt, s] of [[va, -1], [vb, 1]]) {
-      const cone = new THREE.Mesh(new THREE.ConeGeometry(rCone, hCone, 10), mat);
-      cone.position.copy(pt).addScaledVector(u, -s * (hCone / 2));
-      cone.quaternion.setFromUnitVectors(up, u.clone().multiplyScalar(s));
-      pai.add(cone);
-      const tick = new THREE.Mesh(new THREE.CylinderGeometry(rL * 0.7, rL * 0.7, 0.08, 6), mat);
-      tick.position.copy(pt);
-      tick.quaternion.setFromUnitVectors(up, new THREE.Vector3(...tickAxis).normalize());
-      pai.add(tick);
-    }
-  }
-  // M1A, M1B e M4 (vista frente)
-  const yBeiralVale = yEm(1.02) - 0.025, yBeiralDiv = yEm(1.02) + 0.025;
-  cota([0.08, Y_PATAMAR, 1.03], [0.08, yBeiralVale, 1.03], matAmarelo, [1, 0, 0], medFrente);
-  cota([1.35, Y_PATAMAR, 1.03], [1.35, yBeiralDiv, 1.03], matAmarelo, [1, 0, 0], medFrente);
-  cota([0.01, 0.22, 1.08], [1.37, 0.22, 1.08], matAmarelo, [0, 1, 0], medFrente);
-  rotulo('M1A · 1,20 (vale) / 1,25 (crista)', 0.08, 0.72, 1.06, 'med', rotulosMedFrente);
-  rotulo('M1B · 1,25 (vale) / 1,30 (crista)', 1.35, 0.58, 1.06, 'med', rotulosMedFrente);
-  rotulo('M4 · 1,37 m', 0.70, 0.28, 1.12, 'med', rotulosMedFrente);
+  const addMed = (a, b, txt, pos, mat = matAmarelo, axis = [0, 1, 0]) => {
+    cota(a, b, mat, axis, medFrente, 0.008, 0.022, 0.055);
+    rotulo(txt, pos[0], pos[1], pos[2], 'med', rotulosMedFrente);
+  };
+  // 1. Medidas gerais de planta (x e z)
+  addMed([0.00, 0.08, 4.62], [3.00, 0.08, 4.62], 'Largura solário: 3,00 m (canis: 2,90 m)', [1.50, 0.16, 4.64]);
+  addMed([-0.14, 0.08, 0.00], [-0.14, 0.08, 1.00], 'Canis: 1,00 m fundo', [-0.22, 0.22, 0.50], matAmarelo, [1, 0, 0]);
+  addMed([-0.14, 0.08, 1.00], [-0.14, 0.08, 2.00], 'Calçada: 1,00 m (~80 cm coberta + ~20 cm cimento liso)', [-0.22, 0.22, 1.50], matRef, [1, 0, 0]);
+  addMed([-0.14, 0.08, 2.00], [-0.14, 0.08, 4.50], 'Terra do solário: 2,50 m (brita 22 cm + areia/palha)', [-0.22, 0.22, 3.25], matAmarelo, [1, 0, 0]);
+  addMed([-0.32, 0.08, 0.00], [-0.32, 0.08, 4.50], 'Profundidade total: 4,50 m (solário 10,15 m²)', [-0.40, 0.35, 2.25], matLaranja, [1, 0, 0]);
 
-  // M2A–M2D: cotas verticais curtas (setinha dupla) dentro de cada vão entre parede (1,20 m) e telha velha
-  const yFrente = yEm(1.00), yEsq = yEm(0.24), yFundo = yEm(0.03), yDiv = yEm(0.55);
-  cota([0.68, Y_TETO_CANIL, 1.00], [0.68, yFrente, 1.00], matLaranja, [1, 0, 0], medVaos, 0.006, 0.018, 0.032);
-  cota([0.03, Y_TETO_CANIL, 0.24], [0.03, yEsq, 0.24], matLaranja, [0, 0, 1], medVaos, 0.006, 0.018, 0.032);
-  cota([0.68, Y_TETO_CANIL, 0.03], [0.68, yFundo, 0.03], matLaranja, [1, 0, 0], medVaos, 0.006, 0.018, 0.032);
-  cota([1.37, Y_TETO_CANIL, 0.55], [1.37, yDiv, 0.55], matLaranja, [0, 0, 1], medVaos, 0.006, 0.018, 0.032);
-  rotulo('M2A · 4 / 9 cm (frente)', 0.68, 1.13, 1.02, 'med', rotulosMedVaos);
-  rotulo('M2B · ~5 cm (esquerda)', 0.26, 1.36, 0.24, 'med', rotulosMedVaos);
-  rotulo('M2C · ~5 cm (fundo)', 0.68, 1.44, 0.04, 'med', rotulosMedVaos);
-  rotulo('M2D · ~5 cm (divisória)', 1.42, 1.28, 0.55, 'med', rotulosMedVaos);
+  // 2. Canis e Faixa Lateral
+  addMed([0.00, 0.18, 1.04], [1.30, 0.18, 1.04], 'Canil 1: 1,30 × 1,00 m (2 poleiros a 45 cm)', [0.65, 0.28, 1.06]);
+  addMed([1.45, 0.18, 1.04], [2.75, 0.18, 1.04], 'Canil 2: 1,30 × 1,00 m (3 ninhos + prateleira 27×80 cm)', [2.10, 0.28, 1.06]);
+  addMed([2.90, 0.12, 1.14], [3.60, 0.12, 1.14], 'Faixa cerâmicas: 70 × 110 cm (contrapiso 5 cm)', [3.25, 0.24, 1.16], matLaranja);
+  addMed([3.63, 0.05, 0.00], [3.63, 0.05, 1.10], 'Fundo faixa: 1,10 m', [3.68, 0.18, 0.55], matAmarelo, [1, 0, 0]);
 
-  // M3A (na terra logo à frente do patamar z=2,04) e M3B (z=3,00) + cota de 1 m da grade até a marca de 1 m
-  cota([0.05, 0, 2.04], [0.05, 1.55, 2.04], matAmarelo, [0, 0, 1], medMuro);
-  cota([0.05, 0, 3.00], [0.05, 1.55, 3.00], matAmarelo, [0, 0, 1], medMuro);
-  cota([0.70, Y_PATAMAR + 0.02, 1.00], [0.70, Y_PATAMAR + 0.02, 2.00], matRef, [1, 0, 0], medMuro);
-  caixa(0, 1.37, Y_PATAMAR, Y_PATAMAR + 0.014, 1.99, 2.02, matRef, medMuro);
-  caixa(0, 1.37, 0.008, 0.024, 2.99, 3.02, matRef, medMuro);
-  rotulo('M3A · 1,57 m', 0.05, 0.92, 2.04, 'med', rotulosMedMuro);
-  rotulo('M3B · 1,62 m', 0.05, 0.62, 3.00, 'med', rotulosMedMuro);
-  rotulo('1 m', 0.70, Y_PATAMAR + 0.08, 1.50, 'ref', rotulosMedMuro);
-  rotulo('1 m à frente da grade', 0.95, 0.16, 2.06, 'ref', rotulosMedMuro);
-  rotulo('2 m à frente da grade', 0.85, 0.08, 3.06, 'ref', rotulosMedMuro);
+  // 3. Calçada (coberta até o prumo da calha + guia + resto descoberto)
+  addMed([1.10, 0.16, 1.00], [1.10, 0.16, 1.81], '~80 cm cobertos (maravalha 5 cm)', [1.10, 0.26, 1.40], matAmarelo, [1, 0, 0]);
+  addMed([1.10, 0.16, 1.81], [1.10, 0.16, 2.00], 'guia tijolo 10 cm + ~10 cm descobertos (cimento liso)', [1.10, 0.26, 1.90], matRef, [1, 0, 0]);
+  addMed([1.10, 0.06, 2.00], [1.10, 0.06, 2.22], 'Faixa de brita: 22 cm', [1.10, 0.16, 2.11], matAmarelo, [1, 0, 0]);
+
+  // 4. Alturas de muros, paredes e fiadas extras
+  addMed([0.04, 0.00, 2.10], [0.04, 1.55, 2.10], 'Muro esq: 1,55 m (+8 cm de tela até 1,63 m)', [0.08, 0.85, 2.10], matAmarelo, [0, 0, 1]);
+  addMed([1.375, 0.125, 1.02], [1.375, 1.40, 1.02], 'Parede frontal: 1,20 m + 1 fiada (20 cm) = 1,40 m', [1.375, 0.85, 1.06], matAmarelo, [1, 0, 0]);
+  addMed([2.88, 0.125, 0.85], [2.88, 1.58, 0.85], 'Parede dir C2: 1,20 m + 2 fiadas (38 cm) = 1,58 m', [2.95, 0.95, 0.85], matAmarelo, [0, 0, 1]);
+  addMed([0.70, 1.40, 1.00], [0.70, 1.88, 1.00], 'Vão frontal tela 1/2": 48 cm × 2,90 m (tira de 50 cm)', [0.70, 1.64, 1.04], matLaranja, [1, 0, 0]);
+
+  // 5. Telhado, vigas, pontaletes, braços, postes e calha
+  addMed([0.02, 2.08, 0.05], [3.55, 2.08, 0.05], 'Viga fundo (z=0,05, h=2,05m): 281 cm (Bar.1) + 72 cm (Bar.3) + talas 45 cm', [1.78, 2.20, 0.05]);
+  addMed([0.02, 1.83, 1.40], [3.55, 1.83, 1.40], 'Viga frente (z=1,40, h=1,80m): 281 cm (Bar.2) + 71 cm (sua 90×13,5×6)', [1.78, 1.94, 1.40]);
+  addMed([1.375, 1.98, 0.08], [1.375, 1.75, 1.45], '2 braços inclinados: 140 cm (esq=Caibro B em pé 5cm | dir=Bar.3 6cm)', [1.375, 1.96, 0.76], matRef, [1, 0, 0]);
+  addMed([1.375, 1.20, 0.05], [1.375, 1.99, 0.05], 'Pontalete fundo C1: 79 cm (Caibro B) + toco 18 cm', [1.375, 1.60, 0.08], matAmarelo, [1, 0, 0]);
+  addMed([2.825, 1.58, 0.05], [2.825, 1.99, 0.05], 'Pontalete fundo C2: 41 cm (Bar.3) + toco 18 cm | Muro esq: 44 cm', [2.825, 1.78, 0.08], matAmarelo, [1, 0, 0]);
+  addMed([1.375, 1.40, 0.95], [1.375, 1.77, 0.95], 'Pontaletes frontais (z=0,95): 37 cm (esq) e 18 cm (dir) + calço muro 44 cm (sua 90×13,5×6)', [1.375, 1.56, 0.98], matRef, [1, 0, 0]);
+  addMed([3.50, 0.05, 0.05], [3.50, 1.99, 0.05], 'Poste fundo faixa: 194 cm + mão-francesa 35 cm (seu Caibro A)', [3.55, 1.15, 0.05], matAmarelo, [0, 0, 1]);
+  addMed([3.50, 0.00, 1.40], [3.50, 1.74, 1.40], 'Poste frente faixa: Ø4–6 × 2,20 m (46 cm enterrado + 1,74 m livre)', [3.55, 0.95, 1.40], matAmarelo, [0, 0, 1]);
+  addMed([-0.06, 1.76, 1.80], [3.65, 1.76, 1.80], '4 telhas (3×1,10m + 4ª de 60cm) + calha 3,72m sob 4 suportes de 48cm + seu Cano 1 (1,80m Ø4,5)', [1.80, 1.86, 1.82], matRef);
+
+  // 6. Solário: estacas, barras, porta e canos
+  addMed([2.94, 0.00, 4.44], [2.94, 1.63, 4.44], '5 estacas 2,20 m (57 cm enterradas → topo a 1,63 m livre da calha)', [3.02, 0.90, 4.44], matAmarelo, [0, 0, 1]);
+  addMed([0.00, 0.00, 4.52], [0.00, 0.20, 4.52], 'Mureta 1 fiada: 20 cm alt. + dreno Ø 7,5 × 30 cm (seu cano) + 65 cm no comedouro', [0.45, 0.28, 4.54], matLaranja, [1, 0, 0]);
+  addMed([3.02, 0.20, 2.09], [3.02, 1.50, 2.89], 'Porta: 0,80 × 1,30 m (z 2,09→2,89 · suas tábuas 130×15 e 80×11,5 abertas ao meio)', [3.08, 0.85, 2.49], matRef, [0, 0, 1]);
+  addMed([3.02, 0.22, 1.00], [3.02, 0.22, 2.05], 'Lateral patamar: 1,05 m (topo e base: barra Ø4–6 de 2,20 m)', [3.08, 0.42, 1.52], matAmarelo, [1, 0, 0]);
+  addMed([3.02, 0.22, 2.93], [3.02, 0.22, 4.44], 'Pós-porta: 1,51 m (base = seu Cano 2 Ø4,5 | topo = barra Ø4–6 239 cm)', [3.08, 0.42, 3.68], matRef, [1, 0, 0]);
+  addMed([0.06, 1.63, 1.80], [0.06, 1.63, 4.44], 'Topo esq: barra Ø4–6 de 264 cm + toco de ripa 30 cm em z=1,80 | Teto: 2 panos 2,75×1,50m', [0.12, 1.72, 3.12], matAmarelo, [1, 0, 0]);
 }
 E.medidas.visible = false;
 
 // =====================================================================
 // 3. LEGENDAS E CÂMERAS
 // =====================================================================
-const rotuloGalinheiro = rotulo('Galinheiro · 3,0 × 4,0 m', 1.5, 2.35, 1.2);
-rotulo('Mangueira (~15 m)', 6.2, 6.2, 8.1, '', G.mangueira);
-rotulo('Círculo de pedra', 8.2, 0.45, 6.7);
-rotulo('Casa', 7.5, 1.9, QZ - 0.4);
+const rotuloGalinheiro = rotulo('Galinheiro · 3,0 × 4,5 m', 1.5, 2.35, 1.2);
+const rotuloFaixa = rotulo('Faixa lateral · cerâmicas (coberta)', 3.25, 1.48, 0.55);
+const rotuloMangueira = rotulo('Mangueira (~15 m)', 6.2, 6.2, 8.1, '', G.mangueira);
+const rotuloCirculo = rotulo('Círculo de pedra', 8.2, 0.45, 6.7);
+const rotuloCasa = rotulo('Casa', 7.5, 1.9, QZ - 0.4);
 const rotulosV1 = new THREE.Group();
 G.rotulos.add(rotulosV1);
-rotulo('Cano PVC 25 mm', 1.40, 1.15, 2.50, '', rotulosV1);
+rotulo('Estaca de eucalipto 2,20 m', 1.40, 1.15, 2.50, '', rotulosV1);
 rotulo('Teto inclinado de tela', 0.65, 1.46, 1.75, '', rotulosV1);
-rotulo('Frente amarrada = entrada', 0.68, 0.85, 2.52, '', rotulosV1);
+rotulo('Frente amarrada = entrada', 1.45, 0.85, 2.52, '', rotulosV1);
 rotulo('Saia 30 cm', 0.68, 0.08, 2.74, '', rotulosV1);
 rotulo('Grade com tela 1/2"', 0.28, 0.72, 1.78, '', rotulosV1);
 rotulo('Tiras 1/2" nos vãos', 0.55, 1.36, 0.94, '', rotulosV1);
 rotulo('Balde de bicos', 1.20, Y_PATAMAR + 0.58, 1.24, '', rotulosV1);
+rotulo('Faixa lateral · cerâmicas (cimentada e coberta)', 3.25, 1.48, 0.55, '', rotulosV1);
 let etapaAtual = '4', versaoAtual = 'v2', vistaAtual = 'geral';
 function syncRotulosGrupo(grp, ativo) {
   const vis = ativo && document.getElementById('cRotulos').checked;
@@ -976,17 +1113,25 @@ function syncRotulosGrupo(grp, ativo) {
   grp.children.forEach(c => c.visible = vis);
 }
 function syncRotulosExtras() {
-  syncRotulosGrupo(rotulosV1, versaoAtual === 'v1');
-  const medAtivo = versaoAtual === 'medidas';
-  const isFrente = vistaAtual === 'medidas-frente', isMuro = vistaAtual === 'medidas-muro', isVaos = vistaAtual === 'medidas-vaos';
-  const showAll = !isFrente && !isMuro && !isVaos;
-  medFrente.visible = medAtivo && (isFrente || showAll);
-  medMuro.visible   = medAtivo && (isMuro || showAll);
-  medVaos.visible   = medAtivo && (isVaos || showAll);
-  rotulosMed.visible = medAtivo && document.getElementById('cRotulos').checked;
-  syncRotulosGrupo(rotulosMedFrente, medFrente.visible);
-  syncRotulosGrupo(rotulosMedMuro, medMuro.visible);
-  syncRotulosGrupo(rotulosMedVaos, medVaos.visible);
+  syncRotulosGrupo(rotulosV1, false);
+  const chkMed = document.getElementById('cMedidas');
+  const medAtivo = versaoAtual === 'medidas' || (chkMed ? chkMed.checked : false);
+  E.medidas.visible = medAtivo;
+  medFrente.visible = medAtivo;
+  medMuro.visible   = false;
+  medVaos.visible   = false;
+  medLateral.visible = false;
+  const showR = document.getElementById('cRotulos').checked;
+  rotulosMed.visible = medAtivo && showR;
+  syncRotulosGrupo(rotulosMedFrente, medAtivo);
+  syncRotulosGrupo(rotulosMedMuro, false);
+  syncRotulosGrupo(rotulosMedVaos, false);
+  syncRotulosGrupo(rotulosMedLateral, false);
+  if (typeof rotulosV2Simples !== 'undefined') {
+    const showOrigem = versaoAtual === 'v2' && ORDEM_ETAPAS.indexOf(etapaAtual) >= 1 && !medAtivo && showR;
+    rotulosV2Simples.visible = showOrigem;
+    rotulosV2Simples.children.forEach(c => c.visible = showOrigem);
+  }
 }
 syncRotulosExtras();
 
@@ -994,19 +1139,25 @@ const VISTAS = {
   geral:      [[16.8, 10.5, 16.5], [6.0, 1.5, 5.2]],
   daCasa:     [[5.0, 2.1, 9.2], [2.4, 0.9, 2.2]],
   horta1:     [[3.8, 2.4, 9.4], [1.0, 0.3, 6.9]],
+  hortaComp:  [[6.4, 2.8, 6.5], [6.25, 0.4, 3.4]],
   horta2:     [[7.0, 3.2, 8.5], [10.8, 0.4, 5.2]],
   galinheiro: [[5.8, 3.2, 6.8], [1.5, 0.8, 2.0]],
   galinheiroClose: [[4.5, 2.4, 4.9], [1.5, 1.0, 1.4]],
   encaixeTelhado: [[4.3, 2.25, 3.1], [1.75, 1.65, 1.15]],
   planta:     [[6.0, 21.0, 5.0], [6.0, 0, 5.0]],
-  v1:         [[3.35, 2.55, 4.15], [0.85, 0.72, 1.35]],
-  v1Solario:  [[3.15, 1.55, 4.35], [0.85, 0.65, 2.00]],
+  v1:         [[4.55, 2.85, 5.20], [1.75, 0.72, 1.35]],
+  v1Solario:  [[4.35, 1.85, 5.30], [1.75, 0.65, 1.85]],
   v1Interior: [[0.95, 1.38, 1.88], [0.60, 0.42, 0.48]],
   'medidas-frente': [[2.45, 1.25, 3.05], [0.72, 0.68, 0.85]],
   'medidas-muro':   [[2.65, 1.65, 4.35], [0.45, 0.65, 2.45]],
   'medidas-vaos':   [[1.85, 1.72, 1.55], [0.68, 1.24, 0.48]],
+  'medidas-lateral': [[4.60, 1.60, 2.40], [3.00, 0.45, 0.50]],
   sobreposto:       [[4.55, 2.75, 5.15], [1.20, 0.80, 1.65]],
   sobrepostoTopo:   [[1.30, 5.80, 2.05], [1.30, 0.40, 1.75]],
+  v2simples:        [[5.45, 2.35, 5.55], [1.75, 0.95, 1.55]],
+  'v2simples-lado': [[5.85, 1.55, 0.95], [2.40, 1.35, 0.90]],
+  v3:               [[5.45, 2.25, 5.65], [1.65, 0.75, 2.15]],
+  v2baixa:          [[4.75, 1.75, 3.65], [1.65, 1.05, 1.35]],
 };
 function vista(k) {
   vistaAtual = k;
@@ -1090,12 +1241,301 @@ function aplicarSobreposto() {
   document.getElementById('sobLegenda').textContent = `Verde = fica na v2 · Laranja = sai na v2 (telas viram retalho) · Translúcido = v2 · Vermelho = conflito (${n})`;
 }
 
+// var (não const): syncRotulosExtras() roda antes desta linha e testa typeof; const daria ReferenceError e o 3D não carrega
+var rotulosV2Simples = new THREE.Group();
+G.rotulos.add(rotulosV2Simples);
+const v2sTelhas = [];
+const V2S = {
+  fiadasExtras: new THREE.Group(),
+  pontaletesFundo: new THREE.Group(),
+  pontaleteFundoEsq: new THREE.Group(),
+  posteFaixaFundo: new THREE.Group(),
+  pontaletesFrente: new THREE.Group(),
+  calcoFrenteEsq: new THREE.Group(),
+  posteFaixaFrente: new THREE.Group(),
+  vigaFundoBase: null,
+  vigaFundoEmenda: new THREE.Group(),
+  vigaFundoTalas: new THREE.Group(),
+  vigaFrenteBase: null,
+  vigaFrenteEmenda: new THREE.Group(),
+  vigaFrenteTalas: new THREE.Group(),
+  bracos: new THREE.Group(),
+  suportesCalha: new THREE.Group(),
+  telha3: null,
+  telha4: null,
+  telasVaos: new THREE.Group()
+};
+Object.values(V2S).forEach(g => { if (g && g.isGroup) E.v2simples.add(g); });
+{
+  const matSeu = new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x1d4ed8, emissiveIntensity: 0.25, roughness: 0.65 });
+  const matBarroteNovo = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 0.28, roughness: 0.65 });
+  const matEucaliptoNovo = new THREE.MeshStandardMaterial({ color: 0x8b5a2b, roughness: 0.8 });
+  const matCantCinza = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.45, roughness: 0.4 });
+  // +1 fiada de tijolo na frente (z=0.90..1.00, y=1.20..1.40) e +2 fiadas na lateral direita do Canil 2 (x=2.75..2.90, y=1.20..1.58)
+  caixa(0.01, X_EXT, Y_TETO_CANIL, 1.40, 0.90, 1.00, M.tijolo, V2S.fiadasExtras);
+  caixa(C2[1], X_EXT, Y_TETO_CANIL, 1.58, 0.01, 0.90, M.tijolo, V2S.fiadasExtras);
+  // Viga do fundo (z=0.05, topo y=2.05): Barrote 1 (281 cm: x 0.02..2.83, apoiado sobre o pontalete direito) + emenda Barrote 3 (72 cm: x 2.83..3.55) + talas (sua ripa)
+  V2S.vigaFundoBase = caixa(0.02, 2.83, 1.99, 2.05, 0.02, 0.08, matBarroteNovo, E.v2simples);
+  caixa(2.83, 3.55, 1.99, 2.05, 0.02, 0.08, matBarroteNovo, V2S.vigaFundoEmenda);
+  caixa(2.605, 3.055, 1.998, 2.042, 0.01, 0.02, matSeu, V2S.vigaFundoTalas);
+  caixa(2.605, 3.055, 1.998, 2.042, 0.08, 0.09, matSeu, V2S.vigaFundoTalas);
+  // Pontaletes do fundo: muro esq 44 cm (Barrote 3), parede C1 79 cm (Caibro B seu), parede C2 41 cm (Barrote 3), poste faixa 194 cm (Caibro A seu) + mão-francesa 35 cm (Caibro A)
+  caixa(0.01, 0.07, 1.55, 1.99, 0.02, 0.08, matBarroteNovo, V2S.pontaleteFundoEsq);
+  caixa(1.35, 1.40, Y_TETO_CANIL, 1.99, 0.025, 0.075, matSeu, V2S.pontaletesFundo);
+  caixa(2.795, 2.855, 1.58, 1.99, 0.02, 0.08, matBarroteNovo, V2S.pontaletesFundo);
+  // Tocos de 18 cm (sobra dos Barrotes 1 e 2) aparafusados na frente dos pontaletes do fundo para apoiar os braços inclinados
+  caixa(1.35, 1.40, 1.76, 1.94, 0.075, 0.125, matBarroteNovo, V2S.pontaletesFundo);
+  caixa(2.795, 2.855, 1.76, 1.94, 0.08, 0.13, matBarroteNovo, V2S.pontaletesFundo);
+  caixa(3.475, 3.525, 0.05, 1.99, 0.025, 0.075, matSeu, V2S.posteFaixaFundo);
+  barra(0.022, [3.26, 1.99, 0.05], [3.48, 1.76, 0.05], matSeu, V2S.vigaFundoTalas, 8);
+  caixa(3.46, 3.54, 0.05, 0.11, 0.015, 0.085, matCantCinza, V2S.posteFaixaFundo);
+  // Viga da frente (z=1.40, topo y=1.80): Barrote 2 (281 cm: x 0.02..2.83) + emenda de 71 cm da sua peça 90×13,5×6 aberta ao meio (x 2.83..3.54) + talas (sua ripa)
+  V2S.vigaFrenteBase = caixa(0.02, 2.83, 1.74, 1.80, 1.37, 1.43, matBarroteNovo, E.v2simples);
+  caixa(2.83, 3.55, 1.74, 1.80, 1.37, 1.43, matSeu, V2S.vigaFrenteEmenda);
+  caixa(2.605, 3.055, 1.748, 1.792, 1.36, 1.37, matSeu, V2S.vigaFrenteTalas);
+  caixa(2.605, 3.055, 1.748, 1.792, 1.43, 1.44, matSeu, V2S.vigaFrenteTalas);
+  // Calço muro esq frente 44 cm abaixo da pingadeira (da sua peça 90×13,5×6 aberta ao meio) + poste frente faixa em eucalipto Ø4–6×2,20 m (46 cm enterrado)
+  caixa(0.01, 0.07, 1.30, 1.74, 1.37, 1.43, matSeu, V2S.calcoFrenteEsq);
+  barra(0.028, [3.50, 0, 1.40], [3.50, 1.74, 1.40], matEucaliptoNovo, V2S.posteFaixaFrente, 12);
+  // 4 suportes de madeira da calha (~48 cm, feitos das suas peças de 147 e 62 cm, sempre em pé 3,5 cm): 2 nas pontas sob a viga e 2 centrais na lateral dos braços inclinados
+  for (const xc of [0.08, 1.41, 2.86, 3.50]) caixa(xc - 0.015, xc + 0.015, 1.69, 1.735, 1.37, 1.80, matSeu, V2S.suportesCalha);
+  // Braços inclinados (140 cm) + pontaletes em z≈0,95 (37 e 18 cm, da sua peça 90×13,5×6 aberta ao meio): esquerdo = Caibro B (seu), direito = Barrote 3 (novo)
+  const yTopo = z => 2.00 - (0.25 / 1.35) * (z - 0.05);
+  [1.375, 2.825].forEach((x, idx) => {
+    const za = 0.08, zb = 1.45, dyB = yTopo(za) - yTopo(zb), compB = Math.hypot(zb - za, dyB);
+    const braco = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, compB), idx === 0 ? matSeu : matBarroteNovo);
+    braco.rotation.x = Math.atan2(dyB, zb - za);
+    braco.position.set(x, (yTopo(za) + yTopo(zb)) / 2 - 0.025, (za + zb) / 2);
+    braco.castShadow = braco.receiveShadow = true; V2S.bracos.add(braco);
+    // Pontalete na ponta da parede (z≈0.95), até o braço (feito da sua peça 90×13,5×6 aberta ao meio)
+    const yBasePont = idx === 0 ? 1.40 : 1.58;
+    caixa(x - 0.025, x + 0.025, yBasePont, yTopo(0.95) - 0.05, 0.925, 0.975, matSeu, V2S.pontaletesFrente);
+    caixa(x - 0.04, x + 0.04, yBasePont, yBasePont + 0.06, 0.915, 0.985, matCantCinza, V2S.pontaletesFrente);
+  });
+  // 4 telhas apoiadas nas 2 vigas: z=0.00 (y≈2.06) a z=1.80 (y≈1.73), ~18,5%
+  const dz = 1.80, dy = 2.06 - 1.73, comp = Math.hypot(dz, dy);
+  const g3 = new THREE.PlaneGeometry(W + 0.12, comp, 64, 1);
+  const p3 = g3.attributes.position;
+  for (let i = 0; i < p3.count; i++) p3.setZ(i, Math.sin(p3.getX(i) * 35) * 0.024);
+  g3.computeVertexNormals();
+  const m3 = new THREE.Mesh(g3, M.fibro);
+  m3.rotation.x = -Math.PI / 2 + Math.atan2(dy, dz);
+  m3.position.set(W / 2, (2.06 + 1.73) / 2 + 0.015, 0.90);
+  m3.castShadow = m3.receiveShadow = true; E.v2simples.add(m3); V2S.telha3 = m3;
+  const g4 = new THREE.PlaneGeometry(0.60, comp, 16, 1);
+  const p4 = g4.attributes.position;
+  for (let i = 0; i < p4.count; i++) p4.setZ(i, Math.sin(p4.getX(i) * 35) * 0.024);
+  g4.computeVertexNormals();
+  const m4 = new THREE.Mesh(g4, M.fibro);
+  m4.rotation.x = -Math.PI / 2 + Math.atan2(dy, dz);
+  m4.position.set(3.35, (2.06 + 1.73) / 2 + 0.015, 0.90);
+  m4.castShadow = m4.receiveShadow = true; E.v2simples.add(m4); V2S.telha4 = m4;
+  // Tela 1/2" cortada ao meio (tiras de 50 cm) nos vãos acima das fiadas extras (z=1.00: 1.40->1.88; x=2.90: 1.58->2.05/1.88; x=0: 1.55->2.05/1.88)
+  const tv1 = tela('fina', [0.02, 1.40, 1.00], [X_EXT, 1.88, 1.00], V2S.telasVaos);
+  const tv2 = telaTrapezio('fina', X_EXT, 0.02, 1.00, 1.58, 2.05, 1.88, V2S.telasVaos);
+  const tv3 = telaTrapezio('fina', 0.01, 0.02, 1.00, 1.55, 2.05, 1.88, V2S.telasVaos);
+  v2sTelhas.push(m3, m4, V2S.telasVaos);
+  // Rótulos do rascunho por origem da madeira e canos
+  rotulo('Barrote 1 (281+18 cm) · novo', 1.45, 2.18, 0.05, 'passo', rotulosV2Simples);
+  rotulo('Barrote 2 (281+18 cm) · novo', 1.45, 1.92, 1.40, 'passo', rotulosV2Simples);
+  rotulo('Caibro B (140+79) · seu', 1.375, 1.62, 0.95, 'passo', rotulosV2Simples);
+  rotulo('Barrote 3 (140+72+44+41) · novo', 2.825, 1.72, 0.45, 'passo', rotulosV2Simples);
+  rotulo('Sua peça 90×13,5×6 aberta ao meio (emenda 71 + pont. 37/18 + calço 44)', 3.15, 1.88, 1.40, 'passo', rotulosV2Simples);
+  rotulo('Caibro A (194+35 cm) · seu', 3.50, 1.15, 0.05, 'passo', rotulosV2Simples);
+  rotulo('Eucalipto Ø4–6 (2,20 m, 46 cm enterrado) · novo', 3.50, 0.95, 1.40, 'passo', rotulosV2Simples);
+  rotulo('Calha + seu Cano 1 (1,80m Ø4,5) na descida', 3.66, 1.25, 1.82, 'passo', rotulosV2Simples);
+  rotulo('Porta 0,80×1,30m (suas tábuas 130×15 + 80×11,5 abertas ao meio)', 2.98, 0.95, 2.50, 'passo', rotulosV2Simples);
+  rotulo('Seu Cano 2 (1,51m Ø4,5) na base pós-porta', 2.94, 0.35, 3.65, 'passo', rotulosV2Simples);
+  rotulo('Calçada: ~80cm maravalha + guia no prumo da calha + cimento liso', 1.15, 0.24, 1.68, 'passo', rotulosV2Simples);
+  rotulo('Seu Cano Ø7,5 (30cm dreno + 65cm comedouro)', 0.35, 0.25, 4.45, 'passo', rotulosV2Simples);
+}
+rotulosV2Simples.visible = false;
+
+// =====================================================================
+// V3 — CERCADO MÓVEL (h = 1,00 m) COM RODINHAS NA LATERAL + PORTINHA
+// =====================================================================
+const rotulosV3 = new THREE.Group();
+G.rotulos.add(rotulosV3);
+{
+  const matMovel = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.65 });
+  const matBarroteV3 = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.72 });
+  const matRoda = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.55, metalness: 0.2 });
+  const matSuporteRoda = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.45, metalness: 0.6 });
+  // Fechamento fixo do patamar (z = 1,00..2,00): lateral direita em x = 2,90 + faixa acima de 1,00 m na frente (z = 2,00)
+  caixa(2.87, 2.92, Y_PATAMAR, 1.66, 1.97, 2.02, matBarroteV3, E.v3);
+  caixa(0.02, 2.92, 1.00, 1.04, 1.97, 2.02, matBarroteV3, E.v3);
+  telaTrapezio('hex', 2.90, 1.00, 2.00, Y_PATAMAR, 1.88, 1.68, E.v3);
+  tela('hex', [0.02, 1.02, 2.00], [2.90, 1.66, 2.00], E.v3);
+  barra(0.038, [0.04, 1.62, 2.00], [2.88, 1.62, 2.00], M.lona, E.v3, 12);
+
+  // Quadro móvel (2,90 × 2,00 × 1,00 m) apoiado direto no chão (zero vão por baixo)
+  const X0 = 0.02, X1 = 2.92, Z0 = 2.04, Z1 = 4.04, H = 1.00, B = 0.05;
+  // Base (apoio no chão) e topo
+  for (const y of [0, H - B]) {
+    caixa(X0, X1, y, y + B, Z0, Z0 + B, matMovel, E.v3);
+    caixa(X0, X1, y, y + B, Z1 - B, Z1, matMovel, E.v3);
+    caixa(X0, X0 + B, y, y + B, Z0 + B, Z1 - B, matMovel, E.v3);
+    caixa(X1 - B, X1, y, y + B, Z0 + B, Z1 - B, matMovel, E.v3);
+  }
+  // Travessa central no teto para sustentar a tela superior
+  caixa(1.445, 1.495, H - B, H, Z0 + B, Z1 - B, matMovel, E.v3);
+  // 6 montantes verticais (4 cantos + 2 meio das laterais) + batentes da portinha na traseira (z = Z0)
+  for (const x of [X0, X1 - B]) {
+    for (const z of [Z0, (Z0 + Z1) / 2 - B / 2, Z1 - B]) caixa(x, x + B, B, H - B, z, z + B, matMovel, E.v3);
+  }
+  caixa(1.445, 1.495, B, H - B, Z1 - B, Z1, matMovel, E.v3);
+  // Batentes da portinha (x = 1,10..1,84 em z = Z0)
+  const XP0 = 1.10, XP1 = 1.84;
+  caixa(XP0 - B, XP0, B, H - B, Z0, Z0 + B, matMovel, E.v3);
+  caixa(XP1, XP1 + B, B, H - B, Z0, Z0 + B, matMovel, E.v3);
+
+  // Portinha articulada na traseira do cercado móvel (mostrada semiaberta ~48° para dentro)
+  const p = new THREE.Group();
+  p.position.set(XP0, B, Z0 + B / 2);
+  p.rotation.y = -0.82;
+  const pw = XP1 - XP0, ph = H - 2 * B, S = 0.035;
+  caixa(0, pw, 0, S, -S / 2, S / 2, matMovel, p);
+  caixa(0, pw, ph - S, ph, -S / 2, S / 2, matMovel, p);
+  caixa(0, S, S, ph - S, -S / 2, S / 2, matMovel, p);
+  caixa(pw - S, pw, S, ph - S, -S / 2, S / 2, matMovel, p);
+  tela('hex', [S, S, 0], [pw - S, ph - S, 0], p);
+  E.v3.add(p);
+
+  // 4 rodinhas montadas NA LATERAL do quadro inferior (rente ao chão, sem levantar a madeira)
+  for (const [rx, sx] of [[X0 - 0.025, -1], [X1 + 0.025, 1]]) {
+    for (const rz of [Z0 + 0.14, Z1 - 0.14]) {
+      caixa(rx - sx * 0.015, rx + sx * 0.015, 0.04, 0.09, rz - 0.03, rz + 0.03, matSuporteRoda, E.v3);
+      const roda = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.03, 18), matRoda);
+      roda.rotation.z = Math.PI / 2;
+      roda.position.set(rx + sx * 0.015, 0.055, rz);
+      roda.castShadow = roda.receiveShadow = true;
+      E.v3.add(roda);
+    }
+  }
+
+  // Telas hexagonais nas laterais, frente, traseira (lados da porta) e TETO do cercado móvel
+  tela('hex', [X0 + B, B, Z1 - 0.01], [X1 - B, H - B, Z1 - 0.01], E.v3);
+  tela('hex', [X0 + 0.01, B, Z0 + B], [X0 + 0.01, H - B, Z1 - B], E.v3);
+  tela('hex', [X1 - 0.01, B, Z0 + B], [X1 - 0.01, H - B, Z1 - B], E.v3);
+  tela('hex', [X0 + B, B, Z0 + 0.01], [XP0 - B, H - B, Z0 + 0.01], E.v3);
+  tela('hex', [XP1 + B, B, Z0 + 0.01], [X1 - B, H - B, Z0 + 0.01], E.v3);
+  tela('hex', [X0 + B, H - 0.01, Z0 + B], [X1 - B, H - 0.01, Z1 - B], E.v3);
+
+  // Rótulos v3
+  rotulo('Cercado móvel · 2,90 × 2,00 × 1,00 m', 1.47, 1.18, 3.30, 'passo', rotulosV3);
+  rotulo('4 rodinhas na lateral (sem vão no chão)', 2.98, 0.24, 3.85, 'passo', rotulosV3);
+  rotulo('Portinha na traseira (fecha ao arrastar)', 1.47, 0.72, 2.35, 'passo', rotulosV3);
+  rotulo('Tela no teto (h = 1,00 m)', 0.75, 1.08, 2.95, 'passo', rotulosV3);
+  rotulo('Fechamento fixo acima de 1 m (patamar)', 1.45, 1.48, 2.00, 'passo', rotulosV3);
+  rotulo('Calha + descida p/ fora', 3.66, 1.25, 1.82, 'passo', rotulosV3);
+  rotulo('Lona enrolada (temporal)', 0.70, 1.68, 2.05, 'passo', rotulosV3);
+  rotulo('Faixa de brita (borda patamar)', 0.85, 0.16, 2.12, 'passo', rotulosV3);
+}
+rotulosV3.visible = false;
+
+// =====================================================================
+// SIMULAÇÃO: SEM SUBIR A ALTURA DOS CANIS (v2baixa)
+// =====================================================================
+const rotulosV2Baixa = new THREE.Group();
+G.rotulos.add(rotulosV2Baixa);
+{
+  const matBarroteBaixo = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.65 });
+  const matCalhaBaixa = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.45, roughness: 0.45 });
+  const matPessoa = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.55 });
+  const matPele = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.65 });
+  const matCalca = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.75 });
+  const matAviso = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.25, roughness: 0.5 });
+
+  // Barrote na frente dos canis (z=1.00, direto sobre a alvenaria: y=1.20..1.26) + poste faixa frente (1.20m livre)
+  caixa(0.02, 3.55, Y_TETO_CANIL, Y_TETO_CANIL + 0.06, 0.94, 1.00, matBarroteBaixo, E.v2baixa);
+  barra(0.036, [3.50, 0, 0.97], [3.50, Y_TETO_CANIL, 0.97], M.eucalipto, E.v2baixa, 10);
+
+  // Barrote no fundo (z=0.05) calçado para dar os 18% de caimento (y=1.40..1.46) + tocos de 20 cm nas paredes + poste fundo
+  caixa(0.02, 3.55, 1.40, 1.46, 0.02, 0.08, matBarroteBaixo, E.v2baixa);
+  [1.375, 2.825].forEach(x => caixa(x - 0.025, x + 0.025, Y_TETO_CANIL, 1.40, 0.02, 0.08, matBarroteBaixo, E.v2baixa));
+  barra(0.032, [3.50, 0, 0.05], [3.50, 1.40, 0.05], M.eucalipto, E.v2baixa, 10);
+
+  // 4 telhas apoiadas direto nos 2 barrotes (z=0.00, y=1.48 -> z=1.80, y=1.14 -> beiral a apenas 1,14 m!)
+  const dzB = 1.80, dyB = 1.48 - 1.14, compB = Math.hypot(dzB, dyB);
+  const g3b = new THREE.PlaneGeometry(W + 0.12, compB, 64, 1);
+  const p3b = g3b.attributes.position;
+  for (let i = 0; i < p3b.count; i++) p3b.setZ(i, Math.sin(p3b.getX(i) * 35) * 0.024);
+  g3b.computeVertexNormals();
+  const m3b = new THREE.Mesh(g3b, M.fibro);
+  m3b.rotation.x = -Math.PI / 2 + Math.atan2(dyB, dzB);
+  m3b.position.set(W / 2, (1.48 + 1.14) / 2 + 0.015, 0.90);
+  m3b.castShadow = m3b.receiveShadow = true; E.v2baixa.add(m3b);
+
+  const g4b = new THREE.PlaneGeometry(0.60, compB, 16, 1);
+  const p4b = g4b.attributes.position;
+  for (let i = 0; i < p4b.count; i++) p4b.setZ(i, Math.sin(p4b.getX(i) * 35) * 0.024);
+  g4b.computeVertexNormals();
+  const m4b = new THREE.Mesh(g4b, M.fibro);
+  m4b.rotation.x = -Math.PI / 2 + Math.atan2(dyB, dzB);
+  m4b.position.set(3.35, (1.48 + 1.14) / 2 + 0.015, 0.90);
+  m4b.castShadow = m4b.receiveShadow = true; E.v2baixa.add(m4b);
+
+  // Calha baixa em z=1.80, y=1.08..1.14 (destaque em vermelho na faixa do beiral baixo)
+  caixa(-0.04, 3.68, 1.07, 1.13, 1.77, 1.84, matCalhaBaixa, E.v2baixa);
+  caixa(0.00, 3.00, 1.12, 1.15, 1.78, 1.82, matAviso, E.v2baixa); // linha vermelha indicando altura do beiral (1,14 m)
+
+  // Fechamento vertical com tela hexagonal ligando o topo da grade (z=1.00, y=1.26) ao teto do solário (y=1.70)
+  tela('hex', [0.02, 1.26, 1.00], [X_EXT, 1.70, 1.00], E.v2baixa);
+  telaTrapezio('hex', X_EXT, 0.02, 1.00, Y_TETO_CANIL, 1.45, 1.26, E.v2baixa);
+
+  // Boneco humano 3D em escala real (1,75 m de altura) em pé no patamar (z=1.60, yBase=0.10 -> topo 1,85 m)
+  const px = 1.85, pz = 1.56, py = Y_PATAMAR;
+  // Pernas (0..0.84 m)
+  barra(0.065, [px - 0.10, py, pz], [px - 0.09, py + 0.84, pz], matCalca, E.v2baixa, 10);
+  barra(0.065, [px + 0.10, py, pz], [px + 0.09, py + 0.84, pz], matCalca, E.v2baixa, 10);
+  // Tronco (0.84..1.44 m)
+  caixa(px - 0.19, px + 0.19, py + 0.84, py + 1.44, pz - 0.11, pz + 0.11, matPessoa, E.v2baixa);
+  // Braços
+  barra(0.045, [px - 0.23, py + 1.40, pz], [px - 0.25, py + 0.88, pz], matPessoa, E.v2baixa, 8);
+  barra(0.045, [px + 0.23, py + 1.40, pz], [px + 0.25, py + 0.88, pz], matPessoa, E.v2baixa, 8);
+  // Cabeça (1.48..1.75 m acima do patamar -> y = 1.85 m!)
+  const cabeca = new THREE.Mesh(new THREE.SphereGeometry(0.115, 18, 14), matPele);
+  cabeca.position.set(px, py + 1.635, pz);
+  cabeca.castShadow = true; E.v2baixa.add(cabeca);
+
+  rotulo('Pessoa 1,75 m em pé no patamar', px, py + 1.92, pz, 'passo', rotulosV2Baixa);
+  rotulo('Beiral baixo a 1,14 m (na altura do peito!)', 1.25, 1.24, 1.82, 'passo', rotulosV2Baixa);
+  rotulo('Tela 1/2" cai para só 3 m (sem vão alto)', 0.65, 0.85, 1.00, 'passo', rotulosV2Baixa);
+  rotulo('Sem pontaletes altos: só 2 barrotes sobre a alvenaria', 2.40, 1.56, 0.50, 'passo', rotulosV2Baixa);
+}
+rotulosV2Baixa.visible = false;
+
+function restaurarV2Visibilidade() {
+  E.passo.visible = false;
+  E.v2simples.visible = false;
+  E.v3.visible = false;
+  E.v2baixa.visible = false;
+  passoRotulos.visible = false;
+  rotulosV2Simples.visible = false;
+  rotulosV2Simples.children.forEach(c => c.visible = false);
+  rotulosV3.visible = false;
+  rotulosV3.children.forEach(c => c.visible = false);
+  rotulosV2Baixa.visible = false;
+  rotulosV2Baixa.children.forEach(c => c.visible = false);
+  Object.values(V2S).forEach(o => { if (o) o.visible = true; });
+  restaurarPassoMats();
+  [...V2_REF.pontaletesFundo, V2_REF.pontaleteFundoEsq, ...V2_REF.pontaletesFrente, ...V2_REF.maosFrancesas, ...V2_REF.caibros, ...V2_REF.telasVaos, ...V2_REF.estacas, ...V2_REF.muretas, ...V2_REF.sarrafos, ...V2_REF.telasSolario, ...V2_REF.aramesSolario, ...V2_REF.faixaCer, V2_REF.tercaFundo, V2_REF.tercaParede, V2_REF.testeira, V2_REF.telha3, V2_REF.telha4, V2_REF.faixaCim, V2_REF.dreno, V2_REF.porta, V2_REF.portaTela].forEach(m => { if (m) m.visible = true; });
+  e3Canil1.visible = e3Canil2.visible = e3Patamar.visible = e3Solario.visible = true;
+  controls.minDistance = 1.8;
+  document.getElementById('passoBar').classList.remove('open');
+  rotuloMangueira.visible = rotuloCirculo.visible = rotuloCasa.visible = rotuloHortaComp.visible = rotuloHortaPrinc.visible = true;
+  if (!isRenderMode) G.copas.visible = document.getElementById('cCopas').checked;
+}
+
 function setEtapa(et) {
   restaurarSobreposto();
+  restaurarV2Visibilidade();
   versaoAtual = 'v2';
   document.getElementById('medBtns').style.display = 'none';
   document.getElementById('sobBtns').style.display = 'none';
-  document.getElementById('sobLegenda').style.display = 'none';
+  const sobLeg = document.getElementById('sobLegenda');
+  sobLeg.textContent = 'Azul = suas madeiras (Caibros A/B, 90×13,5×6, 130×15, 80×11,5, ripas) e seus 3 canos · Laranja = 3 barrotes novos (6×6×3 m) · Marrom = eucaliptos novos';
+  sobLeg.style.display = 'block';
   etapaAtual = ORDEM_ETAPAS.includes(et) ? et : '4';
   const idx = ORDEM_ETAPAS.indexOf(etapaAtual);
   E.e0.visible  = idx >= 0;
@@ -1106,55 +1546,675 @@ function setEtapa(et) {
   E.e3.visible  = idx >= 5;
   E.v1.visible  = false;
   E.medidas.visible = false;
+  E.v2simples.visible = idx >= 1;
+  v2sTelhas.forEach(m => m.visible = idx >= 2 && document.getElementById('cTelhado').checked);
+  [V2_REF.tercaFundo, V2_REF.tercaParede, V2_REF.testeira, V2_REF.telha3, V2_REF.telha4, ...V2_REF.pontaletesFundo, V2_REF.pontaleteFundoEsq, ...V2_REF.pontaletesFrente, ...V2_REF.caibros, ...V2_REF.maosFrancesas, ...V2_REF.telasVaos].forEach(m => { if (m) m.visible = false; });
   G.aves.visible = idx >= 6;
   gradeExtras.forEach(o => o.visible = idx >= 5);
   gradeExtras[0].material.opacity = 1;
   M.muro.color.setHex(0xffffff); M.cal.color.setHex(0xf3f4f0);
   rotuloGalinheiro.visible = true;
+  rotuloFaixa.visible = idx >= 1;
   syncRotulosExtras();
   aplicarEstado(document.getElementById('cNoite').checked);
   document.querySelectorAll('[data-etapa]').forEach(b => b.classList.toggle('active', b.dataset.etapa === etapaAtual));
   document.querySelectorAll('[data-versao]').forEach(b => b.classList.remove('active'));
 }
 function setVersao(v, moverCamera = true) {
-  if (v !== 'v1' && v !== 'medidas' && v !== 'sobreposto') { setEtapa(etapaAtual); return; }
+  if (v === 'passo') { setPasso(passoAtual, moverCamera); return; }
+  if (v === 'v2simples') { setEtapa('4'); if (moverCamera) vista('v2simples'); return; }
+  if (v !== 'medidas') { setEtapa(etapaAtual); return; }
   restaurarSobreposto();
+  restaurarV2Visibilidade();
   versaoAtual = v;
   const isSob = v === 'sobreposto';
+  const isV2S = v === 'v2simples';
+  const isV3 = v === 'v3';
+  const isV2B = v === 'v2baixa';
+  const isMed = v === 'medidas';
+  if (isMed && document.getElementById('cMedidas')) document.getElementById('cMedidas').checked = true;
   E.e0.visible = true;
-  E.e1a.visible = E.e1b.visible = E.e2a.visible = E.e2b.visible = E.e3.visible = isSob;
+  E.e1a.visible = E.e1b.visible = E.e2a.visible = E.e2b.visible = E.e3.visible = isSob || isV2S || isV3 || isV2B || isMed;
   E.v1.visible = v === 'v1' || isSob;
-  E.medidas.visible = v === 'medidas';
+  E.medidas.visible = isMed || (document.getElementById('cMedidas') && document.getElementById('cMedidas').checked);
+  E.v2simples.visible = isV2S || isV3 || isMed;
+  v2sTelhas.forEach(m => m.visible = true);
+  E.v3.visible = isV3;
+  E.v2baixa.visible = isV2B;
+  if (isV2S || isV3 || isV2B || isMed) {
+    G.copas.visible = false;
+    [V2_REF.tercaFundo, V2_REF.tercaParede, V2_REF.testeira, V2_REF.telha3, V2_REF.telha4, ...V2_REF.pontaletesFundo, V2_REF.pontaleteFundoEsq, ...V2_REF.pontaletesFrente, ...V2_REF.caibros, ...V2_REF.maosFrancesas, ...V2_REF.telasVaos].forEach(m => { if (m) m.visible = false; });
+  }
+  if (isV3) {
+    [...V2_REF.estacas, ...V2_REF.muretas, ...V2_REF.sarrafos, ...V2_REF.telasSolario, ...V2_REF.aramesSolario, V2_REF.dreno, V2_REF.porta, V2_REF.portaTela].forEach(m => { if (m) m.visible = false; });
+    e3Solario.visible = false;
+  }
   if (telhaVelhaV1) telhaVelhaV1.visible = !isSob;
   avesV1.forEach(a => a.visible = v === 'v1');
-  M.muro.color.setHex(v === 'medidas' ? 0xb0b8c0 : 0xffffff);
-  M.cal.color.setHex(v === 'medidas' ? 0xd0d6dc : 0xf3f4f0);
-  G.aves.visible = false;
-  gradeExtras[0].visible = v === 'v1' || isSob;
+  M.muro.color.setHex(0xffffff);
+  M.cal.color.setHex(0xf3f4f0);
+  G.aves.visible = isV2S || isV3 || isV2B || isMed;
+  gradeExtras[0].visible = v === 'v1' || isSob || isV2S || isV3 || isV2B || isMed;
   gradeExtras[0].material.opacity = v === 'v1' ? 0.48 : 1;
-  gradeExtras[1].visible = isSob;
-  gradeExtras[2].visible = isSob;
+  gradeExtras[1].visible = isSob || isV2S || isV3 || isV2B || isMed;
+  gradeExtras[2].visible = isSob || isV2S || isV3 || isV2B || isMed;
   rotuloGalinheiro.visible = false;
+  rotuloFaixa.visible = false;
+  if (isV2S || isV3 || isV2B || isMed) {
+    rotuloMangueira.visible = rotuloCirculo.visible = rotuloCasa.visible = rotuloHortaComp.visible = rotuloHortaPrinc.visible = false;
+    const showR = document.getElementById('cRotulos').checked;
+    rotulosV2Simples.visible = isV2S && showR;
+    rotulosV2Simples.children.forEach(c => c.visible = isV2S && showR);
+    rotulosV3.visible = isV3 && showR;
+    rotulosV3.children.forEach(c => c.visible = isV3 && showR);
+    rotulosV2Baixa.visible = isV2B && showR;
+    rotulosV2Baixa.children.forEach(c => c.visible = isV2B && showR);
+  } else {
+    rotuloMangueira.visible = rotuloCirculo.visible = rotuloCasa.visible = rotuloHortaComp.visible = rotuloHortaPrinc.visible = true;
+  }
   syncRotulosExtras();
   aplicarEstado(document.getElementById('cNoite').checked);
   if (isSob) aplicarSobreposto();
   document.querySelectorAll('[data-etapa]').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('[data-versao]').forEach(b => b.classList.toggle('active', b.dataset.versao === v));
-  if (moverCamera) vista(v === 'medidas' ? 'medidas-frente' : (isSob ? 'sobreposto' : 'v1'));
-  document.getElementById('medBtns').style.display = v === 'medidas' ? 'grid' : 'none';
-  document.getElementById('sobBtns').style.display = isSob ? 'grid' : 'none';
-  document.getElementById('sobLegenda').style.display = isSob ? 'block' : 'none';
+  if (moverCamera) vista(isMed ? 'v2simples' : (isSob ? 'sobreposto' : (isV3 ? 'v3' : (isV2B ? 'v2baixa' : (isV2S ? 'v2simples' : 'v1')))));
+  document.getElementById('medBtns').style.display = 'none';
+  document.getElementById('sobBtns').style.display = 'none';
+  const sobLeg = document.getElementById('sobLegenda');
+  if (isMed) {
+    sobLeg.textContent = 'Todas as medidas da v2 definitiva exibidas sobre o projeto completo (você também pode ligar/desligar "📏 Todas as medidas na tela" em Camadas).';
+    sobLeg.style.display = 'block';
+  } else if (isV3) {
+    sobLeg.textContent = 'Verde = cercado móvel (h = 1 m, rodinhas laterais + portinha) · Azul/Laranja/Marrom = cobertura fixa v2 simples';
+    sobLeg.style.display = 'block';
+  } else if (isV2B) {
+    sobLeg.textContent = 'Simulação sem subir canis: telha direto nos 2 barrotes sobre a alvenaria (beiral em vermelho a 1,14 m) + boneco de 1,75 m no patamar.';
+    sobLeg.style.display = 'block';
+  } else if (isV2S) {
+    sobLeg.textContent = 'Azul = suas madeiras (Caibros A/B, 90×13,5×6, 130×15, 80×11,5, ripas) e seus 3 canos · Laranja = só 3 barrotes novos (6×6×3 m) · Marrom = eucaliptos novos';
+    sobLeg.style.display = 'block';
+  } else {
+    sobLeg.style.display = isSob ? 'block' : 'none';
+  }
 }
 function aplicarEstado(noite) {
   const pos = noite ? NOITE : DIA;
   aves.forEach((a, i) => { a.position.set(pos[i][0], pos[i][2], pos[i][1]); a.rotation.y = pos[i][3]; });
   const posV1 = noite ? NOITE_V1 : DIA_V1;
   avesV1.forEach((a, i) => { a.position.set(posV1[i][0], posV1[i][2], posV1[i][1]); a.rotation.y = posV1[i][3]; });
-  grades[0].rotation.y = versaoAtual === 'medidas' ? 0 : (noite ? 0 : -ABERTA);
-  grades[1].rotation.y = (versaoAtual === 'v1' || versaoAtual === 'medidas') ? 0 : (noite ? 0 : ABERTA);
+  if (versaoAtual !== 'passo') {
+    grades[0].rotation.y = versaoAtual === 'medidas' ? 0 : (noite ? 0 : -ABERTA);
+    grades[1].rotation.y = versaoAtual === 'medidas' ? 0 : (noite ? 0 : ABERTA);
+  }
   updateSun(noite);
 }
 aplicarEstado(false);
+
+// =====================================================================
+// 4. MODO PASSO A PASSO (V2-OBRA.md, PASSOS 1–45)
+// =====================================================================
+const PASSOS_ORIG = {
+  4:  { etapa: '1 · Faixa',    titulo: 'Limpar mato/entulho e marcar faixa 70 × 110 cm',        medida: '70 × 110 cm (5 cm tampa)',   cam: [3.25, 1.95, 2.45], alvo: [3.25, 0.08, 0.55] },
+  5:  { etapa: '1 · Faixa',    titulo: 'Socar a terra da faixa até não afundar',                medida: '1,10 m socado',              cam: [3.85, 0.95, 2.05], alvo: [3.25, 0.12, 0.55] },
+  6:  { etapa: '1 · Faixa',    titulo: 'Fazer massa do contrapiso (traço 1:3 farofa úmida)',    medida: 'Traço 1:3 (farofa úmida)',   cam: [4.35, 1.55, 3.15], alvo: [2.75, 0.18, 1.10] },
+  7:  { etapa: '1 · Faixa',    titulo: 'Espalhar 5 cm de contrapiso com caimento ~1 cm',        medida: '5 cm (caimento 1 cm)',       cam: [4.25, 0.85, 2.05], alvo: [3.25, 0.05, 0.65] },
+  8:  { etapa: '1 · Faixa',    titulo: 'Cura do contrapiso (molhar 2×/dia por 3 dias)',         medida: '70 cm · cura 3 dias',        cam: [3.90, 0.95, 2.05], alvo: [3.25, 0.08, 0.55] },
+  9:  { etapa: '2 · Limpeza',  titulo: 'Tirar tralha de cima da telha velha e madeiras velhas', medida: '2,50 m (retirar tralha)',    cam: [3.90, 1.95, 2.60], alvo: [1.45, 1.30, 0.55] },
+  10: { etapa: '2 · Limpeza',  titulo: 'Levar cerâmicas do Canil 2 p/ faixa sob lona azul',     medida: 'Pilha sob lona azul',        cam: [3.80, 1.25, 2.45], alvo: [2.65, 0.45, 0.55] },
+  11: { etapa: '2 · Limpeza',  titulo: 'Desratizar e recolher iscas antes das aves',            medida: 'Iscas nos cantos (recolher antes)', cam: [3.25, 1.55, 3.10], alvo: [1.45, 0.35, 1.00] },
+  12: { etapa: '3 · Telhado',  titulo: 'Soltar as 3 telhas velhas com cuidado',                 medida: '2,90 m (3 telhas saem)',     cam: [3.65, 1.85, 2.85], alvo: [1.45, 1.25, 0.55] },
+  13: { etapa: '3 · Telhado',  titulo: 'Encher furos (2:1) + 1 fiada na frente e 2 na direita', medida: '+1 fiada frente / +2 direita', cam: [3.65, 1.85, 2.35], alvo: [2.05, 1.25, 0.50] },
+  14: { etapa: '3 · Telhado',  titulo: 'Cortar pontaletes e braços e passar stain nas pontas',  medida: '79 / 41 / 44 / 37 / 18 cm + calço 44',  cam: [2.35, 1.20, 2.75], alvo: [1.05, 0.14, 1.55] },
+  15: { etapa: '3 · Telhado',  titulo: 'Pontaletes do fundo (79 e 41 cm) + tocos de apoio (18 cm)', medida: '79 / 41 cm + toco 18 cm',        cam: [3.45, 1.90, 2.35], alvo: [2.05, 1.55, 0.15] },
+  16: { etapa: '3 · Telhado',  titulo: 'Pontalete do muro esq (44 cm) + poste fundo (194 cm)',  medida: '44 cm muro + 194 cm Caibro A', cam: [3.65, 1.85, 2.25], alvo: [1.80, 1.45, 0.12] },
+  17: { etapa: '3 · Telhado',  titulo: 'Calço muro (44 cm), pontaletes (z≈0,95) e poste 2,20 m',medida: 'Poste Ø4–6×2,20 (46 cm enterrado)', cam: [3.85, 1.75, 2.95], alvo: [1.85, 1.38, 1.15] },
+  18: { etapa: '3 · Telhado',  titulo: 'Viga do fundo (2,81 m) terminando sobre o apoio x=2,83',medida: '2,81 m · topo 2,05 m',       cam: [3.45, 2.25, 2.85], alvo: [1.50, 1.90, 0.10] },
+  19: { etapa: '3 · Telhado',  titulo: 'Emenda apoiada (72 cm) + 2 talas (45 cm) + mão-francesa',medida: '72 cm + talas 45 cm + MF 35 cm', cam: [3.55, 2.32, 1.15], alvo: [3.05, 1.95, 0.05] },
+  20: { etapa: '3 · Telhado',  titulo: 'Viga da frente (2,81 m + 71 cm) em z = 1,40 (topo 1,80)',medida: '2,81 m + 71 cm · z = 1,40 m', cam: [3.75, 1.95, 3.10], alvo: [1.95, 1.65, 1.35] },
+  21: { etapa: '3 · Telhado',  titulo: 'Pregar os 2 braços inclinados de 1,40 m (Caibro B/Bar.3)',medida: '2 braços 1,40 m (em pé)',    cam: [3.95, 2.35, 3.25], alvo: [1.85, 1.80, 0.72] },
+  22: { etapa: '3 · Telhado',  titulo: 'Fixar os 4 suportes de madeira da calha (~48 cm em pé)', medida: '4 suportes ~48 cm (z 1,40→1,80)', cam: [3.85, 1.95, 3.30], alvo: [1.95, 1.72, 1.55] },
+  23: { etapa: '3 · Telhado',  titulo: 'Instalar calha nos 4 suportes + seu Cano 1 (1,80m Ø4,5)',medida: 'Calha z=1,80 + descida Ø4,5',cam: [4.25, 1.85, 3.25], alvo: [2.25, 1.45, 1.75] },
+  24: { etapa: '3 · Telhado',  titulo: 'Conferir balanço máximo do beiral (40 cm até z = 1,80)', medida: 'Balanço 40 cm (z 1,40 → 1,80)', cam: [3.85, 1.95, 3.30], alvo: [1.95, 1.72, 1.55] },
+  25: { etapa: '3 · Telhado',  titulo: 'Cortar a 4ª telha no comprimento (~60 cm largura)',     medida: '4ª telha: 60 cm',            cam: [4.55, 1.35, 3.75], alvo: [3.35, 0.18, 2.35] },
+  26: { etapa: '3 · Telhado',  titulo: 'Assentar 3 telhas inteiras + 4ª cortada à direita',     medida: '4 telhas (x −0,06 → 3,65)',  cam: [2.75, 2.65, 3.85], alvo: [1.80, 1.85, 0.85] },
+  27: { etapa: '3 · Telhado',  titulo: 'Parafusar 16 pontos (furo 10 mm telha / 5 mm no pinus)',medida: '10 mm telha / 5 mm madeira', cam: [2.35, 2.55, 2.35], alvo: [1.55, 1.98, 0.75] },
+  28: { etapa: '3 · Telhado',  titulo: 'Colar fita aluminizada na borda de trás (~3,75 m)',     medida: 'Fita aluminizada ~3,75 m',   cam: [3.20, 2.45, 2.35], alvo: [1.80, 2.08, 0.05] },
+  29: { etapa: '3 · Telhado',  titulo: 'Fechar vãos altos com 2,90 m de tela 1/2" cortada ao meio',medida: '2 tiras 50×290 cm (5,5 m total)', cam: [3.65, 1.65, 2.65], alvo: [1.55, 1.55, 0.70] },
+  30: { etapa: '3 · Telhado',  titulo: 'Tirar lona das cerâmicas (faixa já coberta)',           medida: 'Lona removida',              cam: [3.85, 1.10, 2.05], alvo: [3.25, 0.45, 0.55] },
+  31: { etapa: '4 · Cal',      titulo: 'Escovar piso e paredes dos 2 canis com água sanitária', medida: 'Escovar piso + paredes (2,90 m)', cam: [2.65, 1.25, 2.85], alvo: [1.45, 0.60, 0.50] },
+  32: { etapa: '4 · Cal',      titulo: 'Passar 2 demãos de cal nas paredes, vigas e pontaletes',medida: '2 demãos de cal',            cam: [3.20, 1.35, 2.85], alvo: [1.45, 0.72, 0.55] },
+  33: { etapa: '5 · Solário',  titulo: 'Marcar solário ampliado (2,50 m terra: z = 2,00 → 4,50)',medida: 'Frente z = 4,50 m (10,15 m²)',cam: [4.80, 3.60, 5.90], alvo: [1.65, 0.10, 2.95] },
+  34: { etapa: '5 · Solário',  titulo: 'Abrir primeiro os 5 buracos de 57 cm com a cavadeira',  medida: '5 buracos · 57 cm de fundo', cam: [3.60, 2.85, 5.85], alvo: [1.55, 0.05, 3.20] },
+  35: { etapa: '5 · Solário',  titulo: 'Socar as 5 estacas de eucalipto (topo a 1,63 m)',       medida: '5 estacas · topo 1,63 m',    cam: [4.60, 1.55, 5.80], alvo: [1.65, 0.85, 3.25] },
+  36: { etapa: '5 · Solário',  titulo: 'Abrir vala rasa e fazer baldrame 10 × 15 cm',           medida: 'Baldrame 10 × 15 cm',        cam: [4.20, 1.15, 5.50], alvo: [2.35, 0.05, 3.55] },
+  37: { etapa: '5 · Solário',  titulo: 'Mureta (20 cm) + seu cano dreno Ø 7,5 cm + guia patamar',medida: 'Mureta + dreno Ø 7,5 + guia', cam: [1.05, 0.65, 5.45], alvo: [0.45, 0.12, 4.42] },
+  38: { etapa: '5 · Solário',  titulo: 'Barras Ø 4–6 + seu Cano 2 na base + ripas e lona',      medida: 'Topo 1,63 m (livre da calha)',cam: [4.50, 1.55, 5.70], alvo: [1.65, 0.95, 2.95] },
+  39: { etapa: '5 · Solário',  titulo: 'Montar porta 0,80 × 1,38 m logo após o patamar (z 2,09)',medida: 'Porta 0,80 × 1,38 m (2 sarrafos)', cam: [5.10, 1.02, 2.55], alvo: [2.98, 0.88, 2.50] },
+  40: { etapa: '5 · Solário',  titulo: 'Esticar 5 fios de arame nº 14 no teto + 1 sob beiral',  medida: '5 fios (a cada 50 cm)',      cam: [4.30, 2.25, 5.40], alvo: [1.50, 1.55, 3.10] },
+  41: { etapa: '5 · Solário',  titulo: 'Tela hexagonal 1" (teto girado 90° + retalho da porta)',medida: '13 m hex 1" (12,40 m usados)',cam: [4.65, 1.55, 5.75], alvo: [1.65, 0.95, 3.05] },
+  42: { etapa: '6 · Interior', titulo: 'Canil 1: suportes, 2 poleiros, maravalha, tela e lona', medida: 'Poleiros 45 cm + lona 60 cm',cam: [1.65, 1.15, 2.45], alvo: [0.52, 0.48, 0.45] },
+  43: { etapa: '6 · Interior', titulo: 'Canil 2: 3 baldes ninho, prateleira 3 tábuas + 6 calços',medida: '3 ninhos + 6 calços de ripa', cam: [2.85, 1.12, 2.45], alvo: [1.92, 0.48, 0.32] },
+  44: { etapa: '6 · Interior', titulo: 'Patamar: 5 cm maravalha, comedouro (seu cano Ø 7,5) e água',medida: 'Maravalha 5 cm + comedouro', cam: [2.70, 1.15, 2.75], alvo: [2.00, 0.28, 1.40] },
+  45: { etapa: '6 · Interior', titulo: 'Solário (2,50 m terra): faixa de brita + areia + palha', medida: 'Brita 22 cm + areia/palha',  cam: [3.65, 1.45, 5.35], alvo: [1.50, 0.10, 3.25] },
+  46: { etapa: '7 · Aves',     titulo: 'Soltar as 8–12 poedeiras vacinadas no galinheiro',      medida: '8–12 aves (solário 10,15 m²)',cam: [3.95, 1.55, 5.45], alvo: [1.55, 0.35, 2.95] },
+  47: { etapa: '7 · Aves',     titulo: 'Rotina diária: abrir/fechar grades, água e poleiros',   medida: 'Abrir 2 grades + pôr comedouro', cam: [1.55, 1.15, 3.55], alvo: [1.45, 0.55, 1.10] },
+  48: { etapa: '7 · Aves',     titulo: 'Rotina de cama, chuva, pixilinga e enchente (pronto!)', medida: 'Obra pronta · 3,00 × 4,50 m',cam: [5.40, 2.30, 6.20], alvo: [1.65, 0.90, 2.20] },
+};
+const PASSOS = Object.fromEntries(Object.entries(PASSOS_ORIG).map(([k, v]) => [Number(k) - 3, v]));
+window.PASSOS = PASSOS;
+window.setPasso = setPasso;
+
+const passoCotas = new THREE.Group();
+const passoRotulos = new THREE.Group();
+E.passo.add(passoCotas);
+G.rotulos.add(passoRotulos);
+passoRotulos.visible = false;
+
+const matPassoNovo = new THREE.MeshStandardMaterial({ color: 0xfb923c, emissive: 0xf97316, emissiveIntensity: 0.65, roughness: 0.45, side: THREE.DoubleSide });
+const matPassoCalNovo = new THREE.MeshStandardMaterial({ color: 0xfdba74, emissive: 0xf97316, emissiveIntensity: 0.48, roughness: 0.75, side: THREE.DoubleSide });
+const matPassoMolhado = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.35, roughness: 0.16, metalness: 0.1, side: THREE.DoubleSide });
+const matPassoSaindo = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.35, transparent: true, opacity: 0.44, depthWrite: false, side: THREE.DoubleSide });
+const passoOrigMats = new WeakMap(), passoTelaNovoMats = new WeakMap(), passoModified = new Set();
+
+function restaurarPassoMats() {
+  passoModified.forEach(m => { if (passoOrigMats.has(m)) m.material = passoOrigMats.get(m); });
+  passoModified.clear();
+}
+function aplicarMatPasso(obj, mode) {
+  if (!obj) return;
+  obj.traverse(m => {
+    if (!m.isMesh) return;
+    if (!passoOrigMats.has(m)) passoOrigMats.set(m, m.material);
+    passoModified.add(m);
+    const orig = passoOrigMats.get(m);
+    if (mode === 'saindo') { m.material = matPassoSaindo; return; }
+    if (mode === 'cal') { m.material = matPassoCalNovo; return; }
+    if (mode === 'molhado') { m.material = matPassoMolhado; return; }
+    if (mode === 'muro') { m.material = M.muro; return; }
+    if (orig && orig.map && orig.alphaTest > 0) {
+      if (!passoTelaNovoMats.has(orig)) {
+        const c = orig.clone();
+        c.color.setHex(0xfb923c); c.emissive.setHex(0xf97316); c.emissiveIntensity = 0.90;
+        passoTelaNovoMats.set(orig, c);
+      }
+      m.material = passoTelaNovoMats.get(orig);
+    } else {
+      m.material = matPassoNovo;
+    }
+  });
+}
+
+// Peças exclusivas do passo a passo (em E.passo)
+const P = {};
+{
+  const addGrp = () => { const g = new THREE.Group(); E.passo.add(g); return g; };
+  // Passo 1: faixa de destaque na borda de trás do muro do fundo
+  P.fitaAviso = caixa(-0.10, 3.65, 2.06, 2.18, 0.002, 0.024, matPassoNovo, E.passo);
+  // Passo 1-4: mato/entulho na faixa
+  P.mato = addGrp();
+  const matMato = new THREE.MeshStandardMaterial({ color: 0x4d7c0f, roughness: 0.9 });
+  const matPedraEnt = new THREE.MeshStandardMaterial({ color: 0x78716c, roughness: 0.9 });
+  [[3.05, 0.25], [3.35, 0.42], [3.15, 0.72], [3.48, 0.88], [3.22, 0.18], [3.45, 0.62]].forEach(([x, z], i) => {
+    barra(0.055, [x, 0, z], [x + 0.01, 0.10 + (i % 2) * 0.04, z], matMato, P.mato, 6);
+    caixa(x - 0.05, x + 0.04, 0, 0.04, z + 0.04, z + 0.11, matPedraEnt, P.mato);
+  });
+  // Passo 4-6: linha de marcação na faixa + estacas
+  P.linhaFaixa = addGrp();
+  const matLinha = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.5 });
+  [[2.92, 0.03], [3.55, 0.03], [3.55, 1.10], [2.92, 1.10]].forEach(([x, z]) => barra(0.010, [x, 0, z], [x, 0.18, z], M.madeira, P.linhaFaixa, 6));
+  barra(0.007, [2.92, 0.08, 0.03], [3.55, 0.08, 0.03], matLinha, P.linhaFaixa, 6);
+  barra(0.007, [3.55, 0.08, 0.03], [3.55, 0.08, 1.10], matLinha, P.linhaFaixa, 6);
+  barra(0.007, [3.55, 0.08, 1.10], [2.92, 0.08, 1.10], matLinha, P.linhaFaixa, 6);
+  // Passo 5-6: terra socada
+  P.terraSocada = caixa(X_EXT, 3.60, 0, 0.014, 0, 1.10, new THREE.MeshStandardMaterial({ color: 0x5c4734, roughness: 0.94 }), E.passo);
+  // Passo 6: masseira / monte de massa 1:3 no patamar perto da faixa
+  P.massaFaixa = addGrp();
+  caixa(2.15, 2.75, Y_PATAMAR, Y_PATAMAR + 0.08, 1.18, 1.22, M.madeira, P.massaFaixa);
+  caixa(2.15, 2.75, Y_PATAMAR, Y_PATAMAR + 0.08, 1.62, 1.66, M.madeira, P.massaFaixa);
+  caixa(2.15, 2.19, Y_PATAMAR, Y_PATAMAR + 0.08, 1.22, 1.62, M.madeira, P.massaFaixa);
+  caixa(2.71, 2.75, Y_PATAMAR, Y_PATAMAR + 0.08, 1.22, 1.62, M.madeira, P.massaFaixa);
+  const mMassa = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 0.11, 14), new THREE.MeshStandardMaterial({ color: 0x7a7f85, roughness: 0.95 }));
+  mMassa.position.set(2.45, Y_PATAMAR + 0.055, 1.42); P.massaFaixa.add(mMassa);
+  // Passo 11: desratização (cantos do patamar, base paredes e muro esquerdo + 4 iscas)
+  P.iscas = addGrp();
+  [[0.12, Y_PATAMAR, 1.85], [0.12, Y_PISO, 0.14], [1.55, Y_PISO, 0.14], [2.78, Y_PATAMAR, 1.85]].forEach(([x, y, z]) => {
+    caixa(x - 0.06, x + 0.06, y, y + 0.05, z - 0.06, z + 0.06, matPassoNovo, P.iscas);
+  });
+  caixa(0.01, 0.05, Y_PATAMAR, Y_PATAMAR + 0.04, 1.00, 1.98, matPassoNovo, P.iscas);
+  caixa(0.02, 2.88, Y_PISO, Y_PISO + 0.04, 0.01, 0.05, matPassoNovo, P.iscas);
+  caixa(1.30, 1.45, Y_PISO, Y_PISO + 0.04, 0.02, 0.98, matPassoNovo, P.iscas);
+  caixa(2.75, 2.90, Y_PATAMAR, Y_PATAMAR + 0.04, 0.98, 1.98, matPassoNovo, P.iscas);
+  // Passo 7: contrapiso fresco escuro; Passo 8+: curado claro
+  P.contrapisoFresco = caixa(X_EXT, 3.60, 0, 0.05, 0, 1.10, new THREE.MeshStandardMaterial({ color: 0x5b6168, roughness: 0.92 }), E.passo);
+  P.contrapisoCurado = caixa(X_EXT, 3.60, 0, 0.05, 0, 1.10, new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.85 }), E.passo);
+  // Passos 1-12: telha velha
+  P.telhaVelha = addGrp();
+  criarTelhaVelha(P.telhaVelha);
+  // Passos 1-9: tralha em cima da telha velha + madeiras velhas
+  P.tralha = addGrp();
+  caixa(0.30, 1.60, 1.38, 1.41, 0.25, 0.42, M.madeira, P.tralha);
+  caixa(0.55, 1.95, 1.41, 1.44, 0.32, 0.48, M.madeira, P.tralha);
+  barra(0.032, [1.55, 1.38, 0.68], [2.75, 1.36, 0.78], new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5 }), P.tralha, 10);
+  caixa(2.05, 2.55, 1.35, 1.40, 0.20, 0.55, M.tijolo, P.tralha);
+  caixa(0.35, 0.85, 1.20, 1.24, 0.95, 1.01, M.madeira, P.tralha);
+  caixa(1.75, 2.25, 1.20, 1.24, 0.95, 1.01, M.madeira, P.tralha);
+  // Passos 1-10: cerâmicas dentro do Canil 2
+  const matCer = new THREE.MeshStandardMaterial({ color: 0xc2b8a3, roughness: 0.75 });
+  P.cerCanil2 = addGrp();
+  for (let i = 0; i < 5; i++) caixa(2.05, 2.55, Y_PISO + i * 0.095, Y_PISO + (i + 1) * 0.095, 0.24, 0.62, matCer, P.cerCanil2);
+  // Passos 10-48: cerâmicas na faixa + lona azul (10-30)
+  P.cerFaixa = addGrp();
+  for (let i = 0; i < 5; i++) caixa(2.98, 3.38, 0.05 + i * 0.10, 0.05 + (i + 1) * 0.10, 0.30, 0.60, matCer, P.cerFaixa);
+  const matLonaAzul = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.62, side: THREE.DoubleSide });
+  P.lonaAzul = caixa(2.94, 3.42, 0.06, 0.57, 0.26, 0.64, matLonaAzul, E.passo);
+  // Passo 13+: massa nos furos do topo das paredes
+  P.massaFuros = addGrp();
+  caixa(C1[1] + 0.01, C2[0] - 0.01, Y_TETO_CANIL - 0.005, Y_TETO_CANIL + 0.018, 0.01, Z_CANIL - 0.01, M.cimento, P.massaFuros);
+  caixa(C2[1] + 0.01, X_EXT - 0.01, Y_TETO_CANIL - 0.005, Y_TETO_CANIL + 0.018, 0.01, Z_CANIL - 0.01, M.cimento, P.massaFuros);
+  // Passo 14: 6 pontaletes cortados sobre o patamar
+  P.pontaletesCortados = addGrp();
+  [0.80, 0.80, 0.66, 0.66, 0.44, 0.31].forEach((len, i) => {
+    caixa(0.45, 0.45 + len, Y_PATAMAR, Y_PATAMAR + 0.055, 1.32 + i * 0.085, 1.38 + i * 0.085, M.madeira, P.pontaletesCortados);
+  });
+  // Cantoneiras L nos pontaletes e mãos-francesas
+  P.cantFundo = addGrp();
+  [1.34, 2.80].forEach(x => { caixa(x - 0.02, x + 0.09, Y_TETO_CANIL, Y_TETO_CANIL + 0.05, 0.01, 0.09, M.ferro, P.cantFundo); });
+  P.cantFrente = addGrp();
+  [1.34, 2.80].forEach(x => { caixa(x - 0.02, x + 0.09, Y_TETO_CANIL, Y_TETO_CANIL + 0.05, 0.93, 1.01, M.ferro, P.cantFrente); });
+  P.cantMF = addGrp();
+  caixa(X_EXT - 0.01, X_EXT + 0.04, 0.95, 1.05, 0.02, 0.08, M.ferro, P.cantMF);
+  P.cantMFFrente = caixa(X_EXT - 0.01, X_EXT + 0.04, 0.95, 1.05, 0.95, 1.01, M.ferro, E.passo);
+  // Terças e testeira divididas em base (2,90 m) + emenda (70/75 cm) + 2 talas (45 cm)
+  P.tercaFundoBase = caixa(0.02, 2.90, Y_TELHADO_FUNDO - 0.11, Y_TELHADO_FUNDO - 0.05, 0.02, 0.08, M.madeira, E.passo);
+  P.tercaFundoEmenda = caixa(2.90, 3.55, Y_TELHADO_FUNDO - 0.11, Y_TELHADO_FUNDO - 0.05, 0.02, 0.08, M.madeira, E.passo);
+  P.tercaFundoTalas = addGrp();
+  caixa(2.63, 3.08, Y_TELHADO_FUNDO - 0.105, Y_TELHADO_FUNDO - 0.055, 0.002, 0.02, M.madeira, P.tercaFundoTalas);
+  caixa(2.63, 3.08, Y_TELHADO_FUNDO - 0.105, Y_TELHADO_FUNDO - 0.055, 0.08, 0.098, M.madeira, P.tercaFundoTalas);
+  P.tercaFundoPregos = addGrp();
+  const matPrego = new THREE.MeshStandardMaterial({ color: 0xfef08a, metalness: 0.6, roughness: 0.3 });
+  [2.68, 2.78, 2.93, 3.03].forEach((x, idx) => {
+    const y = Y_TELHADO_FUNDO - (idx % 2 === 0 ? 0.072 : 0.088);
+    barra(0.006, [x, y, -0.004], [x, y, 0.012], matPrego, P.tercaFundoPregos, 6);
+    barra(0.006, [x, y, 0.088], [x, y, 0.106], matPrego, P.tercaFundoPregos, 6);
+  });
+  P.tercaFrenteBase = caixa(0.02, 2.90, V2_Y_PAREDE - 0.06, V2_Y_PAREDE, 0.94, 1.00, M.madeira, E.passo);
+  P.tercaFrenteEmenda = caixa(2.90, 3.55, V2_Y_PAREDE - 0.06, V2_Y_PAREDE, 0.94, 1.00, M.madeira, E.passo);
+  P.tercaFrenteTalas = addGrp();
+  caixa(2.63, 3.08, V2_Y_PAREDE - 0.055, V2_Y_PAREDE - 0.005, 0.924, 0.94, M.madeira, P.tercaFrenteTalas);
+  caixa(2.63, 3.08, V2_Y_PAREDE - 0.055, V2_Y_PAREDE - 0.005, 1.00, 1.016, M.madeira, P.tercaFrenteTalas);
+  P.testeiraBase = caixa(0.02, 2.90, V2_Y_PONTA - 0.03, V2_Y_PONTA + 0.03, 1.42, 1.47, M.madeira, E.passo);
+  P.testeiraEmenda = caixa(2.90, 3.55, V2_Y_PONTA - 0.03, V2_Y_PONTA + 0.03, 1.42, 1.47, M.madeira, E.passo);
+  P.testeiraTalas = addGrp();
+  caixa(2.63, 3.08, V2_Y_PONTA - 0.025, V2_Y_PONTA + 0.025, 1.404, 1.42, M.madeira, P.testeiraTalas);
+  caixa(2.63, 3.08, V2_Y_PONTA - 0.025, V2_Y_PONTA + 0.025, 1.47, 1.486, M.madeira, P.testeiraTalas);
+  // Passo 25: 4ª telha cortada no chão/cavaletes + sobra saindo
+  P.telha4Corte = addGrp();
+  {
+    const geoC = new THREE.PlaneGeometry(0.60, 1.83, 16, 1);
+    const pC = geoC.attributes.position;
+    for (let i = 0; i < pC.count; i++) pC.setZ(i, Math.sin(pC.getX(i) * 35) * 0.024);
+    geoC.computeVertexNormals();
+    const mC = new THREE.Mesh(geoC, M.fibro);
+    mC.rotation.x = -Math.PI / 2; mC.position.set(3.35, 0.14, 2.40);
+    P.telha4Corte.add(mC);
+    caixa(3.05, 3.65, 0, 0.11, 1.75, 1.82, M.madeira, P.telha4Corte);
+    caixa(3.05, 3.65, 0, 0.11, 2.98, 3.05, M.madeira, P.telha4Corte);
+  }
+  P.telha4Sobra = (() => {
+    const geoS = new THREE.PlaneGeometry(0.48, 1.83, 12, 1);
+    const pS = geoS.attributes.position;
+    for (let i = 0; i < pS.count; i++) pS.setZ(i, Math.sin(pS.getX(i) * 35) * 0.024);
+    geoS.computeVertexNormals();
+    const mS = new THREE.Mesh(geoS, matPassoSaindo);
+    mS.rotation.x = -Math.PI / 2; mS.position.set(3.93, 0.14, 2.40);
+    E.passo.add(mS); return mS;
+  })();
+  // Passo 27+: 16 parafusos (8 na terça do fundo z=0.05, 8 na testeira z=1.45)
+  P.parafusos = addGrp();
+  {
+    const x3 = [0.10, 0.46, 1.18, 1.54, 2.26, 2.62].map(tx => {
+      const k = Math.round(((tx - W / 2) * 35 - Math.PI / 2) / (2 * Math.PI));
+      return W / 2 + (Math.PI / 2 + 2 * Math.PI * k) / 35;
+    });
+    const x4 = [-1, 1].map(k => 3.35 + (Math.PI / 2 + 2 * Math.PI * k) / 35);
+    const ang = Math.atan2(V2_TELHADO_DY, V2_TELHADO_DZ);
+    const yTelhaBase = z => ((Y_TELHADO_FUNDO + Y_BEIRAL) / 2 + 0.02) + (((Z_BEIRAL - 0.04) / 2 - z) * V2_TELHADO_DY / V2_TELHADO_DZ) + 0.025 / Math.cos(ang);
+    for (const z of [0.05, 1.45]) {
+      const y = yTelhaBase(z);
+      for (const x of [...x3, ...x4]) {
+        barra(0.032, [x, y, z], [x, y + 0.016, z], M.ferro, P.parafusos, 12);
+        barra(0.022, [x, y + 0.016, z], [x, y + 0.055, z], M.ferro, P.parafusos, 8);
+      }
+    }
+  }
+  // Passo 31: piso molhado azul-água
+  P.pisoCanisMolhado = caixa(0.01, X_EXT - 0.01, Y_PISO, Y_PISO + 0.008, 0.01, Z_CANIL - 0.01, matPassoMolhado, E.passo);
+  // Passo 35+: tampão externo do dreno 40 mm
+  P.tampaoDreno = barra(0.028, [0.30, 0.05, Z_FRENTE + 0.03], [0.30, 0.05, Z_FRENTE + 0.068], M.ferro, E.passo, 12);
+  // Passo 28+: fita aluminizada na borda de trás
+  P.fitaAlum = addGrp();
+  const matFita = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.22, side: THREE.DoubleSide });
+  caixa(-0.08, 3.65, Y_TELHADO_FUNDO + 0.055, Y_TELHADO_FUNDO + 0.072, -0.02, 0.08, matFita, P.fitaAlum);
+  caixa(-0.08, 3.65, Y_TELHADO_FUNDO + 0.055, Y_TELHADO_FUNDO + 0.15, 0.001, 0.016, matFita, P.fitaAlum);
+  // Passo 33: linha marcando a mureta do solário
+  P.linhaMureta = addGrp();
+  [[0.04, 3.95], [2.95, 3.95], [2.95, 1.05]].forEach(([x, z]) => barra(0.014, [x, 0, z], [x, 0.24, z], M.madeira, P.linhaMureta, 6));
+  barra(0.008, [0.04, 0.10, 3.95], [2.95, 0.10, 3.95], matLinha, P.linhaMureta, 6);
+  barra(0.008, [2.95, 0.10, 1.05], [2.95, 0.10, 3.95], matLinha, P.linhaMureta, 6);
+  // Passo 34+: vala + baldrame
+  P.vala = addGrp();
+  const matTerraEsc = new THREE.MeshStandardMaterial({ color: 0x453222, roughness: 0.96 });
+  caixa(0, W + 0.05, 0, 0.02, Z_FRENTE - 0.14, Z_FRENTE + 0.03, matTerraEsc, P.vala);
+  caixa(W - 0.14, W + 0.03, 0, 0.02, Z_PATAMAR, Z_FRENTE + 0.03, matTerraEsc, P.vala);
+  P.baldrame = addGrp();
+  caixa(0, W, 0, 0.04, Z_FRENTE - 0.11, Z_FRENTE, M.cimento, P.baldrame);
+  caixa(W - 0.11, W, 0, 0.04, Z_PATAMAR, Z_FRENTE - 0.11, M.cimento, P.baldrame);
+  // Passo 36: 5 buracos de 50 cm na terra (z >= 2.05), Ø ~25 cm, afastados da mureta
+  P.buracos = addGrp();
+  const matBuraco = new THREE.MeshStandardMaterial({ color: 0x1c140d, roughness: 0.98 });
+  [[0.22, 3.68, 0.125], [1.50, 3.68, 0.115], [2.72, 3.68, 0.125], [2.72, 2.18, 0.115], [2.72, 2.95, 0.125]].forEach(([x, z, r]) => {
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.04, r + 0.07, 0.04, 18), matPassoNovo);
+    ring.position.set(x, 0.02, z); P.buracos.add(ring);
+    const hole = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.05, 18), matBuraco);
+    hole.position.set(x, 0.025, z); P.buracos.add(hole);
+  });
+  // Passo 38+: sarrafo vertical na parede do canil (trecho do patamar)
+  P.sarrafoPatamar = caixa(W - 0.06, W - 0.035, MURETA, TOPO, Z_CANIL - 0.01, Z_CANIL + 0.04, M.madeira, E.passo);
+  // Passo 40: arames reforçados para visualização
+  P.aramesDestaque = addGrp();
+  barra(0.011, [0.06, TOPO, Z_BEIRAL], [XS, TOPO, Z_BEIRAL], matPassoNovo, P.aramesDestaque, 8);
+  for (const x of [0.50, 1.00, 1.50, 2.00, 2.50]) barra(0.010, [x, TOPO, Z_BEIRAL], [x, TOPO, ZS], matPassoNovo, P.aramesDestaque, 6);
+  // Passo 43+: 3 ovos falsos nos baldes
+  P.ovosFalsos = addGrp();
+  const matOvo = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 });
+  for (const [x0, andar] of NINHOS) {
+    const ovo = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 10), matOvo);
+    ovo.scale.set(1, 0.85, 1.3);
+    ovo.position.set(x0 + W_NINHO / 2, Y_NINHO + andar * 0.33 + 0.075, 0.18);
+    P.ovosFalsos.add(ovo);
+  }
+  // Passo 44+: pote de calcário no patamar
+  P.poteCalcario = addGrp();
+  barra(0.07, [2.72, Y_PATAMAR, 1.32], [2.72, Y_PATAMAR + 0.08, 1.32], new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5 }), P.poteCalcario, 16);
+  barra(0.055, [2.72, Y_PATAMAR + 0.07, 1.32], [2.72, Y_PATAMAR + 0.082, 1.32], M.areia, P.poteCalcario, 14);
+  // Passo 45+: folhas secas no solário
+  P.folhasSolario = (() => {
+    const inst = new THREE.InstancedMesh(new THREE.CircleGeometry(0.045, 6), new THREE.MeshStandardMaterial({ color: 0x926234, roughness: 0.92, side: THREE.DoubleSide }), 200);
+    const d = new THREE.Object3D();
+    for (let i = 0; i < 200; i++) {
+      d.position.set(0.12 + Math.random() * 2.75, 0.016, 2.08 + Math.random() * 1.78);
+      d.rotation.set(-Math.PI / 2, 0, Math.random() * 6.28); d.scale.set(1.25, 0.65, 1); d.updateMatrix();
+      inst.setMatrixAt(i, d.matrix);
+    }
+    inst.receiveShadow = true; E.passo.add(inst); return inst;
+  })();
+}
+
+function addPassoCota(a, b, texto, labelPos, tickAxis = [0, 1, 0]) {
+  cota(a, b, matAmarelo, tickAxis, passoCotas, 0.011, 0.030, 0.075);
+  rotulo(texto, labelPos[0], labelPos[1], labelPos[2], 'passo', passoRotulos);
+}
+
+let passoAtual = 1;
+function setPasso(n, moverCamera = true) {
+  passoAtual = Math.max(1, Math.min(45, Math.round(Number(n) || 1)));
+  const info = PASSOS[passoAtual];
+  restaurarSobreposto();
+  restaurarV2Visibilidade();
+  restaurarPassoMats();
+  versaoAtual = 'passo';
+  document.getElementById('medBtns').style.display = 'none';
+  document.getElementById('sobBtns').style.display = 'none';
+  document.getElementById('sobLegenda').style.display = 'none';
+  document.querySelectorAll('[data-etapa]').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('[data-versao]').forEach(b => b.classList.toggle('active', b.dataset.versao === 'passo'));
+
+  // Visibilidade base de grupos principais
+  E.e0.visible = true;
+  E.v1.visible = false;
+  E.medidas.visible = false;
+  E.passo.visible = true;
+  G.copas.visible = false;
+
+  // Mapeia passo 1..45 para índice interno 4..48 das regras geométricas
+  const p = passoAtual + 3;
+  const pv = p;
+
+  // Paredes dos canis: reboco até passo 31 (molhado no 31), cal a partir do 32
+  if (p === 31) canisParedes.forEach(m => aplicarMatPasso(m, 'molhado'));
+  else if (pv < 32) canisParedes.forEach(m => aplicarMatPasso(m, 'muro'));
+  else if (p === 32) canisParedes.forEach(m => aplicarMatPasso(m, 'cal'));
+
+  // Ocultar peças combinadas de E.e1a que são divididas em E.passo
+  V2_REF.tercaFundo.visible = V2_REF.tercaParede.visible = V2_REF.testeira.visible = false;
+  V2_REF.faixaCim.visible = false;
+  V2_REF.faixaCer.forEach(m => m.visible = false);
+
+  // Estado por passo em E.passo e subgrupos V2_REF
+  P.fitaAviso.visible = p === 1;
+  P.mato.visible = pv <= 4;
+  P.linhaFaixa.visible = pv >= 4 && pv <= 6;
+  P.terraSocada.visible = pv === 5 || pv === 6;
+  P.massaFaixa.visible = pv === 6;
+  P.iscas.visible = p === 11;
+  P.contrapisoFresco.visible = pv === 7;
+  P.contrapisoCurado.visible = pv >= 8;
+  P.telhaVelha.visible = pv <= 12;
+  P.tralha.visible = pv <= 9;
+  P.cerCanil2.visible = pv <= 10;
+  P.cerFaixa.visible = pv >= 10;
+  P.lonaAzul.visible = pv >= 10 && pv <= 30;
+  P.massaFuros.visible = pv >= 13;
+  P.pontaletesCortados.visible = pv === 14;
+
+  // Telhado madeira definitivo (E.v2simples visível a partir do 13 com subpeças V2S controladas)
+  E.e1a.visible = false;
+  [V2_REF.tercaFundo, V2_REF.tercaParede, V2_REF.testeira, V2_REF.telha3, V2_REF.telha4, ...V2_REF.pontaletesFundo, V2_REF.pontaleteFundoEsq, ...V2_REF.pontaletesFrente, ...V2_REF.caibros, ...V2_REF.maosFrancesas, ...V2_REF.telasVaos].forEach(m => { if (m) m.visible = false; });
+  P.cantFundo.visible = P.cantFrente.visible = P.tercaFundoBase.visible = P.tercaFundoEmenda.visible = P.tercaFundoTalas.visible = P.tercaFundoPregos.visible = P.cantMF.visible = P.tercaFrenteBase.visible = P.tercaFrenteEmenda.visible = P.tercaFrenteTalas.visible = P.cantMFFrente.visible = P.testeiraBase.visible = P.testeiraEmenda.visible = P.testeiraTalas.visible = false;
+
+  E.v2simples.visible = pv >= 13;
+  V2S.fiadasExtras.visible = pv >= 13;
+  V2S.pontaletesFundo.visible = pv >= 15;
+  V2S.pontaleteFundoEsq.visible = V2S.posteFaixaFundo.visible = pv >= 16;
+  V2S.calcoFrenteEsq.visible = V2S.pontaletesFrente.visible = V2S.posteFaixaFrente.visible = pv >= 17;
+  V2S.vigaFundoBase.visible = pv >= 18;
+  V2S.vigaFundoEmenda.visible = V2S.vigaFundoTalas.visible = pv >= 19;
+  V2S.vigaFrenteBase.visible = V2S.vigaFrenteEmenda.visible = V2S.vigaFrenteTalas.visible = pv >= 20;
+  V2S.bracos.visible = pv >= 21;
+  V2S.suportesCalha.visible = pv >= 22;
+
+  // Calha (23+), Telhas (26+) e vãos (29+)
+  P.telha4Corte.visible = P.telha4Sobra.visible = pv === 25;
+  E.e1b.visible = pv >= 23;
+  V2S.telha3.visible = V2S.telha4.visible = pv >= 26;
+  P.parafusos.visible = pv >= 27;
+  P.fitaAlum.visible = pv >= 28;
+  V2S.telasVaos.visible = pv >= 29;
+  P.pisoCanisMolhado.visible = p === 31;
+
+  // Solário na ordem correta (34 = buracos 57 cm, 35 = estacas, 36 = vala/baldrame, 37 = mureta + dreno Ø7,5)
+  P.linhaMureta.visible = pv === 33;
+  P.buracos.visible = pv === 34;
+  E.e2a.visible = pv >= 35;
+  V2_REF.estacas.forEach(m => m.visible = pv >= 35);
+  P.vala.visible = pv === 36;
+  P.baldrame.visible = pv >= 36;
+  V2_REF.muretas.forEach(m => m.visible = pv >= 37);
+  V2_REF.dreno.visible = P.tampaoDreno.visible = pv >= 37;
+
+  E.e2b.visible = pv >= 38;
+  V2_REF.sarrafos.forEach(m => m.visible = pv >= 38);
+  P.sarrafoPatamar.visible = pv >= 38;
+  V2_REF.porta.visible = pv >= 39;
+  if (V2_REF.portaTela) V2_REF.portaTela.visible = pv >= 41;
+  P.aramesDestaque.visible = pv === 40;
+  V2_REF.aramesSolario.forEach(m => m.visible = pv >= 41);
+  V2_REF.telasSolario.forEach(m => m.visible = pv >= 41);
+
+  // Interior & Aves (E.e3 & G.aves)
+  E.e3.visible = pv >= 42;
+  e3Canil1.visible = pv >= 42;
+  e3Canil2.visible = pv >= 43;
+  P.ovosFalsos.visible = pv >= 43;
+  e3Patamar.visible = pv >= 44;
+  P.poteCalcario.visible = pv >= 44;
+  e3Solario.visible = pv >= 45;
+  P.folhasSolario.visible = pv >= 45;
+  G.aves.visible = pv >= 46;
+  gradeExtras[0].visible = gradeExtras[1].visible = pv >= 42;
+  gradeExtras[2].visible = pv >= 43;
+  gradeExtras[0].material.opacity = 1;
+
+  // Grades abertas/fechadas conforme o passo
+  if (p === 42) { grades[0].rotation.y = -ABERTA; grades[1].rotation.y = 0; }
+  else if (p === 43) { grades[0].rotation.y = 0; grades[1].rotation.y = -1.45; }
+  else if (pv >= 46) { grades[0].rotation.y = -ABERTA; grades[1].rotation.y = ABERTA; }
+  else { grades[0].rotation.y = 0; grades[1].rotation.y = 0; }
+
+  // Aves em posição diurna
+  aves.forEach((a, i) => { a.position.set(DIA[i][0], DIA[i][2], DIA[i][1]); a.rotation.y = DIA[i][3]; });
+
+  // Destaques laranja (novo) e vermelho translúcido (sai)
+  if (p === 4) { aplicarMatPasso(P.mato, 'saindo'); aplicarMatPasso(P.linhaFaixa, 'novo'); }
+  else if (p === 5) aplicarMatPasso(P.terraSocada, 'novo');
+  else if (p === 6) aplicarMatPasso(P.massaFaixa, 'novo');
+  else if (p === 7) aplicarMatPasso(P.contrapisoFresco, 'novo');
+  else if (p === 8) aplicarMatPasso(P.contrapisoCurado, 'cal');
+  else if (p === 9) aplicarMatPasso(P.tralha, 'saindo');
+  else if (p === 10) { aplicarMatPasso(P.cerCanil2, 'saindo'); aplicarMatPasso(P.cerFaixa, 'novo'); }
+  else if (p === 12) aplicarMatPasso(P.telhaVelha, 'saindo');
+  else if (p === 13) { aplicarMatPasso(P.massaFuros, 'novo'); aplicarMatPasso(V2S.fiadasExtras, 'novo'); }
+  else if (p === 14) aplicarMatPasso(P.pontaletesCortados, 'novo');
+  else if (p === 15) aplicarMatPasso(V2S.pontaletesFundo, 'novo');
+  else if (p === 16) { aplicarMatPasso(V2S.pontaleteFundoEsq, 'novo'); aplicarMatPasso(V2S.posteFaixaFundo, 'novo'); }
+  else if (p === 17) { aplicarMatPasso(V2S.calcoFrenteEsq, 'novo'); aplicarMatPasso(V2S.pontaletesFrente, 'novo'); aplicarMatPasso(V2S.posteFaixaFrente, 'novo'); }
+  else if (p === 18) aplicarMatPasso(V2S.vigaFundoBase, 'novo');
+  else if (p === 19) { aplicarMatPasso(V2S.vigaFundoEmenda, 'novo'); aplicarMatPasso(V2S.vigaFundoTalas, 'novo'); }
+  else if (p === 20) { aplicarMatPasso(V2S.vigaFrenteBase, 'novo'); aplicarMatPasso(V2S.vigaFrenteEmenda, 'novo'); aplicarMatPasso(V2S.vigaFrenteTalas, 'novo'); }
+  else if (p === 21) aplicarMatPasso(V2S.bracos, 'novo');
+  else if (p === 22) aplicarMatPasso(V2S.suportesCalha, 'novo');
+  else if (p === 23) aplicarMatPasso(E.e1b, 'novo');
+  else if (p === 24) aplicarMatPasso(V2S.suportesCalha, 'novo');
+  else if (p === 25) aplicarMatPasso(P.telha4Corte, 'novo');
+  else if (p === 26) { aplicarMatPasso(V2S.telha3, 'novo'); aplicarMatPasso(V2S.telha4, 'novo'); }
+  else if (p === 27) aplicarMatPasso(P.parafusos, 'novo');
+  else if (p === 28) aplicarMatPasso(P.fitaAlum, 'novo');
+  else if (p === 29) aplicarMatPasso(V2S.telasVaos, 'novo');
+  else if (p === 30) aplicarMatPasso(P.lonaAzul, 'saindo');
+  else if (p === 32) {
+    [V2S.pontaletesFundo, V2S.pontaleteFundoEsq, V2S.pontaletesFrente, V2S.vigaFundoBase, V2S.vigaFrenteBase, V2S.fiadasExtras].forEach(m => aplicarMatPasso(m, 'cal'));
+  }
+  else if (p === 33) aplicarMatPasso(P.linhaMureta, 'novo');
+  else if (p === 34) aplicarMatPasso(P.buracos, 'novo');
+  else if (p === 35) V2_REF.estacas.forEach(m => aplicarMatPasso(m, 'novo'));
+  else if (p === 36) aplicarMatPasso(P.baldrame, 'novo');
+  else if (p === 37) { V2_REF.muretas.forEach(m => aplicarMatPasso(m, 'novo')); aplicarMatPasso(V2_REF.dreno, 'novo'); aplicarMatPasso(P.tampaoDreno, 'novo'); }
+  else if (p === 38) { V2_REF.sarrafos.forEach(m => aplicarMatPasso(m, 'novo')); aplicarMatPasso(P.sarrafoPatamar, 'novo'); }
+  else if (p === 39) aplicarMatPasso(V2_REF.porta, 'novo');
+  else if (p === 41) { V2_REF.telasSolario.forEach(m => aplicarMatPasso(m, 'novo')); if (V2_REF.portaTela) aplicarMatPasso(V2_REF.portaTela, 'novo'); }
+  else if (p === 42) { aplicarMatPasso(e3Canil1, 'novo'); aplicarMatPasso(gradeExtras[0], 'novo'); aplicarMatPasso(gradeExtras[1], 'novo'); }
+  else if (p === 43) { aplicarMatPasso(e3Canil2, 'novo'); aplicarMatPasso(P.ovosFalsos, 'novo'); aplicarMatPasso(gradeExtras[2], 'novo'); }
+  else if (p === 44) { aplicarMatPasso(e3Patamar, 'novo'); aplicarMatPasso(P.poteCalcario, 'novo'); }
+  else if (p === 45) aplicarMatPasso(P.folhasSolario, 'novo');
+  else if (p === 46) aplicarMatPasso(G.aves, 'novo');
+  else if (p === 47) { aplicarMatPasso(grades[0], 'novo'); aplicarMatPasso(grades[1], 'novo'); aplicarMatPasso(e3Comedouro, 'novo'); }
+
+  // Limpar e gerar a cota amarela do passo
+  while (passoCotas.children.length) passoCotas.remove(passoCotas.children[0]);
+  while (passoRotulos.children.length) passoRotulos.remove(passoRotulos.children[0]);
+  const m = info.medida;
+  if (p === 1) addPassoCota([-0.10, 2.24, 0.08], [3.65, 2.24, 0.08], m, [1.80, 2.38, 0.08]);
+  else if (p === 2) rotulo(m, 1.75, 1.05, 1.95, 'passo', passoRotulos);
+  else if (p === 3) {
+    addPassoCota([0.05, 0, 1.35], [0.05, 1.55, 1.35], 'Muro esq: 1,55 m', [0.10, 0.85, 1.35], [0, 0, 1]);
+    addPassoCota([1.37, 0.125, 1.04], [1.37, 1.20, 1.04], 'Meio: 1,20 m', [1.37, 0.65, 1.08], [1, 0, 0]);
+    addPassoCota([2.82, 0.125, 1.04], [2.82, 1.20, 1.04], 'Direita: 1,20 m', [2.82, 0.65, 1.08], [1, 0, 0]);
+  }
+  else if (p === 4) addPassoCota([2.90, 0.12, 1.15], [3.60, 0.12, 1.15], m, [3.25, 0.24, 1.15]);
+  else if (p === 5) addPassoCota([3.66, 0.04, 0], [3.66, 0.04, 1.10], m, [3.66, 0.18, 0.55], [1, 0, 0]);
+  else if (p === 6) addPassoCota([2.90, 0.14, 1.18], [3.60, 0.14, 1.18], m, [2.75, 0.34, 1.35]);
+  else if (p === 7) addPassoCota([3.58, 0, 1.14], [3.58, 0.055, 1.14], m, [3.52, 0.16, 1.14], [1, 0, 0]);
+  else if (p === 8) addPassoCota([2.90, 0.09, 0.55], [3.60, 0.09, 0.55], m, [3.25, 0.22, 0.55]);
+  else if (p === 9) addPassoCota([0.25, 1.52, 0.55], [2.70, 1.52, 0.55], m, [1.45, 1.66, 0.55]);
+  else if (p === 10) addPassoCota([2.94, 0.68, 0.45], [3.42, 0.68, 0.45], m, [3.18, 0.80, 0.45]);
+  else if (p === 11) {
+    addPassoCota([0.10, 0.22, 0.50], [2.75, 0.22, 0.50], m, [1.45, 0.42, 0.50]);
+    [[0.12, Y_PATAMAR, 1.85], [0.12, Y_PISO, 0.14], [1.55, Y_PISO, 0.14], [2.78, Y_PATAMAR, 1.85]].forEach(([x, y, z]) => {
+      rotulo('Isca', x, y + 0.14, z, 'isca', passoRotulos);
+    });
+  }
+  else if (p === 12) addPassoCota([0, 1.48, 0.55], [2.90, 1.48, 0.55], m, [1.45, 1.62, 0.55]);
+  else if (p === 13) addPassoCota([1.37, 1.28, 0.05], [1.37, 1.28, 0.98], m, [1.37, 1.40, 0.52], [1, 0, 0]);
+  else if (p === 14) addPassoCota([0.45, Y_PATAMAR + 0.09, 1.35], [1.25, Y_PATAMAR + 0.09, 1.35], m, [0.85, Y_PATAMAR + 0.22, 1.35]);
+  else if (p === 15) addPassoCota([1.24, Y_TETO_CANIL, 0.05], [1.24, Y_TELHADO_FUNDO - 0.11, 0.05], m, [1.24, 1.62, 0.12], [1, 0, 0]);
+  else if (p === 16) addPassoCota([0.16, 1.55, 0.05], [0.16, Y_TELHADO_FUNDO - 0.11, 0.05], m, [0.30, 1.78, 0.10], [1, 0, 0]);
+  else if (p === 17) addPassoCota([1.24, Y_TETO_CANIL, 0.97], [1.24, V2_Y_PAREDE - 0.06, 0.97], m, [1.24, 1.52, 1.05], [1, 0, 0]);
+  else if (p === 18) addPassoCota([0.02, 2.13, 0.05], [2.90, 2.13, 0.05], m, [1.46, 2.25, 0.05]);
+  else if (p === 19) addPassoCota([2.63, 2.13, 0.05], [3.08, 2.13, 0.05], m, [2.86, 2.20, 0.05]);
+  else if (p === 20) addPassoCota([2.90, 1.00, 0.13], [3.45, Y_TELHADO_FUNDO - 0.11, 0.13], m, [3.30, 1.45, 0.18], [0, 0, 1]);
+  else if (p === 21) addPassoCota([0.02, 1.94, 0.97], [3.55, 1.94, 0.97], m, [1.80, 2.06, 0.97]);
+  else if (p === 22) addPassoCota([2.83, 2.08, 0.05], [3.55, 2.08, 0.05], m, [3.18, 2.20, 0.05]);
+  else if (p === 23) addPassoCota([2.75, Y_TELHADO_FUNDO + 0.03, 0.02], [2.75, V2_Y_PONTA + 0.04, 1.45], m, [2.55, 2.08, 0.72], [1, 0, 0]);
+  else if (p === 24) addPassoCota([0.02, V2_Y_PONTA + 0.08, 1.46], [3.55, V2_Y_PONTA + 0.08, 1.46], m, [1.80, V2_Y_PONTA + 0.20, 1.46]);
+  else if (p === 25) addPassoCota([3.05, 0.28, 2.40], [3.65, 0.28, 2.40], m, [3.35, 0.40, 2.40]);
+  else if (p === 26) addPassoCota([-0.06, 1.86, 1.76], [3.65, 1.86, 1.76], m, [1.80, 1.98, 1.76]);
+  else if (p === 27) addPassoCota([1.55, 2.16, 0.05], [1.55, 1.88, 1.45], m, [1.55, 2.12, 0.75], [1, 0, 0]);
+  else if (p === 28) addPassoCota([-0.08, 2.25, 0.04], [3.65, 2.25, 0.04], m, [1.80, 2.38, 0.04]);
+  else if (p === 29) addPassoCota([0.70, Y_TETO_CANIL, 1.04], [0.70, V2_Y_PAREDE, 1.04], m, [0.75, 1.54, 1.08], [1, 0, 0]);
+  else if (p === 30) addPassoCota([2.94, 0.65, 0.45], [3.42, 0.65, 0.45], m, [3.18, 0.78, 0.45]);
+  else if (p === 31) addPassoCota([0.05, 0.18, 0.95], [2.85, 0.18, 0.95], m, [1.45, 0.34, 0.95]);
+  else if (p === 32) addPassoCota([1.37, 0.125, 1.03], [1.37, 1.20, 1.03], m, [1.37, 0.70, 1.08], [1, 0, 0]);
+  else if (p === 33) addPassoCota([0.04, 0.14, 4.05], [2.95, 0.14, 4.05], m, [1.50, 0.28, 4.05]);
+  else if (p === 34) addPassoCota([3.08, 0.08, 2.00], [3.08, 0.08, 4.00], m, [3.10, 0.22, 3.00], [1, 0, 0]);
+  else if (p === 35) addPassoCota([0.75, 0, 4.04], [0.75, 0.20, 4.04], m, [0.55, 0.32, 4.04], [1, 0, 0]);
+  else if (p === 36) addPassoCota([1.50, 0.02, 3.68], [1.50, 0.52, 3.68], m, [1.50, 0.62, 3.68], [1, 0, 0]);
+  else if (p === 37) addPassoCota([2.94, 0, 3.94], [2.94, 1.70, 3.94], m, [2.98, 0.90, 3.98], [1, 0, 0]);
+  else if (p === 38) addPassoCota([0.06, 1.78, 3.90], [2.94, 1.78, 3.90], m, [1.50, 1.90, 3.90]);
+  else if (p === 39) addPassoCota([3.04, 0.22, PORTA[0]], [3.04, 0.22, PORTA[1]], m, [3.04, 0.48, (PORTA[0] + PORTA[1]) / 2], [1, 0, 0]);
+  else if (p === 40) addPassoCota([1.00, 1.76, 2.80], [1.50, 1.76, 2.80], m, [1.25, 1.88, 2.80]);
+  else if (p === 41) addPassoCota([3.02, 0.20, 2.50], [3.02, 1.70, 2.50], m, [3.06, 0.95, 2.50], [1, 0, 0]);
+  else if (p === 42) addPassoCota([0.65, Y_PISO, 0.65], [0.65, Y_POLEIRO, 0.65], m, [0.65, 0.38, 0.68], [1, 0, 0]);
+  else if (p === 43) addPassoCota([1.46, Y_PISO, 0.42], [1.46, Y_NINHO + 0.67, 0.42], m, [1.48, 0.62, 0.46], [1, 0, 0]);
+  else if (p === 44) addPassoCota([1.43, Y_PATAMAR + 0.45, 1.25], [2.60, Y_PATAMAR + 0.45, 1.25], m, [2.00, Y_PATAMAR + 0.56, 1.25]);
+  else if (p === 45) addPassoCota([0.10, 0.10, 3.00], [2.90, 0.10, 3.00], m, [1.50, 0.22, 3.00]);
+  else if (p === 46) addPassoCota([0.55, 0.45, 2.35], [2.55, 0.45, 3.45], m, [1.55, 0.58, 2.90]);
+  else if (p === 47) addPassoCota([0.02, 1.16, 1.04], [2.75, 1.16, 1.04], m, [1.45, 1.28, 1.04]);
+  else if (p === 48) addPassoCota([0, 0.15, 4.08], [3.00, 0.15, 4.08], m, [1.50, 0.30, 4.08]);
+
+  // Esconder rótulos gerais do quintal no modo passo (só fica a cota/rótulo do passo)
+  rotuloGalinheiro.visible = rotuloFaixa.visible = false;
+  rotuloMangueira.visible = rotuloCirculo.visible = rotuloCasa.visible = false;
+  rotuloHortaComp.visible = rotuloHortaPrinc.visible = false;
+  syncRotulosExtras();
+  const showRot = document.getElementById('cRotulos').checked;
+  passoRotulos.visible = showRot;
+  passoRotulos.children.forEach(c => c.visible = showRot);
+
+  // Atualizar UI da barra de passo
+  document.getElementById('passoKicker').textContent = `Passo ${passoAtual}/45 · Etapa ${info.etapa}`;
+  document.getElementById('passoTit').textContent = `${info.titulo} (${info.medida})`;
+  document.getElementById('passoRange').value = String(passoAtual);
+  document.getElementById('passoPrev').disabled = passoAtual <= 1;
+  document.getElementById('passoNext').disabled = passoAtual >= 45;
+  if (!isRenderMode) document.getElementById('passoBar').classList.add('open');
+
+  controls.minDistance = 0.6;
+  if (moverCamera) {
+    camera.position.set(...info.cam);
+    controls.target.set(...info.alvo);
+    controls.update();
+  }
+  updateSun(false, horaSol);
+}
+
+document.querySelectorAll('#solCtrl [data-sol]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#solCtrl [data-sol]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('cNoite').checked = false;
+    updateSun(false, btn.dataset.sol);
+  });
+});
 
 const uiEl = document.getElementById('ui');
 const uiToggle = document.getElementById('uiToggle');
@@ -1167,13 +2227,22 @@ setUiOpen(!matchMedia('(max-width: 700px)').matches);
 uiToggle.addEventListener('click', () => setUiOpen(uiEl.classList.contains('collapsed')));
 
 const params = new URLSearchParams(location.search);
-if (params.get('ui') === '0') { uiEl.style.display = 'none'; uiToggle.style.display = 'none'; }
+const isRenderMode = params.get('render') === '1';
+if (params.get('ui') === '0' || isRenderMode) {
+  uiEl.style.display = 'none';
+  uiToggle.style.display = 'none';
+  document.getElementById('passoBar').style.display = 'none';
+  if (isRenderMode) G.copas.visible = false;
+}
 if (params.get('rotulos') === '0') { document.getElementById('cRotulos').checked = false; G.rotulos.visible = false; }
 if (params.get('noite') === '1') { document.getElementById('cNoite').checked = true; aplicarEstado(true); }
-if (params.get('medidas') === '1') {
+if (params.has('passo')) {
+  setPasso(params.get('passo'), !params.has('view'));
+  if (params.has('view')) vista(params.get('view'));
+} else if (params.get('medidas') === '1') {
   setVersao('medidas', !params.has('view'));
   if (params.has('view')) vista(params.get('view'));
-} else if (params.get('versao') === 'v1' || params.get('versao') === 'sobreposto') {
+} else if (params.get('versao') === 'v1' || params.get('versao') === 'sobreposto' || params.get('versao') === 'v2simples' || params.get('versao') === 'v3' || params.get('versao') === 'v2baixa') {
   setVersao(params.get('versao'), !params.has('view'));
   if (params.has('view')) vista(params.get('view'));
 } else {
@@ -1182,16 +2251,26 @@ if (params.get('medidas') === '1') {
 }
 window.__ready = true;
 
+document.getElementById('passoPrev').addEventListener('click', () => setPasso(passoAtual - 1, true));
+document.getElementById('passoNext').addEventListener('click', () => setPasso(passoAtual + 1, true));
+document.getElementById('passoRange').addEventListener('input', e => setPasso(e.target.value, true));
+addEventListener('keydown', e => {
+  if (versaoAtual !== 'passo') return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); setPasso(passoAtual - 1, true); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); setPasso(passoAtual + 1, true); }
+});
+
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => vista(b.dataset.view)));
 document.querySelectorAll('[data-etapa]').forEach(b => b.addEventListener('click', () => setEtapa(b.dataset.etapa)));
 document.querySelectorAll('[data-versao]').forEach(b => b.addEventListener('click', () => setVersao(b.dataset.versao, true)));
 const bind = (id, fn) => document.getElementById(id).addEventListener('change', e => fn(e.target.checked));
+bind('cMedidas', () => syncRotulosExtras());
 bind('cMangueira', v => G.mangueira.visible = v);
 bind('cHortas', v => G.hortas.visible = v);
 bind('cCopas', v => G.copas.visible = v);
-bind('cTelhado', () => { if (versaoAtual === 'v2') setEtapa(etapaAtual); });
-bind('cTela', () => { if (versaoAtual === 'v2') setEtapa(etapaAtual); });
-bind('cRotulos', v => { G.rotulos.visible = v; syncRotulosExtras(); });
+bind('cTelhado', v => { if (versaoAtual === 'v2') setEtapa(etapaAtual); else if (versaoAtual === 'v2simples' || versaoAtual === 'medidas') { E.e1b.visible = v; v2sTelhas.forEach(m => m.visible = v); } });
+bind('cTela', v => { if (versaoAtual === 'v2') setEtapa(etapaAtual); else if (versaoAtual === 'v2simples' || versaoAtual === 'medidas') E.e2b.visible = v; });
+bind('cRotulos', v => { G.rotulos.visible = v; syncRotulosExtras(); if (versaoAtual === 'passo') { passoRotulos.visible = v; passoRotulos.children.forEach(c => c.visible = v); } });
 bind('cSSAO', v => ssaoPass.enabled = v);
 bind('cNoite', v => aplicarEstado(v));
 
