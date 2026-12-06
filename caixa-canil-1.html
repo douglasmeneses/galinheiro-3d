@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caixa Telada 0,70×1,00×0,50 m no Canil 1 — 3D Passo a Passo (1–12)</title>
+<style>
+  :root{--bg:rgba(15,20,26,.85);--bd:rgba(255,255,255,.14);--tx:#f1f5f9;--mut:#94a3b8;--acc:#f59e0b}
+  html,body{margin:0;height:100%;overflow:hidden;font-family:'Inter',system-ui,-apple-system,sans-serif;background:#0f172a;color:var(--tx)}
+  #ui{position:fixed;top:68px;left:16px;z-index:10;width:288px;max-width:calc(100vw - 32px);max-height:calc(100% - 150px);box-sizing:border-box;overflow:auto;background:var(--bg);backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,.45);font-size:12px;line-height:1.45}
+  #ui.collapsed{display:none}
+  #uiToggle{position:fixed;top:16px;left:16px;z-index:20;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--bg);backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:10px;color:var(--tx);font-size:18px;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer}
+  .kicker{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--acc);margin-bottom:2px}
+  h1{font-size:15px;font-weight:700;margin:0 0 2px;letter-spacing:-.02em}
+  .sub{color:var(--mut);font-size:11px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+  h2{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);margin:12px 0 6px;font-weight:700}
+  .legenda{display:flex;flex-direction:column;gap:4px;font-size:11px;padding:8px 10px;border-radius:8px;background:rgba(15,23,42,.85);border:1px solid var(--bd);margin-bottom:10px}
+  .leg-item{display:flex;align-items:center;gap:7px}
+  .dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+  .steps-list{display:grid;grid-template-columns:1fr;gap:4px}
+  button{padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:rgba(255,255,255,.06);color:var(--tx);cursor:pointer;font-size:11.5px;font-weight:500;text-align:left;transition:all .15s}
+  button:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+  button.active{background:var(--acc);border-color:var(--acc);color:#1c1917;font-weight:700}
+  label{display:flex;gap:8px;align-items:center;margin:4px 0;cursor:pointer;color:#cbd5e1}
+  input[type=checkbox]{accent-color:var(--acc)}
+  .lbl{font-size:11px;font-weight:600;background:rgba(15,23,42,.92);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);color:#f8fafc;padding:3px 8px;border-radius:5px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .lbl.med{font-size:12px;font-weight:700;background:rgba(10,15,25,.95);color:#fff;border:1px solid rgba(250,204,21,.75);border-left:4px solid #facc15;padding:4px 9px}
+  .lbl.fica{font-size:11px;font-weight:700;background:rgba(15,23,42,.94);color:#bfdbfe;border:1px solid rgba(59,130,246,.75);border-left:4px solid #3b82f6;padding:3px 8px}
+  .lbl.novo{font-size:11.5px;font-weight:700;background:rgba(28,25,23,.94);color:#fef08a;border:1px solid rgba(245,158,11,.8);border-left:4px solid #f59e0b;padding:4px 9px}
+  .lbl.porta{font-size:11.5px;font-weight:700;background:rgba(6,78,59,.94);color:#d1fae5;border:1px solid rgba(16,185,129,.8);border-left:4px solid #10b981;padding:4px 9px}
+  .lbl.poleiro{font-size:11.5px;font-weight:700;background:rgba(88,28,135,.94);color:#f3e8ff;border:1px solid rgba(192,132,252,.8);border-left:4px solid #a855f7;padding:4px 9px}
+  .lbl.aviso{font-size:11px;font-weight:700;background:rgba(127,29,29,.94);color:#fecaca;border:1px solid #f87171;padding:3px 8px}
+  #passoBar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:15;display:flex;flex-direction:column;gap:8px;width:min(660px,calc(100vw - 32px));background:var(--bg);backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  .passo-row{display:flex;align-items:center;gap:10px}
+  .passo-info{flex:1;min-width:0}
+  .passo-kicker{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#f59e0b}
+  .passo-tit{font-size:13.5px;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .passo-nav{padding:6px 12px;font-size:14px;font-weight:700;flex-shrink:0;text-align:center}
+  #passoRange{width:100%;accent-color:#f59e0b;cursor:pointer}
+  #stepTitleBadge{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:12;background:rgba(15,23,42,.92);backdrop-filter:blur(10px);border:1px solid rgba(245,158,11,.55);border-left:4px solid #f59e0b;color:#f8fafc;padding:7px 14px;border-radius:9px;font-size:13.5px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:calc(100vw - 140px);text-align:center;pointer-events:none}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<button id="uiToggle" type="button" aria-label="Alternar painel" aria-expanded="true">✕</button>
+<div id="stepTitleBadge">1. Peças e lado certo dos 2 quadros (face lisa × mãos-francesas)</div>
+
+<aside id="ui">
+  <div class="kicker">Caixa Telada · 0,70 × 1,00 × 0,50 m</div>
+  <h1>Montagem Fácil (12 Passos)</h1>
+  <div class="sub">Montagem deitada no chão · poleiro antes da tela · porta entre 2 ripas-batente (dobradiças na direita)</div>
+  <a href="guia-caixa-canil-1.html" style="display:block;text-align:center;padding:8px 10px;margin-bottom:10px;border-radius:7px;background:#d97706;color:#fff;text-decoration:none;font-weight:700;font-size:12px">📖 Guia Passo a Passo (1–12)</a>
+  <div class="legenda">
+    <div class="leg-item"><span class="dot" style="background:#3b82f6"></span><span><b>Azul:</b> 2 quadros prontos (70 cm × 1,00 m)</span></div>
+    <div class="leg-item"><span class="dot" style="background:#f59e0b"></span><span><b>Laranja:</b> 4 pés de 50 cm, tela e saia externa</span></div>
+    <div class="leg-item"><span class="dot" style="background:#10b981"></span><span><b>Verde:</b> porta (64,5×48 cm) + 2 ripas-batente (50 cm)</span></div>
+    <div class="leg-item"><span class="dot" style="background:#a855f7"></span><span><b>Roxo:</b> poleiro 63 cm (instalado ANTES da tela!)</span></div>
+  </div>
+  <h2>Passos (1–12)</h2>
+  <div class="steps-list" id="stepsBtns"></div>
+  <h2>Controles</h2>
+  <label><input type="checkbox" id="cPortaAberta"> Abrir porta frontal</label>
+  <label><input type="checkbox" id="cRotulos" checked> Rótulos e medidas</label>
+</aside>
+
+<div id="passoBar" role="region" aria-label="Navegação passo a passo">
+  <div class="passo-row">
+    <button id="passoPrev" class="passo-nav" type="button" title="Passo anterior (←)">◀</button>
+    <div class="passo-info">
+      <div class="passo-kicker" id="passoKicker">Passo 1/12</div>
+      <div class="passo-tit" id="passoTit">—</div>
+    </div>
+    <button id="passoNext" class="passo-nav" type="button" title="Próximo passo (→)">▶</button>
+  </div>
+  <input id="passoRange" type="range" min="1" max="12" step="1" value="1" aria-label="Selecionar passo">
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+const TOTAL_PASSOS = 12;
+
+// =====================================================================
+// CONSTANTES GEOMÉTRICAS (metros)
+// =====================================================================
+const BX = 0.70;  // frente (passa na porta de 74 cm do Canil 1)
+const BZ = 1.00;  // profundidade
+const BH = 0.50;  // altura total
+const ST = 0.022; // espessura da barra do quadro (2,2 cm)
+const SW = 0.036; // largura da barra do quadro (3,6 cm)
+const PW_LEG = 0.052; // largura das 4 tábuas/pés de 50 cm (foto)
+const PT_LEG = 0.020; // espessura das 4 tábuas/pés de 50 cm
+
+// Porta frontal SOBREPOSTA POR FORA (64,5 × 48 cm: sobrepõe as barras de cima e de baixo; lados fecham nas 2 ripas-batente)
+const PW = 0.645; // porta entre as 2 ripas-batente: x = 0,029 a 0,674 (dobradiças na ripa direita)
+const PH = 0.48;  // vai de y = 0,01 a y = 0,49 (sobrepõe barra de baixo e barra de cima, 1 cm livre do chão!)
+const RW = 0.025;
+const RT = 0.020;
+
+// Poleiro interno (instalado no Passo 5 ANTES de telar!)
+const POL_Z = 0.25;
+const POL_Y = 0.15;
+
+// Canil 1
+const C1 = [0, 1.30], C2 = [1.45, 2.75], X_EXT = 2.90;
+const PORTA_CANIL_W = 0.74;
+const Z_CANIL = 1.00, Z_PATAMAR = 2.00;
+const Y_PATAMAR = 0.10, Y_PISO = 0.125, Y_TETO_CANIL = 1.20;
+const Y_TV_FUNDO = 1.40, Y_TV_FRENTE = 1.32;
+const Y_VIGA_FRENTE = 1.26;
+
+// Posição da caixa dentro do Canil 1: grade deslocada p/ frente da alvenaria; testado SÓ sem porta: conferir de novo com a porta e as ferragens montadas
+const CAIXA_IN_X = 0.02;
+const CAIXA_IN_Y = Y_PISO;
+const CAIXA_IN_Z = 0.00;
+
+// =====================================================================
+// CENA, CÂMERA, RENDERER & CONTROLES
+// =====================================================================
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdbe6f0);
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.02, 80);
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.02;
+document.body.appendChild(renderer.domElement);
+
+const css = new CSS2DRenderer();
+css.setSize(innerWidth, innerHeight);
+Object.assign(css.domElement.style, { position: 'absolute', top: 0, left: 0, pointerEvents: 'none' });
+document.body.appendChild(css.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.minDistance = 0.30;
+controls.maxDistance = 12;
+
+const hemi = new THREE.HemisphereLight(0xf0f7ff, 0x64748b, 0.92);
+scene.add(hemi);
+const sol = new THREE.DirectionalLight(0xfff6e8, 1.85);
+sol.position.set(3.2, 4.8, 3.8);
+sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048);
+Object.assign(sol.shadow.camera, { left: -3.5, right: 3.5, top: 3.5, bottom: -3.5, near: 0.4, far: 18 });
+sol.shadow.bias = -0.0004;
+scene.add(sol);
+const fillLight = new THREE.DirectionalLight(0xcbd5e1, 0.52);
+fillLight.position.set(-2.5, 2.2, 2.6);
+scene.add(fillLight);
+
+// =====================================================================
+// TEXTURAS E MATERIAIS
+// =====================================================================
+function canvasTex(w, h, repX, repY, srgb, fn) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  fn(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(repX, repY);
+  t.anisotropy = 8;
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const texPiso = canvasTex(512, 512, 6, 6, true, (g, w, h) => {
+  g.fillStyle = '#d1d5db'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(100,116,139,0.22)'; g.lineWidth = 2;
+  for (let i = 0; i <= w; i += 128) {
+    g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke();
+    g.beginPath(); g.moveTo(0, i); g.lineTo(w, i); g.stroke();
+  }
+  for (let i = 0; i < 4000; i++) {
+    const v = 196 + Math.random() * 24;
+    g.fillStyle = `rgb(${v},${v + 2},${v + 4})`;
+    g.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+  }
+});
+function texTela(cor) {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d');
+  g.strokeStyle = cor;
+  g.lineWidth = 5.5;
+  g.beginPath();
+  g.moveTo(0, 0); g.lineTo(64, 64);
+  g.moveTo(64, 0); g.lineTo(0, 64);
+  g.moveTo(0, 32); g.lineTo(64, 32);
+  g.stroke();
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+
+const M = {
+  piso: new THREE.MeshStandardMaterial({ map: texPiso, roughness: 0.90 }),
+  muro: new THREE.MeshStandardMaterial({ color: 0xdbe2ea, roughness: 0.92 }),
+  cal: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.92 }),
+  contextoEscuro: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.90 }),
+  quadroExist: new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x1d4ed8, emissiveIntensity: 0.10, roughness: 0.60 }),
+  maoExist: new THREE.MeshStandardMaterial({ color: 0x60a5fa, emissive: 0x2563eb, emissiveIntensity: 0.14, roughness: 0.58 }),
+  novo: new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.12, roughness: 0.60 }),
+  novoClaro: new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xb45309, emissiveIntensity: 0.10, roughness: 0.65 }),
+  parafuso: new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.85, roughness: 0.25 }),
+  portaMad: new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x047857, emissiveIntensity: 0.14, roughness: 0.58 }),
+  batente: new THREE.MeshStandardMaterial({ color: 0x059669, emissive: 0x065f46, emissiveIntensity: 0.18, roughness: 0.55 }),
+  poleiro: new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0x7e22ce, emissiveIntensity: 0.16, roughness: 0.55 }),
+  poleiroSup: new THREE.MeshStandardMaterial({ color: 0xc084fc, emissive: 0x9333ea, emissiveIntensity: 0.12, roughness: 0.60 }),
+  dobradica: new THREE.MeshStandardMaterial({ color: 0xdbe2ea, metalness: 0.78, roughness: 0.28 }),
+  cantoneira: new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.65, roughness: 0.32 }),
+  ferrolho: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.80, roughness: 0.25 }),
+  grampo: new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.25 }),
+  calcoTemp: new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xbe123c, emissiveIntensity: 0.18, roughness: 0.60 }),
+  saia: new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.85, side: THREE.DoubleSide, transparent: true, opacity: 0.88 }),
+  maravalha: new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.95 }),
+  tijolo: new THREE.MeshStandardMaterial({ color: 0xc2410c, roughness: 0.88 }),
+  ferro: new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.45, roughness: 0.45 }),
+  ferroFixo: new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.35, roughness: 0.55 }),
+  ficaCanil: new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.78 }),
+};
+
+// =====================================================================
+// HELPERS
+// =====================================================================
+const G = {
+  bancada: new THREE.Group(),
+  canil: new THREE.Group(),
+  rotulos: new THREE.Group(),
+};
+scene.add(G.bancada, G.canil, G.rotulos);
+
+function caixa(x0, x1, y0, y1, z0, z1, mat, pai) {
+  const xa = Math.min(x0, x1), xb = Math.max(x0, x1);
+  const ya = Math.min(y0, y1), yb = Math.max(y0, y1);
+  const za = Math.min(z0, z1), zb = Math.max(z0, z1);
+  const o = new THREE.Mesh(new THREE.BoxGeometry(xb - xa, yb - ya, zb - za), mat);
+  o.position.set((xa + xb) / 2, (ya + yb) / 2, (za + zb) / 2);
+  o.castShadow = o.receiveShadow = true;
+  pai.add(o);
+  return o;
+}
+function barra(r, a, b, mat, pai, seg = 10) {
+  const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b);
+  const d = new THREE.Vector3().subVectors(vb, va);
+  const o = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.9, r, d.length(), seg), mat);
+  o.position.copy(va).addScaledVector(d, 0.5);
+  o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  o.castShadow = o.receiveShadow = true;
+  pai.add(o);
+  return o;
+}
+function sarrafoEntre(a, b, w, h, mat, pai) {
+  const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b);
+  const d = new THREE.Vector3().subVectors(vb, va);
+  const len = d.length();
+  const o = new THREE.Mesh(new THREE.BoxGeometry(len, h, w), mat);
+  o.position.copy(va).addScaledVector(d, 0.5);
+  o.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), d.normalize());
+  o.castShadow = o.receiveShadow = true;
+  pai.add(o);
+  return o;
+}
+function planoTela(w, h, corHex, pai, x, y, z, rotX = 0, rotY = 0, dens = 7) {
+  const tx = texTela(corHex);
+  tx.repeat.set(Math.max(1, w * dens), Math.max(1, h * dens));
+  const mat = new THREE.MeshStandardMaterial({ map: tx, transparent: true, side: THREE.DoubleSide, alphaTest: 0.22 });
+  const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  o.position.set(x, y, z);
+  o.rotation.set(rotX, rotY, 0);
+  pai.add(o);
+  return o;
+}
+function criarCantoneiraL(pai, x, y, z, sx, sy) {
+  const g = new THREE.Group();
+  const len = 0.028, esp = 0.005, prof = 0.016;
+  caixa(0, sx * len, 0, sy * esp, 0, prof, M.cantoneira, g);
+  caixa(0, sx * esp, 0, sy * len, 0, prof, M.cantoneira, g);
+  g.position.set(x, y, z);
+  pai.add(g);
+  return g;
+}
+function rotulo(texto, x, y, z, cls = '', pai = G.rotulos) {
+  const d = document.createElement('div');
+  d.className = 'lbl ' + cls;
+  d.textContent = texto;
+  const o = new CSS2DObject(d);
+  o.position.set(x, y, z);
+  pai.add(o);
+  return o;
+}
+const matCota = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+function cota(a, b, pai) {
+  barra(0.004, a, b, matCota, pai, 6);
+}
+
+// Chão de bancada / quintal (Passos 1–10)
+caixa(-2.4, 3.6, -0.02, 0, -2.0, 3.4, M.piso, G.bancada);
+
+// =====================================================================
+// QUADRO REAL DA FOTO: 0,70 × 1,00 m COM AS 4 MÃOS-FRANCESAS FIRMES SOBRE UMA FACE!
+// dirMao = +1 -> mãos-francesas em CIMA da face superior (face lisa embaixo!)
+// dirMao = -1 -> mãos-francesas em BAIXO da face inferior (face lisa em cima!)
+// =====================================================================
+function criarQuadroReal(yBase, dirMao, pai, comMaosFrente = false) {
+  const g = new THREE.Group();
+  const y0 = yBase, y1 = yBase + ST;
+  // 2 barras laterais de 1,00 m
+  caixa(0, SW, y0, y1, 0, BZ, M.quadroExist, g);
+  caixa(BX - SW, BX, y0, y1, 0, BZ, M.quadroExist, g);
+  // 2 travessas de 0,70 m (fundo e frente)
+  caixa(SW, BX - SW, y0, y1, 0, SW, M.quadroExist, g);
+  caixa(SW, BX - SW, y0, y1, BZ - SW, BZ, M.quadroExist, g);
+
+  // Mãos-francesas de TRÁS ficam! As 4 da FRENTE são removidas no Passo 1 para os pés entrarem nas quinas!
+  const ym = dirMao > 0 ? y1 + 0.009 : y0 - 0.009;
+  const c0 = 0.018, c1 = 0.135;
+  sarrafoEntre([c0, ym, c1], [c1, ym, c0], 0.028, 0.018, M.maoExist, g);
+  sarrafoEntre([BX - c1, ym, c0], [BX - c0, ym, c1], 0.028, 0.018, M.maoExist, g);
+  if (comMaosFrente) {
+    const matRem = M.calcoTemp;
+    sarrafoEntre([c0, ym, BZ - c1], [c1, ym, BZ - c0], 0.028, 0.018, matRem, g);
+    sarrafoEntre([BX - c1, ym, BZ - c0], [BX - c0, ym, BZ - c1], 0.028, 0.018, matRem, g);
+  }
+  pai.add(g);
+  return g;
+}
+
+// =====================================================================
+// PASSO 1: TIRAR SÓ AS 4 MÃOS-FRANCESAS DA FRENTE (em vermelho) + SEPARAR PEÇAS
+// =====================================================================
+const gP1 = new THREE.Group();
+scene.add(gP1);
+const q1P1 = criarQuadroReal(0, +1, gP1, true);
+q1P1.position.set(0, 0, 0);
+const q2P1 = criarQuadroReal(0, +1, gP1, true);
+q2P1.position.set(0.88, 0, 0);
+for (let i = 0; i < 4; i++) {
+  caixa(0.04 + i * 0.08, 0.04 + i * 0.08 + PW_LEG, 0, PT_LEG, 1.12, 1.12 + BH, M.novo, gP1);
+}
+for (let i = 0; i < 5; i++) {
+  caixa(0.46 + i * 0.045, 0.46 + i * 0.045 + 0.028, 0, 0.018, 1.14, 1.168, M.cantoneira, gP1);
+}
+caixa(0.46, 0.52, 0, 0.010, 1.24, 1.29, M.dobradica, gP1);
+caixa(0.54, 0.60, 0, 0.010, 1.24, 1.29, M.dobradica, gP1);
+caixa(0.64, 0.72, 0, 0.014, 1.24, 1.29, M.ferrolho, gP1);
+// 4 ripas de 99 cm (porta 64,5×48 + 2 ripas-batente 50 cm + apoios)
+for (let i = 0; i < 4; i++) {
+  caixa(0.88, 1.87, 0, 0.02, 1.12 + i * 0.055, 1.145 + i * 0.055, M.portaMad, gP1);
+}
+caixa(0.88, 1.51, 0, 0.022, 1.38, 1.405, M.poleiro, gP1);
+cota([0, 0.05, -0.07], [BX, 0.05, -0.07], gP1);
+cota([-0.07, 0.05, 0], [-0.07, 0.05, BZ], gP1);
+
+// =====================================================================
+// CONSTRUTOR DE CAIXA MODULAR:
+// - 2 pés de TRÁS logo depois das mãos-francesas traseiras (~16 cm)
+// - 2 pés da FRENTE direto nas QUINAS FRONTAIS (no lugar das 4 mãos-francesas removidas!)
+// =====================================================================
+const Z_PE_TRAS = 0.165;
+const Z_PE_FRENTE_QUINA = BZ - SW - PW_LEG; // encostado direto na barra frontal!
+
+function montarEsqueletoCaixa({ pesEsq = false, pesDir = false, calcoFerrolho = false, cantoneira5 = false, poleiro = false }) {
+  const g = new THREE.Group();
+  criarQuadroReal(0, +1, g, false);
+  criarQuadroReal(BH - ST, -1, g, false);
+
+  if (pesDir) {
+    caixa(BX - SW - PT_LEG, BX - SW, 0, BH, Z_PE_TRAS, Z_PE_TRAS + PW_LEG, M.novo, g);
+    caixa(BX - SW - PT_LEG, BX - SW, 0, BH, Z_PE_FRENTE_QUINA, BZ - SW, M.novo, g);
+    for (const py of [0.011, BH - 0.011]) {
+      for (const pz of [Z_PE_TRAS + 0.015, Z_PE_TRAS + 0.038, Z_PE_FRENTE_QUINA + 0.015, Z_PE_FRENTE_QUINA + 0.038]) {
+        barra(0.004, [BX - 0.002, py, pz], [BX + 0.003, py, pz], M.parafuso, g, 6);
+      }
+    }
+  }
+  if (pesEsq) {
+    caixa(SW, SW + PT_LEG, 0, BH, Z_PE_TRAS, Z_PE_TRAS + PW_LEG, M.novo, g);
+    caixa(SW, SW + PT_LEG, 0, BH, Z_PE_FRENTE_QUINA, BZ - SW, M.novo, g);
+    for (const py of [0.011, BH - 0.011]) {
+      for (const pz of [Z_PE_TRAS + 0.015, Z_PE_TRAS + 0.038, Z_PE_FRENTE_QUINA + 0.015, Z_PE_FRENTE_QUINA + 0.038]) {
+        barra(0.004, [-0.003, py, pz], [0.002, py, pz], M.parafuso, g, 6);
+      }
+    }
+  }
+  if (cantoneira5) {
+    criarCantoneiraL(g, BX - SW - PT_LEG, BH - ST, BZ - SW - 0.018, -1, -1);
+  }
+  if (calcoFerrolho) {
+    // 1 ripa inteira de 50 cm na frente esquerda (x = 0 -> 0,026, y = 0 -> 0,50, z = BZ -> BZ + RT):
+    // Parafusada em cima e embaixo nos 2 quadros azuis (não flutua!), fecha 100% a quina esquerda e nivela a chapinha do ferrolho 2"!
+    caixa(0, 0.026, 0, BH, BZ, BZ + RT, M.batente, g);
+    // Ripa-batente DIREITA (espelho da esquerda): é nela que as abas das 2 dobradiças são parafusadas
+    caixa(BX - 0.026, BX, 0, BH, BZ, BZ + RT, M.batente, g);
+    // 2 calços de sobra (4 × 10 cm) entre a ripa direita e o pé da frente, atrás de cada dobradiça: a ripa fica presa no pé e não só nas pontas
+    for (const cy of [0.10, BH - 0.10]) caixa(BX - 0.056, BX, cy - 0.05, cy + 0.05, BZ - SW, BZ, M.novoClaro, g);
+  }
+  if (poleiro) {
+    const pzPol = 0.30;
+    caixa(SW, SW + 0.025, 0, POL_Y - 0.010, pzPol - 0.022, pzPol + 0.022, M.poleiroSup, g);
+    caixa(BX - SW - 0.025, BX - SW, 0, POL_Y - 0.010, pzPol - 0.022, pzPol + 0.022, M.poleiroSup, g);
+    barra(0.014, [SW, POL_Y, pzPol], [BX - SW, POL_Y, pzPol], M.poleiro, g, 12);
+  }
+  return g;
+}
+
+// --- PASSO 2: Os 2 quadros EM PÉ DE LADO no chão (afastados 50 cm, mãos-francesas frente a frente!) ---
+const gP2 = new THREE.Group();
+scene.add(gP2);
+{
+  const sub = montarEsqueletoCaixa({ pesEsq: false, pesDir: false });
+  // Rotaciona 90° em Z para apoiar o lado esquerdo (x = 0) no chão!
+  // Local x (0 -> 0.70) vira altura Y (0 -> 0.70); local y (0 -> 0.50) vira eixo X (-0.50 -> 0 -> transladado p/ 0.10 -> 0.60)
+  sub.rotation.z = Math.PI / 2;
+  sub.position.set(0.60, 0, 0);
+  gP2.add(sub);
+  // Cota de 50 cm no chão entre as faces externas dos dois quadros!
+  cota([0.10, 0.02, 1.08], [0.60, 0.02, 1.08], gP2);
+  // 2 pés de 50 cm esperando ao lado no chão
+  caixa(0.78, 1.28, 0, PT_LEG, 0.25, 0.25 + PW_LEG, M.novo, gP2);
+  caixa(0.78, 1.28, 0, PT_LEG, 0.36, 0.36 + PW_LEG, M.novo, gP2);
+}
+
+// --- PASSO 3: Parafusar os 2 primeiros pés (traseiro depois da mão-francesa; dianteiro direto na quina!) ---
+const gP3 = new THREE.Group();
+scene.add(gP3);
+{
+  const sub = montarEsqueletoCaixa({ pesEsq: false, pesDir: true, cantoneira5: true });
+  sub.rotation.z = Math.PI / 2;
+  sub.position.set(0.60, 0, 0);
+  gP3.add(sub);
+  caixa(0.78, 1.28, 0, PT_LEG, 0.30, 0.30 + PW_LEG, M.novo, gP3);
+  caixa(0.78, 1.28, 0, PT_LEG, 0.41, 0.41 + PW_LEG, M.novo, gP3);
+}
+
+// --- PASSO 4: Virar o conjunto e prender os outros 2 pés + 2 ripas-batente (esq. = ferrolho, dir. = dobradiças)! ---
+const gP4 = new THREE.Group();
+scene.add(gP4);
+{
+  const sub = montarEsqueletoCaixa({ pesEsq: true, pesDir: true, cantoneira5: true, calcoFerrolho: true });
+  sub.rotation.z = -Math.PI / 2;
+  sub.position.set(0.10, BX, 0);
+  gP4.add(sub);
+}
+
+// --- PASSO 6: PLANO DE CORTE DA TELA (2,55 m de rolo de 1,00 m) ---
+const gP6Corte = new THREE.Group();
+scene.add(gP6Corte);
+planoTela(1.80, 0.50, '#f59e0b', gP6Corte, 0.90, 0.015, 0.25, -Math.PI / 2, 0, 6);
+caixa(0, 1.80, 0.002, 0.012, 0, 0.50, new THREE.MeshStandardMaterial({ color: 0xfef3c7, transparent: true, opacity: 0.45 }), gP6Corte);
+planoTela(1.05, 0.50, '#fb923c', gP6Corte, 0.525, 0.015, 0.82, -Math.PI / 2, 0, 6);
+caixa(0, 1.05, 0.002, 0.012, 0.57, 1.07, new THREE.MeshStandardMaterial({ color: 0xffedd5, transparent: true, opacity: 0.45 }), gP6Corte);
+planoTela(0.645, 0.48, '#10b981', gP6Corte, 1.44, 0.018, 0.82, -Math.PI / 2, 0, 6);
+caixa(1.105, 1.775, 0.002, 0.012, 0.58, 1.06, new THREE.MeshStandardMaterial({ color: 0xd1fae5, transparent: true, opacity: 0.55 }), gP6Corte);
+planoTela(1.00, 0.75, '#3b82f6', gP6Corte, 2.40, 0.015, 0.52, -Math.PI / 2, 0, 6);
+caixa(1.90, 2.90, 0.002, 0.012, 0.145, 0.895, new THREE.MeshStandardMaterial({ color: 0xdbeafe, transparent: true, opacity: 0.45 }), gP6Corte);
+cota([0, 0.02, 0.535], [1.80, 0.02, 0.535], gP6Corte);
+cota([1.09, 0.02, 0.57], [1.09, 0.02, 1.07], gP6Corte);
+cota([1.85, 0.02, 0.00], [1.85, 0.02, 1.07], gP6Corte);
+
+// --- PASSO 8: FOLHA DA PORTA NO CHÃO (64,5 × 48 cm, 4 cantoneiras L + dobradiças + ferrolho) ---
+const gP8Porta = new THREE.Group();
+scene.add(gP8Porta);
+
+function construirFolhaPorta(pai, comTela = true, comFerragens = true) {
+  const g = new THREE.Group();
+  caixa(0, PW, 0, RW, 0, RT, M.portaMad, g);
+  caixa(0, PW, PH - RW, PH, 0, RT, M.portaMad, g);
+  caixa(0, RW, RW, PH - RW, 0, RT, M.portaMad, g);
+  caixa(PW - RW, PW, RW, PH - RW, 0, RT, M.portaMad, g);
+  // 4 cantoneiras L douradas nos cantos internos
+  const cz = 0.002;
+  criarCantoneiraL(g, RW, RW, cz, +1, +1);
+  criarCantoneiraL(g, PW - RW, RW, cz, -1, +1);
+  criarCantoneiraL(g, RW, PH - RW, cz, +1, -1);
+  criarCantoneiraL(g, PW - RW, PH - RW, cz, -1, -1);
+
+  if (comTela) {
+    planoTela(PW - 0.01, PH - 0.01, '#10b981', g, PW / 2, PH / 2, RT + 0.003, 0, 0, 8);
+    for (let x = 0.07; x <= PW - 0.06; x += 0.10) {
+      caixa(x - 0.005, x + 0.005, 0.008, 0.016, RT + 0.002, RT + 0.007, M.grampo, g);
+      caixa(x - 0.005, x + 0.005, PH - 0.016, PH - 0.008, RT + 0.002, RT + 0.007, M.grampo, g);
+    }
+    for (let y = 0.08; y <= PH - 0.07; y += 0.09) {
+      caixa(0.008, 0.016, y - 0.005, y + 0.005, RT + 0.002, RT + 0.007, M.grampo, g);
+      caixa(PW - 0.016, PW - 0.008, y - 0.005, y + 0.005, RT + 0.002, RT + 0.007, M.grampo, g);
+    }
+  }
+  let pinoFerrolho = null;
+  if (comFerragens) {
+    for (const dy of [0.09, PH - 0.10]) {
+      caixa(PW - 0.032, PW + 0.005, dy - 0.020, dy + 0.020, RT + 0.002, RT + 0.007, M.dobradica, g);
+      barra(0.005, [PW + 0.006, dy - 0.022, RT + 0.006], [PW + 0.006, dy + 0.022, RT + 0.006], M.dobradica, g, 8);
+    }
+    const fy = PH / 2;
+    caixa(0.004, 0.056, fy - 0.020, fy + 0.020, RT + 0.002, RT + 0.007, M.ferrolho, g);
+    pinoFerrolho = new THREE.Group();
+    pinoFerrolho.position.set(0.022, fy, RT + 0.011);
+    barra(0.0045, [-0.038, 0, 0], [0.030, 0, 0], M.ferrolho, pinoFerrolho, 8);
+    barra(0.0045, [0.026, 0, 0], [0.026, -0.020, 0.008], M.ferrolho, pinoFerrolho, 8);
+    g.add(pinoFerrolho);
+  }
+  pai.add(g);
+  return { group: g, pinoFerrolho };
+}
+// Deitada plana no chão no Passo 8 (como você realmente monta e grampeia na vida real!)
+const folhaP8Obj = construirFolhaPorta(gP8Porta, true, true);
+folhaP8Obj.group.rotation.x = -Math.PI / 2;
+folhaP8Obj.group.position.set(0.19, 0.022, 0.68);
+cota([0.19, 0.03, 0.20], [0.19 + PW, 0.03, 0.20], gP8Porta);
+cota([0.13, 0.03, 0.25], [0.13, 0.03, 0.25 + PH], gP8Porta);
+
+// =====================================================================
+// CAIXA PRINCIPAL MONTADA (usada nos Passos 5, 7, 9, 10, 11 e 12!)
+// =====================================================================
+const gCaixa = new THREE.Group();
+scene.add(gCaixa);
+
+const gCxEstrutura = montarEsqueletoCaixa({ pesEsq: true, pesDir: true, cantoneira5: true, calcoFerrolho: true, poleiro: true });
+const gCxTela = new THREE.Group();
+const gCxPortaPivot = new THREE.Group();
+const gCxFerragensFixas = new THREE.Group();
+const gCxCalcosTemp = new THREE.Group();
+const gCxSaia = new THREE.Group();
+const gCxInterior = new THREE.Group();
+const gCxPintinhas = new THREE.Group();
+gCaixa.add(gCxEstrutura, gCxTela, gCxPortaPivot, gCxFerragensFixas, gCxCalcosTemp, gCxSaia, gCxInterior, gCxPintinhas);
+
+// Telas (3 laterais + teto)
+planoTela(BX, BH, '#f59e0b', gCxTela, BX / 2, BH / 2, -0.003, 0, 0, 7);
+planoTela(BZ, BH, '#f59e0b', gCxTela, -0.003, BH / 2, BZ / 2, 0, Math.PI / 2, 7);
+planoTela(BZ, BH, '#f59e0b', gCxTela, BX + 0.003, BH / 2, BZ / 2, 0, Math.PI / 2, 7);
+planoTela(BX, BZ, '#3b82f6', gCxTela, BX / 2, BH + 0.003, BZ / 2, -Math.PI / 2, 0, 7);
+
+for (let z = 0.08; z <= BZ - 0.08; z += 0.11) {
+  const off = (Math.round(z * 10) % 2) * 0.006;
+  caixa(-0.008, 0.001, BH - 0.018 + off, BH - 0.010 + off, z - 0.005, z + 0.005, M.grampo, gCxTela);
+  caixa(BX - 0.001, BX + 0.008, BH - 0.018 + off, BH - 0.010 + off, z - 0.005, z + 0.005, M.grampo, gCxTela);
+  caixa(-0.008, 0.001, 0.008 + off, 0.016 + off, z - 0.005, z + 0.005, M.grampo, gCxTela);
+  caixa(BX - 0.001, BX + 0.008, 0.008 + off, 0.016 + off, z - 0.005, z + 0.005, M.grampo, gCxTela);
+}
+for (let x = 0.08; x <= BX - 0.08; x += 0.11) {
+  const off = (Math.round(x * 10) % 2) * 0.006;
+  caixa(x - 0.005, x + 0.005, BH + 0.001, BH + 0.008, 0.010 + off, 0.018 + off, M.grampo, gCxTela);
+  caixa(x - 0.005, x + 0.005, BH + 0.001, BH + 0.008, BZ - 0.018 + off, BZ - 0.010 + off, M.grampo, gCxTela);
+}
+
+// Porta entre as 2 ripas-batente, pivotada na ripa direita (x = 0,674). Cobre x = 0,029 -> 0,674 e y = 0,01 -> 0,49; sobrepõe só a barra de cima e a de baixo
+gCxPortaPivot.position.set(BX - 0.026, 0.01, BZ + RT + 0.004); // pino da dobradiça na face de fora
+const folhaNaCaixaObj = construirFolhaPorta(gCxPortaPivot, true, true);
+folhaNaCaixaObj.group.position.set(-PW, 0, -(RT + 0.002));
+
+// Abas fixas das 2 dobradiças 1.1/2" na lateral/quina direita + chapinha do ferrolho 2" sobre a ripa-batente esquerda (no mesmo plano z = BZ + RT!)
+for (const dy of [0.01 + 0.09, 0.01 + PH - 0.10]) {
+  caixa(BX - 0.024, BX - 0.002, dy - 0.020, dy + 0.020, BZ + RT, BZ + RT + 0.004, M.dobradica, gCxFerragensFixas);
+}
+const FY_CAIXA = 0.01 + PH / 2;
+caixa(0.002, 0.026, FY_CAIXA - 0.020, FY_CAIXA + 0.020, BZ + RT + 0.001, BZ + RT + 0.006, M.ferrolho, gCxFerragensFixas);
+caixa(0.010, 0.022, FY_CAIXA - 0.007, FY_CAIXA + 0.007, BZ + RT + 0.006, BZ + RT + 0.016, M.ferrolho, gCxFerragensFixas);
+
+// 2 calços temporários de papelão (~1 cm) no CHÃO sob a porta no Passo 9 (seguram a porta a 1 cm do piso p/ parafusar sozinho!)
+caixa(0.14, 0.22, 0, 0.010, BZ + 0.002, BZ + 0.032, M.calcoTemp, gCxCalcosTemp);
+caixa(0.50, 0.58, 0, 0.010, BZ + 0.002, BZ + 0.032, M.calcoTemp, gCxCalcosTemp);
+
+// Saia externa (22 cm) grampeada POR FORA dos 3 lados (10x mais fácil!) + soleira de 10 cm na frente
+const H_SAIA = 0.22;
+caixa(-0.006, BX + 0.006, 0.002, H_SAIA, -0.009, -0.004, M.saia, gCxSaia); // fundo externo
+caixa(-0.009, -0.004, 0.002, H_SAIA, -0.004, BZ, M.saia, gCxSaia); // esquerda externa
+caixa(BX + 0.004, BX + 0.009, 0.002, H_SAIA, -0.004, BZ, M.saia, gCxSaia); // direita externa
+caixa(SW + 0.004, BX - SW - 0.004, ST, 0.105, BZ - SW, BZ - SW + 0.014, M.novoClaro, gCxSaia); // soleira: em pé sobre a barra da frente, NA FRENTE dos pés (entre eles só há 58,8 cm)
+
+// Interior (maravalha + água + ração)
+caixa(SW, BX - SW, 0.003, 0.062, SW, BZ - RT - 0.036, M.maravalha, gCxInterior);
+caixa(0.20, 0.48, 0.062, 0.125, 0.68, 0.82, M.tijolo, gCxInterior);
+const comB = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.064, 0.024, 16), new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.45 }));
+comB.position.set(0.27, 0.137, 0.75);
+const comC = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.042, 0.115, 16), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.40 }));
+comC.position.set(0.27, 0.202, 0.75);
+const bebB = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.060, 0.024, 16), new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.40 }));
+bebB.position.set(0.41, 0.137, 0.75);
+const bebC = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.040, 0.115, 16), new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.30 }));
+bebC.position.set(0.41, 0.202, 0.75);
+gCxInterior.add(comB, comC, bebB, bebC);
+
+// 5 pintinhas (3 no poleiro em z = 0,30 m + 2 na maravalha)
+[
+  [0.18, POL_Y + 0.012, 0.30, 0xfef08a, 1.5],
+  [0.35, POL_Y + 0.012, 0.30, 0xfde047, 1.6],
+  [0.52, POL_Y + 0.012, 0.30, 0xd97706, 1.4],
+  [0.24, 0.062, 0.54, 0xfef9c3, 0.4],
+  [0.48, 0.062, 0.56, 0xb45309, 2.3],
+].forEach(([px, py, pz, cor, rot]) => {
+  const p = new THREE.Group();
+  const matP = new THREE.MeshStandardMaterial({ color: cor, roughness: 0.82 });
+  const corpo = new THREE.Mesh(new THREE.SphereGeometry(0.046, 12, 10), matP);
+  corpo.scale.set(1.22, 0.92, 0.95);
+  corpo.position.y = 0.046;
+  const cab = new THREE.Mesh(new THREE.SphereGeometry(0.029, 10, 8), matP);
+  cab.position.set(0.046, 0.084, 0);
+  const bico = new THREE.Mesh(new THREE.ConeGeometry(0.008, 0.020, 6), M.novo);
+  bico.rotation.z = -Math.PI / 2;
+  bico.position.set(0.074, 0.082, 0);
+  p.add(corpo, cab, bico);
+  p.position.set(px, py, pz);
+  p.rotation.y = rot;
+  gCxPintinhas.add(p);
+});
+
+// =====================================================================
+// CONTEXTO DO CANIL 1 (Passos 11 e 12)
+// =====================================================================
+caixa(-0.8, 3.6, -0.02, 0, -0.8, 2.8, M.piso, G.canil);
+caixa(-0.18, 0, 0, 1.60, -0.18, 2.6, M.muro, G.canil);
+caixa(-0.20, 0.02, 1.60, 1.64, -0.18, 2.6, M.contextoEscuro, G.canil);
+caixa(-0.18, 3.2, 0, 2.05, -0.18, 0, M.muro, G.canil);
+caixa(0, X_EXT, 0, Y_PATAMAR, 0, Z_PATAMAR, M.cal, G.canil);
+caixa(0, X_EXT, Y_PATAMAR, Y_PISO, 0, Z_CANIL, M.cal, G.canil);
+caixa(C1[1], C2[0], Y_PISO, Y_TETO_CANIL, 0, Z_CANIL, M.muro, G.canil);
+caixa(C2[1], X_EXT, Y_PISO, Y_TETO_CANIL, 0, Z_CANIL, M.muro, G.canil);
+caixa(C2[0], X_EXT, Y_TETO_CANIL - 0.10, Y_TETO_CANIL, Z_CANIL - 0.10, Z_CANIL, M.muro, G.canil);
+const matVigaC1 = M.ficaCanil.clone();
+caixa(0, C1[1], Y_TETO_CANIL - 0.10, Y_VIGA_FRENTE, Z_CANIL - 0.08, Z_CANIL, matVigaC1, G.canil);
+
+const gh = Y_TETO_CANIL - 0.10 - Y_PISO;
+const gGradeFixa = new THREE.Group();
+gGradeFixa.position.set(PORTA_CANIL_W, Y_PISO, Z_CANIL + 0.045);
+const fixW = C1[1] - PORTA_CANIL_W;
+for (const y of [0, gh / 2, gh - 0.02]) caixa(0, fixW, y, y + 0.02, -0.01, 0.01, M.ferroFixo, gGradeFixa);
+caixa(0, 0.022, 0, gh, -0.012, 0.012, M.ferroFixo, gGradeFixa);
+caixa(fixW - 0.02, fixW, 0, gh, -0.01, 0.01, M.ferroFixo, gGradeFixa);
+for (let x = 0.11; x < fixW - 0.05; x += 0.11) barra(0.006, [x, 0, 0], [x, gh, 0], M.ferroFixo, gGradeFixa, 6);
+G.canil.add(gGradeFixa);
+
+const gGradePivot = new THREE.Group();
+gGradePivot.position.set(0, Y_PISO, Z_CANIL + 0.045);
+for (const y of [0, gh / 2, gh - 0.02]) caixa(0, PORTA_CANIL_W, y, y + 0.02, -0.01, 0.01, M.ferro, gGradePivot);
+caixa(0, 0.02, 0, gh, -0.01, 0.01, M.ferro, gGradePivot);
+caixa(PORTA_CANIL_W - 0.02, PORTA_CANIL_W, 0, gh, -0.01, 0.01, M.ferro, gGradePivot);
+for (let x = 0.11; x < PORTA_CANIL_W - 0.05; x += 0.11) barra(0.006, [x, 0, 0], [x, gh, 0], M.ferro, gGradePivot, 6);
+caixa(PORTA_CANIL_W - 0.04, PORTA_CANIL_W + 0.04, gh / 2 - 0.02, gh / 2 + 0.03, 0.01, 0.035, M.novo, gGradePivot);
+G.canil.add(gGradePivot);
+
+const gCota74 = new THREE.Group();
+cota([0, Y_PISO + gh + 0.04, Z_CANIL + 0.04], [PORTA_CANIL_W, Y_PISO + gh + 0.04, Z_CANIL + 0.04], gCota74);
+G.canil.add(gCota74);
+
+const dzT = 1.15, dyT = Y_TV_FUNDO - Y_TV_FRENTE, compT = Math.hypot(dzT, dyT);
+const geoT = new THREE.PlaneGeometry(X_EXT + 0.06, compT, 48, 1);
+const posT = geoT.attributes.position;
+for (let i = 0; i < posT.count; i++) posT.setZ(i, Math.sin(posT.getX(i) * 35) * 0.025);
+geoT.computeVertexNormals();
+const telhaCanil = new THREE.Mesh(geoT, new THREE.MeshStandardMaterial({ color: 0x93c5fd, roughness: 0.85, side: THREE.DoubleSide, transparent: true, opacity: 0.20 }));
+telhaCanil.rotation.x = -Math.PI / 2 + Math.atan2(dyT, dzT);
+telhaCanil.position.set(X_EXT / 2, (Y_TV_FUNDO + Y_TV_FRENTE) / 2, dzT / 2);
+G.canil.add(telhaCanil);
+
+const luzNoite = new THREE.PointLight(0xfbbf24, 1.45, 2.6);
+luzNoite.position.set(CAIXA_IN_X + 0.35, CAIXA_IN_Y + 0.72, CAIXA_IN_Z + 0.55);
+scene.add(luzNoite);
+
+// =====================================================================
+// PASSOS 1–12
+// =====================================================================
+const gRotulosPasso = new THREE.Group();
+G.rotulos.add(gRotulosPasso);
+function limparRotulos() {
+  while (gRotulosPasso.children.length) gRotulosPasso.remove(gRotulosPasso.children[0]);
+}
+
+const PASSOS = [
+  {
+    n: 1,
+    titulo: '1. Desparafusar SÓ as 4 mãos-francesas da FRENTE (em vermelho)',
+    cam: [0.95, 1.85, 2.52], target: [0.85, 0.05, 0.65],
+    portaAberta: false, noite: false,
+    rotulos: () => {
+      rotulo('4 mãos-francesas de TRÁS ficam!', 0.35, 0.12, 0.12, 'fica', gRotulosPasso);
+      rotulo('Desparafusar as 4 da FRENTE (libera as quinas!)', 0.42, 0.14, 0.88, 'aviso', gRotulosPasso);
+      rotulo('4 tábuas/pés de 50 cm', 0.18, 0.10, 1.38, 'novo', gRotulosPasso);
+      rotulo('5 cantoneiras + 2 dobradiças + ferrolho 2"', 0.60, 0.12, 1.26, 'med', gRotulosPasso);
+      rotulo('4 ripas 99 cm (porta 64,5×48 + 2 ripas-batente 50 cm + apoios)', 1.42, 0.10, 1.16, 'porta', gRotulosPasso);
+      rotulo('Poleiro 63 cm (madeira NÃO tratada)', 1.24, 0.10, 1.42, 'poleiro', gRotulosPasso);
+    }
+  },
+  {
+    n: 2,
+    titulo: '2. Apoiar os 2 quadros EM PÉ DE LADO no chão (afastados 50 cm)',
+    cam: [1.32, 1.08, 2.18], target: [0.45, 0.32, 0.50],
+    portaAberta: false, noite: false,
+    rotulos: () => {
+      rotulo('Faces LISAS viradas p/ FORA (chão e teto)', 0.04, 0.52, 0.35, 'fica', gRotulosPasso);
+      rotulo('Quinas da FRENTE agora 100% livres!', 0.35, 0.68, 0.90, 'porta', gRotulosPasso);
+      rotulo('Distância externa = 50 cm (ninguém segura no ar!)', 0.35, 0.08, 1.10, 'med', gRotulosPasso);
+      rotulo('2 primeiros pés de 50 cm prontos p/ cima', 1.04, 0.08, 0.36, 'novo', gRotulosPasso);
+    }
+  },
+  {
+    n: 3,
+    titulo: '3. Parafusar os 2 pés de cima (frente na quina · trás após mão-francesa)',
+    cam: [1.18, 1.16, 1.98], target: [0.42, 0.42, 0.54],
+    portaAberta: false, noite: false,
+    rotulos: () => {
+      rotulo('Pé traseiro: logo DEPOIS da mão-francesa de trás', 0.35, 0.72, 0.20, 'novo', gRotulosPasso);
+      rotulo('Pé dianteiro: DIRETO NA QUINA da frente!', 0.35, 0.72, 0.90, 'porta', gRotulosPasso);
+      rotulo('5ª cantoneira L reforça o pé direito (atrás da ripa das dobradiças)', 0.52, 0.55, 0.94, 'med', gRotulosPasso);
+      rotulo('Gravidade segura tudo apoiado no chão!', 1.02, 0.10, 0.42, 'fica', gRotulosPasso);
+    }
+  },
+  {
+    n: 4,
+    titulo: '4. Virar o conjunto, prender outros 2 pés + 2 ripas-batente de 50 cm nas quinas da frente',
+    cam: [1.22, 1.18, 2.08], target: [0.35, 0.40, 0.58],
+    portaAberta: false, noite: false,
+    rotulos: () => {
+      rotulo('Pé traseiro depois da mão-francesa · Pé dianteiro na quina!', 0.35, 0.73, 0.35, 'novo', gRotulosPasso);
+      rotulo('2 ripas de 50 cm nas quinas da frente: esq. = ferrolho, dir. = dobradiças', 0.35, 0.66, 1.03, 'porta', gRotulosPasso);
+      rotulo('Lado já parafusado descansa firme no chão', 0.35, 0.08, 0.75, 'fica', gRotulosPasso);
+    }
+  },
+  {
+    n: 5,
+    titulo: '5. Desvirar a caixa + prender o poleiro AGORA (antes da tela!)',
+    cam: [1.34, 0.98, 2.02], target: [0.35, 0.25, 0.48],
+    portaAberta: false, noite: false,
+    rotulos: () => {
+      rotulo('Poleiro 63 cm a 15 cm alt. (z = 30 cm, tudo aberto!)', 0.35, 0.28, 0.30, 'poleiro', gRotulosPasso);
+      rotulo('2 pés largos nas quinas da frente travam o esquadro!', 0.35, 0.54, 0.98, 'porta', gRotulosPasso);
+      rotulo('Ripas de 50 cm presas nos 2 quadros (firme!)', -0.04, 0.28, 1.02, 'med', gRotulosPasso);
+    }
+  },
+  {
+    n: 6,
+    titulo: '6. Cortar a tela: 2,55 m de rolo de 1,00 m (zero desperdício)',
+    cam: [1.45, 2.48, 2.38], target: [1.45, 0.02, 0.56],
+    portaAberta: false, noite: false,
+    rotulos: () => {
+      rotulo('Faixa A: 1,80 × 0,50 m (esq. 1,00 + fundo 0,70)', 0.90, 0.08, 0.25, 'novo', gRotulosPasso);
+      rotulo('Faixa B: 1,05 × 0,50 m (lateral dir. 1,00)', 0.52, 0.08, 0.84, 'novo', gRotulosPasso);
+      rotulo('Porta: 64,5 × 48 cm (sobra da Faixa B!)', 1.44, 0.12, 0.84, 'porta', gRotulosPasso);
+      rotulo('Teto: 1,00 × 0,75 m', 2.40, 0.08, 0.52, 'fica', gRotulosPasso);
+    }
+  },
+  {
+    n: 7,
+    titulo: '7. Grampear tela TOMBANDO a caixa (martelo sempre p/ baixo!)',
+    cam: [1.38, 1.18, 2.08], target: [0.35, 0.34, 0.50],
+    portaAberta: false, noite: false,
+    rotulos: () => {
+      rotulo('Tombe de lado p/ martelar de cima p/ baixo (não corre!)', 0.35, 0.75, 0.42, 'novo', gRotulosPasso);
+      rotulo('Na frente, a tela fecha cravada nas 2 ripas-batente!', 0.48, 0.56, 0.96, 'porta', gRotulosPasso);
+      rotulo('Frente aberta p/ porta · Chão SEM tela', 0.10, 0.26, 1.02, 'med', gRotulosPasso);
+    }
+  },
+  {
+    n: 8,
+    titulo: '8. Montar a porta (64,5×48 cm) deitada no chão',
+    cam: [0.52, 1.18, 1.28], target: [0.52, 0.02, 0.46],
+    portaAberta: false, noite: false,
+    rotulos: () => {
+      rotulo('2 horizontais: 64,5 cm · 2 verticais: 43 cm (quadro 64,5×48)', 0.52, 0.08, 0.16, 'porta', gRotulosPasso);
+      rotulo('4 cantoneiras L nos cantos internos (zero corte 45°!)', 0.68, 0.10, 0.34, 'novo', gRotulosPasso);
+      rotulo('2 dobradiças de canto 1.1/2" (dir.) + ferrolho 2" (esq.)', 0.54, 0.10, 0.66, 'fica', gRotulosPasso);
+    }
+  },
+  {
+    n: 9,
+    titulo: '9. Instalar a porta entre as 2 ripas-batente (sem fresta)',
+    cam: [0.42, 0.58, 2.08], target: [0.35, 0.25, 0.98],
+    portaAberta: false, noite: false,
+    rotulos: () => {
+      rotulo('Sobrepõe cima e baixo; nas laterais fecha rente nas ripas', 0.35, 0.54, 1.04, 'porta', gRotulosPasso);
+      rotulo('2 papelões (~1 cm) no chão seguram a porta p/ parafusar!', 0.35, 0.04, 1.06, 'aviso', gRotulosPasso);
+      rotulo('Abas das dobradiças parafusadas na ripa direita', 0.78, 0.38, 1.02, 'fica', gRotulosPasso);
+      rotulo('Ferrolho 2" trava reto na ripa-batente esquerda', -0.06, 0.28, 1.04, 'novo', gRotulosPasso);
+    }
+  },
+  {
+    n: 10,
+    titulo: '10. Saia externa (22 cm) POR FORA + soleira 10 cm sobre a barra da frente',
+    cam: [0.84, 1.02, 2.66], target: [0.40, 0.22, 0.62],
+    portaAberta: true, noite: false,
+    rotulos: () => {
+      rotulo('Saia 22 cm presa POR FORA (muito mais fácil!)', -0.08, 0.18, 0.76, 'novo', gRotulosPasso);
+      rotulo('Soleira 10 cm sobre a barra da frente segura a maravalha', 0.35, 0.11, 0.96, 'med', gRotulosPasso);
+      rotulo('Porta abre 180° só fora do canil (dentro, a grade limita)', 0.92, 0.32, 1.25, 'porta', gRotulosPasso);
+    }
+  },
+  {
+    n: 11,
+    titulo: '11. Passar pela porta do Canil 1 (74 cm) + maravalha, água e ração',
+    cam: [0.88, 1.24, 2.68], target: [0.48, 0.42, 0.62],
+    portaAberta: true, noite: false,
+    rotulos: () => {
+      rotulo('Porta do canil: 74 cm (caixa 70 cm entra de comprido!)', 0.37, 0.96, 1.06, 'med', gRotulosPasso);
+      rotulo('Poleiro no fundo (longe da água/ração)', 0.37, 0.36, 0.25, 'poleiro', gRotulosPasso);
+      rotulo('Maravalha 5–8 cm + comedouro/bebedouro na frente', 0.37, 0.34, 0.74, 'novo', gRotulosPasso);
+      rotulo('58 cm livres à dir. no Canil 1', 1.04, 0.44, 0.55, 'fica', gRotulosPasso);
+    }
+  },
+  {
+    n: 12,
+    titulo: '12. Pronto, à noite: porta entre as ripas (sem fresta) + dupla trava',
+    cam: [1.38, 1.14, 2.28], target: [0.45, 0.40, 0.58],
+    portaAberta: false, noite: true,
+    rotulos: () => {
+      rotulo('3 pintinhas no poleiro + 2 na maravalha', 0.36, 0.58, 0.26, 'poleiro', gRotulosPasso);
+      rotulo('Porta + ferrolho 2" = sem fresta', 0.18, 0.66, 1.04, 'porta', gRotulosPasso);
+      rotulo('Grade 74 cm no ferrolho (dupla proteção)', 0.78, 0.68, 1.08, 'novo', gRotulosPasso);
+    }
+  }
+];
+
+let passoAtual = 1;
+const cPortaAberta = document.getElementById('cPortaAberta');
+const cRotulos = document.getElementById('cRotulos');
+
+function aplicarEstadoPorta(aberta) {
+  gCxPortaPivot.rotation.y = aberta ? 1.85 : 0;
+  if (folhaNaCaixaObj.pinoFerrolho) {
+    folhaNaCaixaObj.pinoFerrolho.position.x = aberta ? 0.042 : 0.012;
+  }
+}
+
+function setPasso(n, moverCam = true) {
+  passoAtual = Math.max(1, Math.min(TOTAL_PASSOS, Number(n) || 1));
+  const p = PASSOS[passoAtual - 1];
+
+  const emCanil = passoAtual >= 11;
+  G.bancada.visible = !emCanil;
+  G.canil.visible = emCanil;
+  gCota74.visible = passoAtual === 11;
+
+  gP1.visible = passoAtual === 1;
+  gP2.visible = passoAtual === 2;
+  gP3.visible = passoAtual === 3;
+  gP4.visible = passoAtual === 4;
+  gP6Corte.visible = passoAtual === 6;
+  gP8Porta.visible = passoAtual === 8;
+
+  const mostrarCaixa = passoAtual === 5 || passoAtual === 7 || passoAtual >= 9;
+  gCaixa.visible = mostrarCaixa;
+
+  // No Passo 7, mostra a caixa TOMBADA DE LADO (para martelar os grampos de cima para baixo!)
+  if (passoAtual === 7) {
+    gCaixa.rotation.set(0, 0, Math.PI / 2);
+    gCaixa.position.set(0.60, 0, 0);
+  } else if (emCanil) {
+    gCaixa.rotation.set(0, 0, 0);
+    gCaixa.position.set(CAIXA_IN_X, CAIXA_IN_Y, CAIXA_IN_Z);
+  } else {
+    gCaixa.rotation.set(0, 0, 0);
+    gCaixa.position.set(0, 0, 0);
+  }
+
+  gCxEstrutura.visible = mostrarCaixa;
+  gCxTela.visible = passoAtual === 7 || passoAtual >= 9;
+  gCxPortaPivot.visible = passoAtual >= 9;
+  gCxFerragensFixas.visible = passoAtual >= 9;
+  gCxCalcosTemp.visible = passoAtual === 9;
+  gCxSaia.visible = passoAtual >= 10;
+  gCxInterior.visible = passoAtual >= 11;
+  gCxPintinhas.visible = passoAtual === 12;
+
+  gGradePivot.rotation.y = passoAtual === 11 ? -1.45 : 0;
+  M.ferro.transparent = passoAtual === 12;
+  M.ferro.opacity = passoAtual === 12 ? 0.34 : 1.0;
+  M.ferro.needsUpdate = true;
+  M.ferroFixo.transparent = emCanil;
+  M.ferroFixo.opacity = emCanil ? 0.28 : 1.0;
+  M.ferroFixo.needsUpdate = true;
+  matVigaC1.transparent = emCanil;
+  matVigaC1.opacity = emCanil ? 0.25 : 1.0;
+  matVigaC1.needsUpdate = true;
+
+  cPortaAberta.checked = p.portaAberta;
+  aplicarEstadoPorta(p.portaAberta);
+
+  luzNoite.visible = p.noite;
+  if (p.noite) {
+    scene.background.setHex(0x0f172a);
+    hemi.intensity = 0.34;
+    sol.intensity = 0.28;
+  } else {
+    scene.background.setHex(0xdbe6f0);
+    hemi.intensity = 0.92;
+    sol.intensity = 1.85;
+  }
+
+  limparRotulos();
+  p.rotulos();
+  G.rotulos.visible = cRotulos.checked;
+
+  if (moverCam) {
+    camera.position.set(...p.cam);
+    controls.target.set(...p.target);
+    controls.update();
+  }
+
+  document.getElementById('passoKicker').textContent = `Passo ${passoAtual}/${TOTAL_PASSOS}`;
+  document.getElementById('passoTit').textContent = p.titulo.replace(/^\d+\.\s*/, '');
+  document.getElementById('stepTitleBadge').textContent = p.titulo;
+  document.getElementById('passoRange').value = String(passoAtual);
+  document.querySelectorAll('#stepsBtns button').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.passo) === passoAtual);
+  });
+}
+window.setPasso = setPasso;
+
+const stepsBtns = document.getElementById('stepsBtns');
+PASSOS.forEach(p => {
+  const b = document.createElement('button');
+  b.dataset.passo = String(p.n);
+  b.textContent = p.titulo;
+  b.addEventListener('click', () => setPasso(p.n, true));
+  stepsBtns.appendChild(b);
+});
+
+const uiEl = document.getElementById('ui');
+const uiToggle = document.getElementById('uiToggle');
+uiToggle.addEventListener('click', () => {
+  const col = uiEl.classList.toggle('collapsed');
+  uiToggle.textContent = col ? '☰' : '✕';
+  uiToggle.setAttribute('aria-expanded', String(!col));
+});
+document.getElementById('passoPrev').addEventListener('click', () => setPasso(passoAtual - 1, true));
+document.getElementById('passoNext').addEventListener('click', () => setPasso(passoAtual + 1, true));
+document.getElementById('passoRange').addEventListener('input', e => setPasso(e.target.value, true));
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); setPasso(passoAtual - 1, true); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); setPasso(passoAtual + 1, true); }
+});
+cPortaAberta.addEventListener('change', () => aplicarEstadoPorta(cPortaAberta.checked));
+cRotulos.addEventListener('change', () => { G.rotulos.visible = cRotulos.checked; });
+
+const params = new URLSearchParams(location.search);
+const isRenderMode = params.get('render') === '1';
+if (isRenderMode || params.get('ui') === '0') {
+  uiEl.style.display = 'none';
+  uiToggle.style.display = 'none';
+  document.getElementById('passoBar').style.display = 'none';
+}
+setPasso(params.get('passo') || 1, true);
+window.__ready = true;
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  css.setSize(innerWidth, innerHeight);
+});
+renderer.setAnimationLoop(() => {
+  controls.update();
+  renderer.render(scene, camera);
+  css.render(scene, camera);
+});
+</script>
+</body>
+</html>

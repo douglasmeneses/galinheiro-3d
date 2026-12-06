@@ -29,7 +29,7 @@ Medidas de 24/11: faixa de `70 cm` da parede do Canil 2 até a tampa da fossa (`
   - parede lateral externa `x 2,75–2,90` (com **+2 fiadas de tijolo = `+38 cm`** na lateral direita do Canil 2 e **+1 fiada = `+20 cm`** na frente `z = 1,00` para proteger os ninhos de chuva lateral e reduzir os vãos altos para `≤ 48 cm`, permitindo cortar a tela `1/2"` ao meio).
 - **Telhado:** `2,06 m` no fundo → `1,73 m` no beiral (`z = 1,80`), ~18,5%, com **calha no beiral (`z = 1,80`)** apoiada em **4 suportes de madeira** (`z = 1,40 → 1,80`, os 2 centrais parafusados **em pé na lateral dos braços inclinados** para não colidir por baixo da viga e nunca pendurada na ponta da telha!) e descida à direita (`x ≈ 3,66`).
   - Viga do fundo: `z = 0,05`, topo a `2,05 m`, de `x = 0,02` a `3,55` (**`2,81 m + emenda de 72 cm` apoiada em cima do pontalete/braço direito em `x = 2,825`**), apoiada em 3 pontaletes (`44 cm` no muro esquerdo, `79 cm` na parede C1, `41 cm` na parede C2 sobre as 2 fiadas extras) e no poste de `194 cm` (seu Caibro A, travado por mão-francesa curta de `35 cm`) em `(3,50; 0,05)` sobre o contrapiso da faixa.
-  - Viga da frente: `z = 1,40`, topo a `1,80 m`, de `x = 0,02` a `3,54` (**`2,81 m + emenda de 71 cm` apoiada em cima do braço direito em `x = 2,825`**), apoiada no calço de `44 cm` no muro esquerdo (`1,30 → 1,74 m`, abaixo da pingadeira), nos 2 braços inclinados e no poste de eucalipto `Ø 4–6 × 2,20 m` (`46 cm` enterrado, ficando `1,74 m` livres sem desperdício) em `(3,50; 1,40)`.
+  - Viga da frente: `z = 1,40`, topo a `1,80 m`, de `x = 0,02` a `3,54` (**`2,81 m + emenda de 71 cm` apoiada em cima do braço direito em `x = 2,825`**), apoiada no calço de `44 cm` no muro esquerdo (`1,30 → 1,74 m`: parafusado na face do muro até `1,55 m` e passando `~19 cm` acima dele; entalhar onde cruzar a pingadeira), nos 2 braços inclinados e no poste de eucalipto `Ø 4–6 × 2,20 m` (`46 cm` enterrado, ficando `1,74 m` livres sem desperdício) em `(3,50; 1,40)`.
   - 2 braços inclinados de `1,40 m` (`z 0,08 → 1,45`) sobre as paredes dos canis (`x ≈ 1,375` com seu Caibro B **em pé `5 cm`**, e `x ≈ 2,825` com Barrote 3 `6 cm`), apoiados no fundo sobre **tocos de `18 cm`** aparafusados aos pontaletes do fundo (`79` e `41 cm`) e na frente sobre os **2 pontaletes frontais** (`z ≈ 0,95`, de `57 cm` na esquerda e `56 cm` na direita — ou `37/36 cm` apoiados sobre a fiada extra da parede frontal).
   - 4 telhas: 3 inteiras de `1,10 × 1,80` (as suas) e a 4ª cortada com `~60 cm` de largura. Cobrem `x ≈ −0,06 → 3,65`.
 - **Trecho novo (`x 2,83 → 3,55`):**
@@ -66,15 +66,17 @@ Se alguma dessas madeiras for **tratada**, ela não vai em suporte de poleiro, n
 
 ## 4. Lista de compras otimizada
 
-### Madeireira (orçamento tabela Tapajós otimizado: R$ 320,90 p/ `2,50 m` de terra — ou R$ 301,00 p/ `2,00 m`)
+### Madeireira (revisado em 27/11: R$ 355,80)
+
+Mudou em 27/11 depois da conferência pelas fotos: a frente dos canis não tem alvenaria acima das grades (só os pilaretes e a parede do meio), então **sai a fiada extra da frente**; o pontalete frontal esquerdo fica mais alto (`~51–57 cm`) e o do fundo no muro esquerdo passa a ser parafusado na face do muro (`1,30 → 1,99 m`), porque o topo do muro é arredondado. Os dois saem de um **4º barrote** (pilaretes de tijolo economizariam ~R$ 18,50, mas exigem acertar a altura na massa; ficou a madeira, que se mede e corta). O poste da frente da faixa passa para uma barra de `3,00 m` (enterrar `≥ 60 cm` e cortar o topo na obra).
 
 | Item | Qtd | Preço unit. (tabela) | Subtotal |
 |---|---|---|---|
-| Barrote `6 × 6 cm × 3,00 m` (cotar madeira mista até ~R$ 40; se pinus, passar cupinicida + stain) | **3** | R$ 28,90 (pinus) | R$ 86,70 |
+| Barrote `6 × 6 cm × 3,00 m` (conferir na loja se tem `3,00 m` inteiros; se pinus, passar cupinicida + stain) | **4** | R$ 28,90 (pinus) | R$ 115,60 |
 | Estaca eucalipto tratado `Ø 8–10 cm × 2,20 m` (2 cantos da frente + 2º batente da porta em `z = 2,93`) | **3** | R$ 33,00 | R$ 99,00 |
-| Estaca/barra eucalipto tratado `Ø 4–6 cm × 2,20 m` (1 estaca meio frente + 1 estaca/1º batente porta em `z = 2,05` + **1 poste frente da faixa em `3,50; 1,40`** + 1 barra lateral p/ topo do patamar `1,05 m`) | **4** | R$ 13,90 | R$ 55,60 |
-| Barra eucalipto tratado `Ø 4–6 cm × 3,00 m` (topo e base da frente + topo esquerdo `2,64 m` + topo direito da terra `2,39 m`) | **4** | R$ 19,90 | R$ 79,60 |
-| **Total de tabela (Tapajós — solário ampliado `2,50 m` terra)** | — | — | **R$ 320,90** |
+| Estaca/barra eucalipto tratado `Ø 4–6 cm × 2,20 m` (1 estaca meio frente + 1 estaca/1º batente porta em `z = 2,05` + 1 barra p/ topo e base do patamar `105 + 105 cm`) | **3** | R$ 13,90 | R$ 41,70 |
+| Barra eucalipto tratado `Ø 4–6 cm × 3,00 m` (topo e base da frente + topo esquerdo `2,64 m` + topo direito da terra `2,39 m` + **poste da frente da faixa em `3,50; 1,40`**) | **5** | R$ 19,90 | R$ 99,50 |
+| **Total de tabela (Tapajós — solário ampliado `2,50 m` terra)** | — | — | **R$ 355,80** |
 
 *(Observação: a sua peça de `90 × 13,5 × 6 cm` aberta ao meio eliminou o 4º Barrote `6×6` (-R$ 28,90); as suas tábuas de `130 × 15 × 2` e `80 × 11,5 × 2` abertas ao meio eliminaram os 2 sarrafos de pinus da porta (-R$ 21,00); o seu 2º cano de `1,80 m × Ø 4,5 cm` + a 14ª ripa cortaram 1 barra `Ø 4–6 × 2,20 m` (-R$ 13,90); o poste `Ø 6–8 × 2,50 m` foi trocado por `Ø 4–6 × 2,20 m` (-R$ 9,60); e o rolo de 1 kg de arame nº 18 (-R$ 25,00) saiu da madeireira).*
 
@@ -86,9 +88,10 @@ Plano de corte do telhado (cm; medir a altura real das paredes antes de serrar o
 | **Seu Caibro B (`235 × 5 × 4`)** | `140` braço inclinado esquerdo (`x = 1,375`, **usar em pé `5 cm`**) + `79` pontalete do fundo (parede C1) | `16` |
 | **Barrote 1 (`6 × 6 × 300`)** | `281` viga do fundo (`x = 0,02 → 2,83`, termina sobre o pontalete direito) + `18` toco de apoio sob o braço esq no fundo | `1` (serra) |
 | **Barrote 2 (`6 × 6 × 300`)** | `281` viga da frente (`x = 0,02 → 2,83`, termina sobre o braço direito) + `18` toco de apoio sob o braço dir no fundo | `1` (serra) |
-| **Barrote 3 (`6 × 6 × 300`)** | `140` braço inclinado direito (`x = 2,825`) + `72` emenda da viga do fundo (`x = 2,83 → 3,55`) + `44` pontalete do fundo no muro esq + `41` pontalete do fundo na parede C2 (sobre as 2 fiadas extras) | `3` |
-| **Sua peça `90 × 13,5 × 6` (aberta ao meio = `2 × 90 × 6,5 × 6`)** | **Metade 1 (`90`):** `71` emenda da viga da frente (`x = 2,83 → 3,54`) + `18` pontalete frontal do braço dir (`z ≈ 0,95`, sobre as 2 fiadas extras). **Metade 2 (`90`):** `44` calço frontal no muro esq + `37` pontalete frontal do braço esq (`z ≈ 0,95`, sobre a 1 fiada extra) | `1` e `9` |
-| **Poste frente da faixa** | Eucalipto `Ø 4–6 × 220` (**sem serrar**: `46 cm` enterrado em `3,50; 1,40` e `1,74 m` livres até a base da viga) | `0` |
+| **Barrote 3 (`6 × 6 × 300`)** | `140` braço inclinado direito (`x = 2,825`) + `72` emenda da viga do fundo (`x = 2,83 → 3,55`) + `41` pontalete do fundo na parede C2 (sobre as 2 fiadas extras) | `47` |
+| **Sua peça `90 × 13,5 × 6` (aberta ao meio = `2 × 90 × 6,5 × 6`)** | **Metade 1 (`90`):** `71` emenda da viga da frente (`x = 2,83 → 3,54`) + `18` pontalete frontal do braço dir (`z ≈ 0,95`, sobre as 2 fiadas extras). **Metade 2 (`90`):** `44` calço frontal no muro esq | `1` e `46` |
+| **Barrote 4 (`6 × 6 × 300`)** | `69` pontalete do fundo no muro esq, parafusado na face (`1,30 → 1,99 m`, buchas abaixo de `1,55 m`) + `~57` pontalete frontal esq (sobre a parede do meio, sem fiada; medir) | `~174` (reserva p/ alturas reais) |
+| **Poste frente da faixa** | Barra `Ø 4–6 × 300`: enterrar `≥ 60 cm` em `3,50; 1,40` e cortar o topo no nível da base da viga (`~1,74 m` do chão) | `~66` |
 
 Plano de corte do solário (`2,50 m` de terra, `z = 2,00 → 4,50 m`, cm):
 
@@ -181,7 +184,7 @@ Faça a Etapa 2 (telhado) numa semana sem chuva: entre desmontar a telha velha e
 11. Cortar os pontaletes e braços conforme o plano de corte da seção 4 (conferindo a altura real das paredes nas medidas reais) e aplicar **stain** nas pontas recém-serradas.
 12. Pontaletes do fundo: `~79 cm` (seu Caibro B) no topo da parede do meio (`x ≈ 1,375`) e `~41 cm` (Barrote 3) no topo da parede da direita (`x ≈ 2,825`, já com as 2 fiadas extras), a `~2 cm` da parede do fundo, sem encostar nela. Cada um com 1 cantoneira em L e 2 buchas `10 mm`. Aparafusar na face da frente de cada pontalete o **toco de apoio de `18 cm`** (sobras dos Barrotes 1 e 2) para o braço inclinado sentar em cima.
 13. Pontalete curto do fundo (`~44 cm`, do Barrote 3) parafusado com 2 buchas `10 mm` no muro esquerdo (`1,55 → 1,99 m`), e **poste do fundo da faixa (`194 cm`, seu Caibro A)** aprumado sobre o contrapiso em `(3,50; 0,05)` com cantoneira chumbada no contrapiso (calçar a base com borrachinha/arruela para não puxar umidade).
-14. Calço frontal do muro esquerdo (`44 cm`, Metade 2 da sua peça de `90`) parafusado com 2 buchas `10 mm` abaixo da pingadeira em `z = 1,40` (`1,30 → 1,74 m`), os **2 pontaletes frontais** (`37 cm` esq da Metade 2 e `18 cm` dir da Metade 1, sobre as fiadas extras) no topo das paredes dos canis em `z ≈ 0,95` com cantoneira, e o **poste da frente da faixa (eucalipto `Ø 4–6 × 2,20 m`)**: enterrar **`46 cm`** bem socado em `(3,50; 1,40)` (topo a `1,74 m`, zero corte; cavar com cuidado a ~70 cm da fossa).
+14. Calço frontal do muro esquerdo (`44 cm`, Metade 2 da sua peça de `90`) parafusado com 2 buchas `10 mm` na face do muro em `z = 1,40` (`1,30 → 1,74 m`, as buchas abaixo de `1,55 m`; entalhar onde cruzar a pingadeira), os **2 pontaletes frontais** (`37 cm` esq da Metade 2 e `18 cm` dir da Metade 1, sobre as fiadas extras) no topo das paredes dos canis em `z ≈ 0,95` com cantoneira, e o **poste da frente da faixa (eucalipto `Ø 4–6 × 2,20 m`)**: enterrar **`46 cm`** bem socado em `(3,50; 1,40)` (topo a `1,74 m`, zero corte; cavar com cuidado a ~70 cm da fossa).
 
 **Vigas (`z = 0,05` e `z = 1,40`), emendas apoiadas e braços inclinados**
 15. Viga do fundo (`2,81 m`, Barrote 1) deitada sobre os pontaletes do fundo (`z = 0,05`), topo a `2,05 m`, terminando **no meio do pontalete da direita (`x = 2,83`)**, presa com pregos `22 × 48` (com pré-furo).

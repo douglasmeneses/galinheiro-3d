@@ -1,7 +1,10 @@
-# Retomada — Galinheiro (versão única definitiva · estado de 27/11/2026)
+# Retomada — Galinheiro (estado em 01/12/2026)
 
-Fonte da verdade: **`V2-OBRA.md`**, **`guia-montagem.html` (Passos 1–45)** e **`quintal-completo.html`**.
-Não existe mais `v1`, `v2simples` nem `v3`: há **apenas uma única versão definitiva** consolidada em todos os arquivos.
+## Frente imediata — 5 pintinhas no Canil 1 (01/12/2026)
+- **Caixa telada dentro do Canil 1 (`0,70 m` frente × `1,00 m` fundo × `0,50 m` alt., 12 passos):** spec e decisões físicas completas em **`specs/caixa-canil-1.md`**, guia ilustrado em **`guia-caixa-canil-1.html`**, 3D interativo em **`caixa-canil-1.html`** e renders em `img/caixa-canil-1/01..12.webp` (`node tools/render-caixa-canil-1.mjs`).
+  - Fechado com testes reais do Douglas: entra de comprido pelo vão de `74 cm` da grade; solta só as 4 mãos-francesas da frente (pés de `50 cm` não cabiam atrás delas) e mantém as 4 do fundo; montagem deitada de lado no chão; ripa inteira de `50 cm` na quina frontal esquerda; poleiro de madeira crua não tratada (`63 cm`, `15 cm` alt.) instalado antes da tela; **porta sobreposta por fora (`67 × 48 cm`, fresta zero)** com as ferragens compradas (`4 cantoneiras L` nos cantos + `5ª` no pé direito, `2 dobradiças Silvana 1.1/2"`, `ferrolho redondo Silvana 2"`, grampos de cerca); saia externa de `22 cm` e sem tela no piso.
+- **Opção anterior (vedar direto os vãos do Canil 1):** **`specs/canil-1-pintinhas.md`**, **`guia-canil-1.html`** e **`canil-1.html`** (preservados sem alteração).
+- **Obra completa do galinheiro/solário (abaixo): EM ESPERA.** Foco atual só a caixa das pintinhas. O `V2-OBRA.md`, o guia, o 3D, o `index` e este arquivo estão inconsistentes entre si (3 vs 4 barrotes, R$ 320,90 vs 355,80, pontalete 44 vs 69 cm, poste 2,20 vs 3,00 m) e não têm as decisões de 28–30/11 (tela só 1", porta 1,80 m, estacas 2,50 m, 2 fases); só corrigir quando a obra voltar. Estão modificados sem commit.
 
 ## Regras do Douglas
 - Resposta curta: conclusão + até ~5 linhas ou uma tabela pequena; detalhe só se ele pedir. Português com acento.
@@ -16,7 +19,7 @@ Não existe mais `v1`, `v2simples` nem `v3`: há **apenas uma única versão def
 2. **Caibro B (`235 × 5 × 4 cm`):** `140 cm` (usado **em pé: `5 cm` alt.**) = braço inclinado esquerdo (`x = 1,375`) + `79 cm` = pontalete do fundo na parede C1.
 3. **Madeira de `90 × 13,5 × 6 cm`:** aberta ao meio no comprimento (**2 peças de `90 × 6,5 × 6 cm`**):
    - **Metade 1 (`90 cm`):** `71 cm` (emenda da viga da frente `x = 2,83 → 3,54`, 1 cm de folga para a serra) + `18 cm` (pontalete frontal direito sobre as 2 fiadas extras);
-   - **Metade 2 (`90 cm`):** `44 cm` (calço frontal do muro esquerdo, `1,30 → 1,74 m`, abaixo da pingadeira) + `37 cm` (pontalete frontal esquerdo sobre 1 fiada extra).
+   - **Metade 2 (`90 cm`):** `44 cm` (calço frontal do muro esquerdo, `1,30 → 1,74 m`, parafusado na face do muro e passando `~19 cm` acima dele; entalhar onde cruzar a pingadeira) + `37 cm` (pontalete frontal esquerdo sobre 1 fiada extra).
    - *Economia:* **eliminou o 4º Barrote `6 × 6 × 3,00 m` (`-R$ 28,90`)**!
 4. **Tábuas de `130 × 15 × 2 cm` e `80 × 11,5 × 2 cm`:** abertas ao meio na largura:
    - `130 × 15 × 2` = **2 montantes verticais da porta (`2 × 130 × 7,5 × 2 cm`)**;

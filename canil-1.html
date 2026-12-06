@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canil 1 — Pintinhas (3D Passo a Passo)</title>
+<style>
+  :root{--bg:rgba(15,20,26,.85);--bd:rgba(255,255,255,.14);--tx:#f1f5f9;--mut:#94a3b8;--acc:#f59e0b}
+  html,body{margin:0;height:100%;overflow:hidden;font-family:'Inter',system-ui,-apple-system,sans-serif;background:#0f172a;color:var(--tx)}
+  #ui{position:fixed;top:68px;left:16px;z-index:10;width:270px;max-width:calc(100vw - 32px);max-height:calc(100% - 150px);box-sizing:border-box;overflow:auto;background:var(--bg);backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,.45);font-size:12px;line-height:1.45}
+  #ui.collapsed{display:none}
+  #uiToggle{position:fixed;top:16px;left:16px;z-index:20;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--bg);backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:10px;color:var(--tx);font-size:18px;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer}
+  .kicker{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--acc);margin-bottom:2px}
+  h1{font-size:15px;font-weight:700;margin:0 0 2px;letter-spacing:-.02em}
+  .sub{color:var(--mut);font-size:11px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+  h2{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);margin:12px 0 6px;font-weight:700}
+  .legenda{display:flex;flex-direction:column;gap:4px;font-size:11px;padding:8px 10px;border-radius:8px;background:rgba(15,23,42,.85);border:1px solid var(--bd);margin-bottom:10px}
+  .leg-item{display:flex;align-items:center;gap:7px}
+  .dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+  .steps-list{display:grid;grid-template-columns:1fr;gap:4px}
+  button{padding:6px 8px;border:1px solid var(--bd);border-radius:6px;background:rgba(255,255,255,.06);color:var(--tx);cursor:pointer;font-size:11.5px;font-weight:500;text-align:left;transition:all .15s}
+  button:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+  button.active{background:var(--acc);border-color:var(--acc);color:#1c1917;font-weight:700}
+  label{display:flex;gap:8px;align-items:center;margin:4px 0;cursor:pointer;color:#cbd5e1}
+  input[type=checkbox]{accent-color:var(--acc)}
+  .lbl{font-size:11px;font-weight:600;background:rgba(15,23,42,.88);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);color:#f8fafc;padding:3px 8px;border-radius:5px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .lbl.med{font-size:12px;font-weight:700;background:rgba(10,15,25,.95);color:#fff;border:1px solid rgba(250,204,21,.7);border-left:4px solid #facc15;padding:4px 9px}
+  .lbl.fica{font-size:11px;font-weight:700;background:rgba(15,23,42,.92);color:#bfdbfe;border:1px solid rgba(59,130,246,.7);border-left:4px solid #3b82f6;padding:3px 8px}
+  .lbl.novo{font-size:11.5px;font-weight:700;background:rgba(28,25,23,.94);color:#fef08a;border:1px solid rgba(245,158,11,.75);border-left:4px solid #f59e0b;padding:4px 9px}
+  .lbl.aviso{font-size:11px;font-weight:700;background:rgba(127,29,29,.92);color:#fecaca;border:1px solid #f87171;padding:3px 8px}
+  #passoBar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:15;display:flex;flex-direction:column;gap:8px;width:min(620px,calc(100vw - 32px));background:var(--bg);backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  .passo-row{display:flex;align-items:center;gap:10px}
+  .passo-info{flex:1;min-width:0}
+  .passo-kicker{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#f59e0b}
+  .passo-tit{font-size:13.5px;font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .passo-nav{padding:6px 12px;font-size:14px;font-weight:700;flex-shrink:0;text-align:center}
+  #passoRange{width:100%;accent-color:#f59e0b;cursor:pointer}
+  #stepTitleBadge{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:12;background:rgba(15,23,42,.90);backdrop-filter:blur(10px);border:1px solid rgba(245,158,11,.55);border-left:4px solid #f59e0b;color:#f8fafc;padding:7px 14px;border-radius:9px;font-size:13.5px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:calc(100vw - 140px);text-align:center;pointer-events:none}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<button id="uiToggle" type="button" aria-label="Alternar painel" aria-expanded="true">✕</button>
+<div id="stepTitleBadge">Passo 1/9 · Como está hoje</div>
+
+<aside id="ui">
+  <div class="kicker">Canil 1 · 1,30 × 1,00 m</div>
+  <h1>Canil 1 para as Pintinhas</h1>
+  <div class="sub">5 pintinhas (~3–4 semanas) · obra provisória</div>
+  <a href="guia-canil-1.html" style="display:block;text-align:center;padding:8px 10px;margin-bottom:10px;border-radius:7px;background:#d97706;color:#fff;text-decoration:none;font-weight:700;font-size:12px">📖 Guia Passo a Passo (1–9)</a>
+  <div class="legenda">
+    <div class="leg-item"><span class="dot" style="background:#f59e0b"></span><span><b>Laranja / Amarelo:</b> o que é novo</span></div>
+    <div class="leg-item"><span class="dot" style="background:#3b82f6"></span><span><b>Azul:</b> o que fica (grade + madeira velha)</span></div>
+    <div class="leg-item"><span class="dot" style="background:#94a3b8"></span><span><b>Cinza:</b> contexto (muros, piso, Canil 2)</span></div>
+  </div>
+  <h2>Passos (1–9)</h2>
+  <div class="steps-list" id="stepsBtns"></div>
+  <h2>Camadas</h2>
+  <label><input type="checkbox" id="cTelhaTransp" checked> Telha velha semi-transparente</label>
+  <label><input type="checkbox" id="cRotulos" checked> Rótulos e medidas</label>
+</aside>
+
+<div id="passoBar" role="region" aria-label="Navegação passo a passo">
+  <div class="passo-row">
+    <button id="passoPrev" class="passo-nav" type="button" title="Passo anterior (←)">◀</button>
+    <div class="passo-info">
+      <div class="passo-kicker" id="passoKicker">Passo 1/9</div>
+      <div class="passo-tit" id="passoTit">—</div>
+    </div>
+    <button id="passoNext" class="passo-nav" type="button" title="Próximo passo (→)">▶</button>
+  </div>
+  <input id="passoRange" type="range" min="1" max="9" step="1" value="1" aria-label="Selecionar passo">
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+// =====================================================================
+// CONSTANTES GEOMÉTRICAS (mesmas de quintal-completo.html)
+// =====================================================================
+const C1 = [0, 1.30], C2 = [1.45, 2.75], X_EXT = 2.90;
+const Z_CANIL = 1.00, Z_PATAMAR = 2.00;
+const Y_PATAMAR = 0.10, Y_PISO = 0.125, Y_TETO_CANIL = 1.20;
+const Y_TV_FUNDO = 1.40, Y_TV_FRENTE = 1.32;
+const Y_VIGA_FRENTE = 1.26; // topo da viga/parede de madeira acima da grade
+
+// =====================================================================
+// CENA, CÂMERA, RENDERER & CONTROLES
+// =====================================================================
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdbe6f0);
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.05, 80);
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+document.body.appendChild(renderer.domElement);
+
+const css = new CSS2DRenderer();
+css.setSize(innerWidth, innerHeight);
+Object.assign(css.domElement.style, { position: 'absolute', top: 0, left: 0, pointerEvents: 'none' });
+document.body.appendChild(css.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.minDistance = 0.4;
+controls.maxDistance = 12;
+
+const hemi = new THREE.HemisphereLight(0xeef6ff, 0x64748b, 0.85);
+scene.add(hemi);
+const sol = new THREE.DirectionalLight(0xfff5e4, 1.85);
+sol.position.set(3.8, 5.2, 4.4);
+sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048);
+Object.assign(sol.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 20 });
+sol.shadow.bias = -0.0004;
+scene.add(sol);
+const fillLight = new THREE.DirectionalLight(0xcbd5e1, 0.45);
+fillLight.position.set(-2.5, 2.2, 2.8);
+scene.add(fillLight);
+
+// =====================================================================
+// TEXTURAS PROCEDURAIS & MATERIAIS M (copiados de quintal-completo.html)
+// =====================================================================
+function canvasTex(w, h, repX, repY, srgb, fn) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  fn(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(repX, repY);
+  t.anisotropy = 8;
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function heightToNormalTex(w, h, repX, repY, strength, drawHeightFn) {
+  const hc = document.createElement('canvas'); hc.width = w; hc.height = h;
+  const hg = hc.getContext('2d');
+  drawHeightFn(hg, w, h);
+  const src = hg.getImageData(0, 0, w, h).data;
+  const nc = document.createElement('canvas'); nc.width = w; nc.height = h;
+  const ng = nc.getContext('2d');
+  const dst = ng.createImageData(w, h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const xm = (x - 1 + w) % w, xp = (x + 1) % w, ym = (y - 1 + h) % h, yp = (y + 1) % h;
+      const dx = (src[(y * w + xp) * 4] - src[(y * w + xm) * 4]) / 255 * strength;
+      const dy = (src[(yp * w + x) * 4] - src[(ym * w + x) * 4]) / 255 * strength;
+      const len = Math.hypot(dx, dy, 1);
+      const i = (y * w + x) * 4;
+      dst.data[i] = ((-dx / len) * 0.5 + 0.5) * 255;
+      dst.data[i + 1] = ((-dy / len) * 0.5 + 0.5) * 255;
+      dst.data[i + 2] = ((1 / len) * 0.5 + 0.5) * 255;
+      dst.data[i + 3] = 255;
+    }
+  }
+  ng.putImageData(dst, 0, 0);
+  const t = new THREE.CanvasTexture(nc);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(repX, repY);
+  t.anisotropy = 8;
+  return t;
+}
+
+const texTerra = canvasTex(256, 256, 4, 4, true, (g, w, h) => {
+  g.fillStyle = '#9ca3af'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 6000; i++) {
+    const v = (Math.random() - 0.5) * 20;
+    g.fillStyle = `rgb(${156 + v},${163 + v},${175 + v})`;
+    g.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+  }
+});
+const texCim = canvasTex(512, 512, 3, 3, true, (g, w, h) => {
+  g.fillStyle = '#cbd5e1'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 6000; i++) {
+    const v = 188 + Math.random() * 24;
+    g.fillStyle = `rgb(${v},${v + 2},${v + 5})`;
+    g.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+  }
+});
+const texMuro = canvasTex(512, 512, 3, 1, true, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0, '#e2e8f0'); gr.addColorStop(0.75, '#cbd5e1'); gr.addColorStop(1, '#94a3b8');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+});
+const normMuro = heightToNormalTex(256, 256, 3, 1, 1.0, (g, w, h) => {
+  g.fillStyle = '#808080'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 3000; i++) { const v = 115 + Math.random() * 26; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(Math.random() * w, Math.random() * h, 3, 3); }
+});
+const texMad = canvasTex(256, 256, 2, 1, true, (g, w, h) => {
+  g.fillStyle = '#ae763e'; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 3) { g.fillStyle = `rgba(70,38,12,${0.06 + Math.random() * 0.1})`; g.fillRect(0, y, w, 1 + Math.random() * 2); }
+});
+function texTela(cor, n) {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'); g.strokeStyle = cor; g.lineWidth = n === 4 ? 4 : 5.5;
+  if (n === 4) { for (let i = 0; i <= 64; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 64); g.moveTo(0, i); g.lineTo(64, i); g.stroke(); } }
+  else { g.beginPath(); g.moveTo(0, 0); g.lineTo(64, 64); g.moveTo(64, 0); g.lineTo(0, 64); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+const T_HEX = texTela('#d97706', 2), T_FINA = texTela('#1e293b', 4);
+
+const M = {
+  terra: new THREE.MeshStandardMaterial({ map: texTerra, roughness: 0.96 }),
+  cimento: new THREE.MeshStandardMaterial({ map: texCim, roughness: 0.88 }),
+  muro: new THREE.MeshStandardMaterial({ map: texMuro, normalMap: normMuro, roughness: 0.92 }),
+  cal: new THREE.MeshStandardMaterial({ color: 0xdbe2ea, roughness: 0.92 }),
+  fibro: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.86, side: THREE.DoubleSide }),
+  madeira: new THREE.MeshStandardMaterial({ map: texMad, roughness: 0.80 }),
+  tijolo: new THREE.MeshStandardMaterial({ color: 0xc2410c, roughness: 0.88 }),
+  ferro: new THREE.MeshStandardMaterial({ color: 0x2563eb, metalness: 0.45, roughness: 0.40 }),
+  lona: new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.78, side: THREE.DoubleSide }),
+  maravalha: new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.95 }),
+  // Cores semânticas da spec: azul = fica, laranja/amarelo = novo, cinza = contexto
+  fica: new THREE.MeshStandardMaterial({ color: 0x2563eb, emissive: 0x1d4ed8, emissiveIntensity: 0.15, roughness: 0.65 }),
+  novo: new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.12, roughness: 0.65 }),
+  novoAmarelo: new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xca8a04, emissiveIntensity: 0.12, roughness: 0.65 }),
+  arame: new THREE.MeshStandardMaterial({ color: 0xfb923c, metalness: 0.5, roughness: 0.35 }),
+  contexto: new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.92 }),
+  contextoEscuro: new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.90 }),
+};
+
+// =====================================================================
+// GRUPOS DA CENA & HELPERS (copiados de quintal-completo.html)
+// =====================================================================
+const G = {
+  obra: new THREE.Group(),
+  telas: new THREE.Group(),
+  rotulos: new THREE.Group(),
+  cotas: new THREE.Group(),
+};
+Object.values(G).forEach(g => scene.add(g));
+
+function caixa(x0, x1, y0, y1, z0, z1, m, pai = G.obra) {
+  const o = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), m);
+  o.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  o.castShadow = o.receiveShadow = true; pai.add(o); return o;
+}
+function barra(r, a, b, m, pai = G.obra, seg = 12) {
+  const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b), d = new THREE.Vector3().subVectors(vb, va);
+  const o = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.82, r, d.length(), seg), m);
+  o.position.copy(va).addScaledVector(d, 0.5);
+  o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  o.castShadow = o.receiveShadow = true; pai.add(o); return o;
+}
+function tela(tipo, a, b, pai = G.telas, corHex = null) {
+  const dx = Math.abs(b[0] - a[0]), dy = Math.abs(b[1] - a[1]), dz = Math.abs(b[2] - a[2]);
+  const w = Math.max(dx, dz), h = dy || dz;
+  const tx = (corHex ? texTela(corHex, 2) : (tipo === 'hex' ? T_HEX : T_FINA).clone());
+  tx.needsUpdate = true;
+  tx.repeat.set(Math.max(1, w * (tipo === 'hex' ? 6 : 8)), Math.max(1, h * (tipo === 'hex' ? 6 : 8)));
+  const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tx, transparent: true, side: THREE.DoubleSide, alphaTest: 0.25 }));
+  o.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
+  if (dy < 0.01) o.rotation.x = -Math.PI / 2; else if (dx < 0.01) o.rotation.y = Math.PI / 2;
+  pai.add(o); return o;
+}
+function telaTrapezio(tipo, x, z0, z1, yBot, yTop0, yTop1, pai = G.telas, corHex = null) {
+  const w = Math.abs(z1 - z0), hMax = Math.max(yTop0, yTop1) - yBot;
+  const tx = (corHex ? texTela(corHex, 2) : (tipo === 'hex' ? T_HEX : T_FINA).clone());
+  tx.needsUpdate = true;
+  tx.repeat.set(Math.max(1, w * (tipo === 'hex' ? 6 : 8)), Math.max(1, hMax * (tipo === 'hex' ? 6 : 8)));
+  const geo = new THREE.BufferGeometry();
+  const verts = new Float32Array([
+    x, yBot,  z0,   x, yBot,  z1,   x, yTop1, z1,
+    x, yBot,  z0,   x, yTop1, z1,   x, yTop0, z0
+  ]);
+  const uvs = new Float32Array([
+    0, 0,   1, 0,   1, (yTop1 - yBot) / hMax,
+    0, 0,   1, (yTop1 - yBot) / hMax,   0, (yTop0 - yBot) / hMax
+  ]);
+  geo.setAttribute('position', new THREE.BufferAttribute(verts, 3));
+  geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+  geo.computeVertexNormals();
+  const o = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tx, transparent: true, side: THREE.DoubleSide, alphaTest: 0.25 }));
+  pai.add(o); return o;
+}
+function rotulo(texto, x, y, z, cls = '', pai = G.rotulos) {
+  const d = document.createElement('div'); d.className = 'lbl ' + cls; d.textContent = texto;
+  const o = new CSS2DObject(d); o.position.set(x, y, z); pai.add(o); return o;
+}
+function cota(a, b, mat, pai) {
+  barra(0.005, a, b, mat, pai, 6);
+}
+
+// =====================================================================
+// CONTEXTO (CINZA): TERRA, MUROS, PATAMAR, PISO E CANIL 2
+// =====================================================================
+const gContexto = new THREE.Group();
+G.obra.add(gContexto);
+
+// Chão ao redor
+caixa(-1.2, 3.8, -0.02, 0, -0.8, 3.2, M.terra, gContexto);
+// Muro esquerdo (x < 0): altura 1,57 -> 1,62 m (pode furar)
+caixa(-0.18, 0, 0, 1.60, -0.18, 2.8, M.muro, gContexto);
+caixa(-0.20, 0.02, 1.60, 1.64, -0.18, 2.8, M.contextoEscuro, gContexto);
+// Muro do fundo (z < 0): do vizinho — NÃO furar nem apoiar nada nele!
+caixa(-0.18, 3.4, 0, 2.15, -0.18, 0, M.muro, gContexto);
+// Patamar de cimento (y = 0,10) e piso do Canil 1 (Y_PISO = 0,125)
+caixa(0, X_EXT, 0, Y_PATAMAR, 0, Z_PATAMAR, M.cimento, gContexto);
+caixa(0, X_EXT, Y_PATAMAR, Y_PISO, 0, Z_CANIL, M.cimento, gContexto);
+// Divisória (parede entre Canil 1 e Canil 2: x 1,30 -> 1,45) e Canil 2 em cinza claro
+caixa(C1[1], C2[0], Y_PISO, Y_TETO_CANIL, 0, Z_CANIL, M.cal, gContexto);
+caixa(C2[1], X_EXT, Y_PISO, Y_TETO_CANIL, 0, Z_CANIL, M.cal, gContexto);
+caixa(C2[0], X_EXT, Y_TETO_CANIL - 0.10, Y_TETO_CANIL, Z_CANIL - 0.10, Z_CANIL, M.cal, gContexto);
+caixa(0, X_EXT, Y_PISO, Y_TETO_CANIL, 0, 0.01, M.cal, gContexto);
+
+// =====================================================================
+// O QUE FICA (AZUL): GRADE + MADEIRA VELHA + TELHA VELHA
+// =====================================================================
+const gFica = new THREE.Group();
+G.obra.add(gFica);
+
+const gradeExtras = [];
+function grade(x0, x1, comLona) {
+  const g = new THREE.Group(), w = x1 - x0, h = Y_TETO_CANIL - 0.10 - Y_PISO;
+  g.position.set(x0, Y_PISO, Z_CANIL - 0.02);
+  for (const y of [0, h / 2, h - 0.02]) caixa(0, w, y, y + 0.02, -0.01, 0.01, M.ferro, g);
+  caixa(0, 0.02, 0, h, -0.01, 0.01, M.ferro, g); caixa(w - 0.02, w, 0, h, -0.01, 0.01, M.ferro, g);
+  for (let x = 0.11; x < w - 0.05; x += 0.11) barra(0.006, [x, 0, 0], [x, h, 0], M.ferro, g, 6);
+  // Dobradiça (esquerda) e ferrolho (direita)
+  caixa(-0.01, 0.03, 0.16, 0.22, 0.01, 0.03, M.fica, g);
+  caixa(-0.01, 0.03, h - 0.22, h - 0.16, 0.01, 0.03, M.fica, g);
+  caixa(w - 0.04, w + 0.05, h / 2 - 0.02, h / 2 + 0.03, 0.01, 0.035, M.fica, g);
+  gFica.add(g); return g;
+}
+const gradeCanil1 = grade(...C1, false);
+
+// Viga / parede de madeira da frente acima da grade (topo a ~1,26 m) — FICA
+const matVigaFrente = M.fica.clone();
+const vigaFrente = caixa(0, C1[1], Y_TETO_CANIL - 0.10, Y_VIGA_FRENTE, Z_CANIL - 0.08, Z_CANIL, matVigaFrente, gFica);
+// Madeira velha embaixo da telha (3 tábuas num canto + ripa do canto) — FICA (segura a telha)
+caixa(0.01, 0.12, Y_TETO_CANIL + 0.01, Y_TETO_CANIL + 0.10, 0.02, 0.55, M.fica, gFica);
+caixa(0.13, 0.24, Y_TETO_CANIL + 0.01, Y_TETO_CANIL + 0.10, 0.02, 0.55, M.fica, gFica);
+caixa(0.25, 0.36, Y_TETO_CANIL + 0.01, Y_TETO_CANIL + 0.10, 0.02, 0.55, M.fica, gFica);
+caixa(0.01, 0.05, Y_TETO_CANIL + 0.01, Y_VIGA_FRENTE + 0.02, 0.55, 0.96, M.fica, gFica);
+
+// Telha velha Eternit ondulada (copiada de quintal-completo.html)
+function criarTelhaVelha(pai, opacidade = 1, cor = 0xc9cfd5) {
+  const dz = 1.15, dy = Y_TV_FUNDO - Y_TV_FRENTE, comp = Math.hypot(dz, dy);
+  const geo = new THREE.PlaneGeometry(X_EXT + 0.06, comp, 48, 1);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.sin(pos.getX(i) * 35) * 0.025);
+  geo.computeVertexNormals();
+  const mat = opacidade < 1 || cor !== 0xc9cfd5 ? new THREE.MeshStandardMaterial({ color: cor, roughness: 0.86, side: THREE.DoubleSide, transparent: opacidade < 1, opacity: opacidade }) : M.fibro;
+  const tv = new THREE.Mesh(geo, mat);
+  tv.rotation.x = -Math.PI / 2 + Math.atan2(dy, dz);
+  tv.position.set(X_EXT / 2, (Y_TV_FUNDO + Y_TV_FRENTE) / 2, dz / 2);
+  tv.castShadow = tv.receiveShadow = true; pai.add(tv);
+  return { tv, dz, dy, yEm: z => Y_TV_FUNDO - dy * (z / dz) };
+}
+const telhaObj = criarTelhaVelha(gFica, 0.42, 0x93c5fd);
+
+// =====================================================================
+// GRUPOS DOS PASSOS 1–9
+// =====================================================================
+const gP1Medidas = new THREE.Group(); // Passo 1: cotas e medidas iniciais
+const gP2Limpar = new THREE.Group();  // Passo 2: folhas/sujeira a limpar
+const gP3Lavar = new THREE.Group();   // Passo 3: balde + limpeza com água sanitária
+const gP4Cortar = new THREE.Group();  // Passo 4: cortes da tela no patamar
+const gP5Grade = new THREE.Group();   // Passo 5: tela na grade + arame nº 18 + ráfia
+const gP6Sarrafo = new THREE.Group(); // Passo 6: sarrafo do fundo afastado 3 cm
+const gP7Tiras = new THREE.Group();   // Passo 7: 5 tiras nos 4 vãos
+const gP8Interior = new THREE.Group();// Passo 8: maravalha, tijolo, comedouro, bebedouro, lâmpada
+const gP9Noite = new THREE.Group();   // Passo 9: ferrolho fechado + 5 pintinhas
+
+[gP1Medidas, gP2Limpar, gP3Lavar, gP4Cortar, gP5Grade, gP6Sarrafo, gP7Tiras, gP8Interior, gP9Noite].forEach(g => scene.add(g));
+
+// --- Passo 1: Medidas e vãos ---
+const matCota = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+cota([0, Y_PISO + 0.02, 1.08], [1.30, Y_PISO + 0.02, 1.08], matCota, gP1Medidas);
+cota([-0.05, Y_PISO + 0.02, 0], [-0.05, Y_PISO + 0.02, 1.00], matCota, gP1Medidas);
+cota([0.65, Y_VIGA_FRENTE, 1.00], [0.65, telhaObj.yEm(1.00), 1.00], matCota, gP1Medidas);
+cota([0.02, Y_TETO_CANIL + 0.12, 0.50], [0.02, telhaObj.yEm(0.50), 0.50], matCota, gP1Medidas);
+
+// --- Passo 2: Folhas e teias a remover (antes da limpeza) ---
+for (let i = 0; i < 18; i++) {
+  const f = new THREE.Mesh(new THREE.CircleGeometry(0.035, 5), new THREE.MeshStandardMaterial({ color: 0x92400e, side: THREE.DoubleSide }));
+  f.rotation.x = -Math.PI / 2;
+  f.position.set(0.12 + (i % 6) * 0.19, Y_PISO + 0.005, 0.15 + Math.floor(i / 6) * 0.28);
+  gP2Limpar.add(f);
+}
+
+// --- Passo 3: Balde + água sanitária (1 copo por balde) ---
+{
+  const balde = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.11, 0.26, 18), new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.4 }));
+  balde.position.set(0.65, Y_PISO + 0.13, 0.62);
+  gP3Lavar.add(balde);
+  const agua = new THREE.Mesh(new THREE.PlaneGeometry(1.26, 0.96), new THREE.MeshStandardMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.28, roughness: 0.15 }));
+  agua.rotation.x = -Math.PI / 2;
+  agua.position.set(0.65, Y_PISO + 0.004, 0.50);
+  gP3Lavar.add(agua);
+}
+
+// --- Passo 4: Cortar a tela no patamar (1,40×1,00 m + 5 tiras de 15×100 cm) ---
+{
+  // Peça principal: 1,40 × 1,00 m (sobre o patamar z = 1,02..1,98)
+  caixa(0.05, 1.45, Y_PATAMAR + 0.006, Y_PATAMAR + 0.014, 1.04, 1.96, M.novo, gP4Cortar);
+  // 5 tiras de 15 × 100 cm ao lado (x = 1,60 .. 2,60)
+  for (let i = 0; i < 5; i++) {
+    const z0 = 1.06 + i * 0.18;
+    caixa(1.60, 2.60, Y_PATAMAR + 0.006, Y_PATAMAR + 0.015, z0, z0 + 0.15, i % 2 === 0 ? M.novo : M.novoAmarelo, gP4Cortar);
+  }
+}
+
+// --- Passo 5: Tela 1" por dentro da grade + arame nº 18 a cada 15 cm + ráfia 1,30×0,60 m ---
+let telaGradeMesh, rafiaMesh;
+{
+  const hGrade = Y_TETO_CANIL - 0.10 - Y_PISO;
+  telaGradeMesh = tela('hex', [0.02, Y_PISO + 0.01, Z_CANIL - 0.04], [1.28, Y_PISO + hGrade - 0.01, Z_CANIL - 0.04], gP5Grade, '#f59e0b');
+  // Amarrações com arame recozido nº 18 a cada ~15 cm
+  for (let x = 0.08; x <= 1.24; x += 0.15) {
+    for (const y of [Y_PISO + 0.06, Y_PISO + hGrade * 0.5, Y_PISO + hGrade - 0.06]) {
+      barra(0.004, [x, y, Z_CANIL - 0.045], [x, y, Z_CANIL - 0.005], M.arame, gP5Grade, 6);
+    }
+  }
+  // Saco de ráfia/lona (1,30 × 0,60 m) na metade de baixo da grade
+  const matRafia = M.lona.clone();
+  rafiaMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.28, 0.56), matRafia);
+  rafiaMesh.position.set(0.65, Y_PISO + 0.29, Z_CANIL + 0.018);
+  gP5Grade.add(rafiaMesh);
+}
+
+// --- Passo 6: Sarrafo 2,5 × 5 cm (1,30 m) no fundo, afastado ~3 cm do muro do vizinho ---
+{
+  const ySar = 1.25;
+  // Sarrafo de x=0 a 1,30, z=0.03..0.055 (afastado 3 cm do muro z=0)
+  caixa(0.005, 1.295, ySar - 0.025, ySar + 0.025, 0.03, 0.055, M.novo, gP6Sarrafo);
+  // 2 buchas 8 mm + parafusos nas pontas (muro esquerdo e divisória)
+  const matBucha = new THREE.MeshStandardMaterial({ color: 0xfef08a, roughness: 0.45 });
+  const matParaf = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.7, roughness: 0.3 });
+  // Ponta esquerda (x = 0)
+  barra(0.014, [-0.045, ySar, 0.042], [0.008, ySar, 0.042], matBucha, gP6Sarrafo, 12);
+  barra(0.018, [0.008, ySar, 0.042], [0.024, ySar, 0.042], matParaf, gP6Sarrafo, 12);
+  // Ponta direita (x = 1,30)
+  barra(0.014, [1.292, ySar, 0.042], [1.345, ySar, 0.042], matBucha, gP6Sarrafo, 12);
+  barra(0.018, [1.276, ySar, 0.042], [1.292, ySar, 0.042], matParaf, gP6Sarrafo, 12);
+  // Cota do afastamento de ~3 cm do muro do fundo (visível só no passo 6)
+}
+const gP6Cotas = new THREE.Group();
+scene.add(gP6Cotas);
+{
+  const ySar = 1.25;
+  cota([0.65, ySar + 0.035, 0], [0.65, ySar + 0.035, 0.030], matCota, gP6Cotas);
+  cota([0.62, ySar + 0.035, 0], [0.68, ySar + 0.035, 0], matCota, gP6Cotas);
+  cota([0.62, ySar + 0.035, 0.030], [0.68, ySar + 0.035, 0.030], matCota, gP6Cotas);
+}
+
+// --- Passo 7: 4 tiras verticais de 15 cm rente à face de dentro + dobra de ~3 cm por baixo da telha ---
+{
+  const yFrente = telhaObj.yEm(0.915) - 0.028;
+  const yFundo = telhaObj.yEm(0.058) - 0.028;
+  const yMeio = (yFrente + yFundo) / 2;
+  const matTira = cor => new THREE.MeshStandardMaterial({
+    map: texTela(cor, 2), color: 0xffffff, transparent: true, opacity: 1.0, side: THREE.DoubleSide, alphaTest: 0.2
+  });
+  const addDobra = (w, h, rx, x, y, z, cor) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), matTira(cor));
+    m.rotation.x = rx; m.position.set(x, y, z); gP7Tiras.add(m);
+  };
+  // Frente: retângulo vertical 15 cm (yFrente-0,15 -> yFrente) rente à face de dentro da viga (z=0,915) + dobra 3 cm por baixo da telha
+  tela('hex', [0.02, yFrente - 0.15, 0.915], [1.28, yFrente, 0.915], gP7Tiras, '#f59e0b');
+  tela('hex', [0.02, yFrente - 0.002, 0.885], [1.28, yFrente - 0.002, 0.915], gP7Tiras, '#f59e0b');
+  // Esquerda: retângulo vertical 15 cm rente à face de dentro do muro esquerdo (x=0,012) + dobra 3 cm por baixo da telha
+  telaTrapezio('hex', 0.012, 0.058, 0.915, yFrente - 0.15, yFundo, yFrente, gP7Tiras, '#facc15');
+  addDobra(0.03, 0.857, -Math.PI / 2 - Math.atan2(telhaObj.dy, telhaObj.dz), 0.027, yMeio - 0.002, 0.486, '#facc15');
+  // Divisória: retângulo vertical 15 cm rente à face de dentro da divisória (x=1,288) + dobra 3 cm por baixo da telha
+  telaTrapezio('hex', 1.288, 0.058, 0.915, yFrente - 0.15, yFundo, yFrente, gP7Tiras, '#fb923c');
+  addDobra(0.03, 0.857, -Math.PI / 2 - Math.atan2(telhaObj.dy, telhaObj.dz), 1.273, yMeio - 0.002, 0.486, '#fb923c');
+  // Fundo: retângulo vertical 15 cm rente à face de dentro do sarrafo (z=0,058) + dobra 3 cm por baixo da telha
+  tela('hex', [0.02, yFundo - 0.15, 0.058], [1.28, yFundo, 0.058], gP7Tiras, '#eab308');
+  tela('hex', [0.02, yFundo - 0.002, 0.058], [1.28, yFundo - 0.002, 0.088], gP7Tiras, '#eab308');
+}
+
+// --- Passo 8: Interior (maravalha 5–8 cm, tijolo, comedouro, bebedouro, lâmpada opcional) ---
+{
+  // Maravalha 6,5 cm no piso
+  caixa(0.01, 1.29, Y_PISO, Y_PISO + 0.065, 0.01, 0.95, M.maravalha, gP8Interior);
+  const yCama = Y_PISO + 0.065;
+  // 1 tijolo perto da grade + comedouro e bebedouro de pintinho sobre ele
+  caixa(0.32, 0.62, yCama, yCama + 0.07, 0.68, 0.86, M.tijolo, gP8Interior);
+  const yTij = yCama + 0.07;
+  // Bebedouro (prato + copo)
+  barra(0.065, [0.40, yTij, 0.77], [0.40, yTij + 0.025, 0.77], new THREE.MeshStandardMaterial({ color: 0xef4444 }), gP8Interior, 16);
+  barra(0.045, [0.40, yTij + 0.025, 0.77], [0.40, yTij + 0.14, 0.77], new THREE.MeshStandardMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.85 }), gP8Interior, 16);
+  // Comedouro (bandeja + tubo)
+  barra(0.07, [0.55, yTij, 0.77], [0.55, yTij + 0.03, 0.77], M.novo, gP8Interior, 16);
+  barra(0.04, [0.55, yTij + 0.03, 0.77], [0.55, yTij + 0.15, 0.77], M.novoAmarelo, gP8Interior, 16);
+  // Lâmpada de aquecimento opcional no canto da divisória (45 cm acima da maravalha, >=30 cm de qualquer madeira)
+  const lx = 1.05, lz = 0.45, ly = yCama + 0.45;
+  barra(0.004, [lx, Y_TV_FUNDO - 0.04, lz], [lx, ly + 0.05, lz], M.arame, gP8Interior, 8);
+  barra(0.035, [lx, ly, lz], [lx, ly + 0.06, lz], new THREE.MeshStandardMaterial({ color: 0x334155 }), gP8Interior, 12);
+  const bulbo = new THREE.Mesh(new THREE.SphereGeometry(0.042, 14, 14), new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.95 }));
+  bulbo.position.set(lx, ly - 0.025, lz);
+  gP8Interior.add(bulbo);
+  // Cota mostrando distância >= 30 cm da lâmpada até a madeira mais próxima (tábuas em x=0,36 -> 69 cm; viga em z=0,92 -> 47 cm)
+  cota([0.36, ly, lz], [lx, ly, lz], matCota, gP8Interior);
+  cota([lx, ly, lz], [lx, ly, 0.92], matCota, gP8Interior);
+}
+
+// --- Passo 9: Pronto à noite (ferrolho ~10×3 cm fechado + 5 pintinhas ~12 cm bege/ruivo dentro) ---
+{
+  // Destaque laranja no ferrolho fechado (~10 × 3 cm)
+  caixa(1.22, 1.32, Y_PISO + 0.475, Y_PISO + 0.505, Z_CANIL - 0.005, Z_CANIL + 0.025, M.novo, gP9Noite);
+  // 5 pintinhas (~12 cm, bege/ruivo) sobre a maravalha
+  const coresPintinhas = [0xd99b52, 0xc27838, 0xe0ac69, 0xa85d28, 0xcd853f];
+  const posPintinhas = [[0.42, 0.36], [0.55, 0.24], [0.76, 0.42], [0.94, 0.32], [0.64, 0.56]];
+  posPintinhas.forEach(([px, pz], idx) => {
+    const matP = new THREE.MeshStandardMaterial({ color: coresPintinhas[idx], roughness: 0.78 });
+    const p = new THREE.Group();
+    const corpo = new THREE.Mesh(new THREE.SphereGeometry(0.054, 14, 12), matP);
+    corpo.scale.set(1.22, 0.92, 1.0);
+    corpo.position.y = 0.050;
+    const cab = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 10), matP);
+    cab.position.set(0.052, 0.092, 0);
+    const bico = new THREE.Mesh(new THREE.ConeGeometry(0.010, 0.024, 8), M.novo);
+    bico.rotation.z = -Math.PI / 2;
+    bico.position.set(0.086, 0.090, 0);
+    p.add(corpo, cab, bico);
+    p.position.set(px, Y_PISO + 0.065, pz);
+    p.rotation.y = (idx * 1.15) % (Math.PI * 2);
+    gP9Noite.add(p);
+  });
+  const luzNoite = new THREE.PointLight(0xfbbf24, 1.2, 2.2);
+  luzNoite.position.set(1.05, Y_PISO + 0.48, 0.45);
+  gP9Noite.add(luzNoite);
+}
+
+// =====================================================================
+// RÓTULOS POR PASSO
+// =====================================================================
+const gRotulosPasso = new THREE.Group();
+G.rotulos.add(gRotulosPasso);
+
+function limparRotulos() {
+  while (gRotulosPasso.children.length) gRotulosPasso.remove(gRotulosPasso.children[0]);
+}
+
+const PASSOS = [
+  {
+    n: 1,
+    titulo: '1. Como está hoje: medidas e vãos',
+    cam: [2.5, 1.65, 2.85], target: [0.65, 0.85, 0.50],
+    telhaOp: 0.72, noite: false,
+    rotulos: () => {
+      rotulo('Canil 1: 1,30 × 1,00 m', 0.65, 0.22, 1.12, 'med', gRotulosPasso);
+      rotulo('Vão frente: 4 cm (vale) / 9 cm (crista)', 0.65, 1.38, 1.06, 'med', gRotulosPasso);
+      rotulo('Vãos lados/fundo: ~5 cm', 0.02, 1.44, 0.50, 'med', gRotulosPasso);
+      rotulo('Muro esq. (pode furar)', -0.10, 1.55, 0.90, 'fica', gRotulosPasso);
+      rotulo('Muro fundo: vizinho (NÃO furar)', 0.65, 1.65, -0.05, 'aviso', gRotulosPasso);
+    }
+  },
+  {
+    n: 2,
+    titulo: '2. Limpar e escovar madeira velha (que fica)',
+    cam: [1.55, 1.38, 1.98], target: [0.48, 1.05, 0.45],
+    telhaOp: 0.14, noite: false,
+    rotulos: () => {
+      rotulo('3 tábuas: fica (segura a telha)', 0.22, 1.35, 0.22, 'fica', gRotulosPasso);
+      rotulo('Ripa do canto: fica (segura a telha)', 0.03, 1.28, 0.70, 'fica', gRotulosPasso);
+      rotulo('Viga da frente (~1,26 m): fica (segura a telha)', 0.92, 1.22, 1.02, 'fica', gRotulosPasso);
+      rotulo('Tirar folhas, poeira e teias', 0.70, 0.18, 0.50, 'novo', gRotulosPasso);
+    }
+  },
+  {
+    n: 3,
+    titulo: '3. Lavar com água sanitária (1 copo/balde) e secar',
+    cam: [1.65, 1.15, 1.85], target: [0.65, 0.40, 0.50],
+    telhaOp: 0.30, noite: false,
+    rotulos: () => {
+      rotulo('1 copo de água sanitária / balde', 0.65, 0.48, 0.62, 'novo', gRotulosPasso);
+      rotulo('Lavar piso, paredes e grade + deixar secar', 0.65, 0.20, 0.25, 'novo', gRotulosPasso);
+    }
+  },
+  {
+    n: 4,
+    titulo: '4. Cortar tela 1": 1,40 m (grade) + 0,75 m (5 tiras)',
+    cam: [1.35, 2.55, 3.05], target: [1.35, 0.12, 1.50],
+    telhaOp: 0.55, noite: false,
+    rotulos: () => {
+      rotulo('1,40 × 1,00 m → grade', 0.75, 0.22, 1.50, 'novo', gRotulosPasso);
+      rotulo('5 tiras de 15 × 100 cm (0,75 m do rolo) → vãos', 2.10, 0.22, 1.50, 'novo', gRotulosPasso);
+    }
+  },
+  {
+    n: 5,
+    titulo: '5. Tela 1" na grade (arame nº 18) + ráfia na base',
+    cam: [1.40, 0.85, 2.05], target: [0.65, 0.58, 0.98],
+    telhaOp: 0.45, noite: false,
+    rotulos: () => {
+      rotulo('Tela 1" por dentro + arame nº 18 a cada ~15 cm', 0.65, 0.95, 0.96, 'novo', gRotulosPasso);
+      rotulo('Saco de ráfia/lona 1,30 × 0,60 m (vento/chuva)', 0.65, 0.38, 1.03, 'novo', gRotulosPasso);
+    }
+  },
+  {
+    n: 6,
+    titulo: '6. Sarrafo do fundo (afastado ~3 cm do muro)',
+    cam: [0.95, 1.78, 1.25], target: [0.65, 1.25, 0.04],
+    telhaOp: 0.18, noite: false,
+    rotulos: () => {
+      rotulo('Sarrafo 2,5 × 5 cm (1,30 m) a ~1,25 m', 0.65, 1.35, 0.06, 'novo', gRotulosPasso);
+      rotulo('Afastado ~3 cm do muro do vizinho', 0.65, 1.18, 0.015, 'aviso', gRotulosPasso);
+      rotulo('Bucha 8 mm + parafuso (muro esq.)', 0.02, 1.26, 0.06, 'novo', gRotulosPasso);
+      rotulo('Bucha 8 mm + parafuso (divisória)', 1.28, 1.26, 0.06, 'novo', gRotulosPasso);
+    }
+  },
+  {
+    n: 7,
+    titulo: '7. Tiras de tela 1" nos 4 vãos (nunca na telha)',
+    cam: [0.65, 2.45, 2.05], target: [0.65, 1.22, 0.45],
+    telhaOp: 0.15, noite: false,
+    rotulos: () => {
+      rotulo('Frente (1+0,30 m): grampo na viga', 0.65, 1.26, 0.90, 'novo', gRotulosPasso);
+      rotulo('Esquerda (1,00 m): bucha 8 mm + arruela', 0.05, 1.28, 0.48, 'novo', gRotulosPasso);
+      rotulo('Divisória (1,00 m): bucha 8 mm + arruela', 1.25, 1.28, 0.48, 'novo', gRotulosPasso);
+      rotulo('Fundo (1+0,30 m): grampo no sarrafo', 0.65, 1.31, 0.08, 'novo', gRotulosPasso);
+    }
+  },
+  {
+    n: 8,
+    titulo: '8. Interior: maravalha, tijolo + água/ração, lâmpada',
+    cam: [0.35, 1.85, 1.80], target: [0.72, 0.35, 0.52],
+    telhaOp: 0.16, noite: false,
+    rotulos: () => {
+      rotulo('Maravalha 5–8 cm no piso', 0.25, 0.22, 0.35, 'novo', gRotulosPasso);
+      rotulo('Comedouro + bebedouro no tijolo', 0.47, 0.38, 0.77, 'novo', gRotulosPasso);
+      rotulo('Lâmpada: só se elas mostrarem frio', 1.05, 0.78, 0.45, 'novo', gRotulosPasso);
+      rotulo('≥ 30 cm de qualquer madeira (47–69 cm)', 0.72, 0.66, 0.45, 'med', gRotulosPasso);
+    }
+  },
+  {
+    n: 9,
+    titulo: '9. Pronto, à noite: ferrolho fechado, 5 pintinhas',
+    cam: [1.65, 1.65, 2.05], target: [0.85, 0.38, 0.62],
+    telhaOp: 0.20, noite: true,
+    rotulos: () => {
+      rotulo('Grade fechada no ferrolho (~10 × 3 cm)', 1.27, 0.64, 1.02, 'novo', gRotulosPasso);
+      rotulo('5 pintinhas (~12 cm) seguras dentro', 0.78, 0.26, 0.48, 'novo', gRotulosPasso);
+    }
+  }
+];
+
+let passoAtual = 1;
+const cTelhaTransp = document.getElementById('cTelhaTransp');
+const cRotulos = document.getElementById('cRotulos');
+
+function setPasso(n, moverCam = true) {
+  passoAtual = Math.max(1, Math.min(9, Number(n) || 1));
+  const p = PASSOS[passoAtual - 1];
+
+  gP1Medidas.visible = passoAtual === 1;
+  gP2Limpar.visible = passoAtual === 2;
+  gP3Lavar.visible = passoAtual === 3;
+  gP4Cortar.visible = passoAtual === 4;
+  gP5Grade.visible = passoAtual >= 5;
+  gP6Sarrafo.visible = passoAtual >= 6;
+  gP6Cotas.visible = passoAtual === 6;
+  gP7Tiras.visible = passoAtual >= 7;
+  gP8Interior.visible = passoAtual >= 8;
+  gP9Noite.visible = passoAtual === 9;
+
+  // Telha velha opacidade
+  telhaObj.tv.material.opacity = cTelhaTransp.checked ? p.telhaOp : 1.0;
+  telhaObj.tv.material.transparent = telhaObj.tv.material.opacity < 1.0;
+  telhaObj.tv.material.needsUpdate = true;
+
+  // Viga da frente semi-transparente no passo 6 (e nos passos 8–9 para vista interna)
+  const vigaTransp = passoAtual === 6 || passoAtual >= 8;
+  matVigaFrente.transparent = vigaTransp;
+  matVigaFrente.opacity = vigaTransp ? 0.25 : 1.0;
+  matVigaFrente.needsUpdate = true;
+
+  // Grade, tela e ráfia semi-transparentes nos passos 8 e 9 para ver o interior
+  const frenteTransp = passoAtual >= 8;
+  M.ferro.transparent = frenteTransp;
+  M.ferro.opacity = frenteTransp ? 0.25 : 1.0;
+  M.ferro.needsUpdate = true;
+  if (telaGradeMesh) {
+    telaGradeMesh.material.opacity = frenteTransp ? 0.22 : 1.0;
+    telaGradeMesh.material.needsUpdate = true;
+  }
+  if (rafiaMesh) {
+    rafiaMesh.material.transparent = frenteTransp;
+    rafiaMesh.material.opacity = frenteTransp ? 0.22 : 1.0;
+    rafiaMesh.material.needsUpdate = true;
+  }
+
+  // Ambiente dia/noite
+  if (p.noite) {
+    scene.background.setHex(0x0f172a);
+    hemi.intensity = 0.28;
+    sol.intensity = 0.25;
+  } else {
+    scene.background.setHex(0xdbe6f0);
+    hemi.intensity = 0.85;
+    sol.intensity = 1.85;
+  }
+
+  limparRotulos();
+  p.rotulos();
+  G.rotulos.visible = cRotulos.checked;
+
+  if (moverCam) {
+    camera.position.set(...p.cam);
+    controls.target.set(...p.target);
+    controls.update();
+  }
+
+  document.getElementById('passoKicker').textContent = `Passo ${passoAtual}/9`;
+  document.getElementById('passoTit').textContent = p.titulo.replace(/^\d+\.\s*/, '');
+  document.getElementById('stepTitleBadge').textContent = p.titulo;
+  document.getElementById('passoRange').value = String(passoAtual);
+  document.querySelectorAll('#stepsBtns button').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.passo) === passoAtual);
+  });
+}
+window.setPasso = setPasso;
+
+// Popular botões laterais
+const stepsBtns = document.getElementById('stepsBtns');
+PASSOS.forEach(p => {
+  const b = document.createElement('button');
+  b.dataset.passo = String(p.n);
+  b.textContent = p.titulo;
+  b.addEventListener('click', () => setPasso(p.n, true));
+  stepsBtns.appendChild(b);
+});
+
+// UI controls
+const uiEl = document.getElementById('ui');
+const uiToggle = document.getElementById('uiToggle');
+uiToggle.addEventListener('click', () => {
+  const col = uiEl.classList.toggle('collapsed');
+  uiToggle.textContent = col ? '☰' : '✕';
+  uiToggle.setAttribute('aria-expanded', String(!col));
+});
+document.getElementById('passoPrev').addEventListener('click', () => setPasso(passoAtual - 1, true));
+document.getElementById('passoNext').addEventListener('click', () => setPasso(passoAtual + 1, true));
+document.getElementById('passoRange').addEventListener('input', e => setPasso(e.target.value, true));
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); setPasso(passoAtual - 1, true); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); setPasso(passoAtual + 1, true); }
+});
+cTelhaTransp.addEventListener('change', () => setPasso(passoAtual, false));
+cRotulos.addEventListener('change', () => { G.rotulos.visible = cRotulos.checked; });
+
+// URL params (?passo=N & ?render=1)
+const params = new URLSearchParams(location.search);
+const isRenderMode = params.get('render') === '1';
+if (isRenderMode || params.get('ui') === '0') {
+  uiEl.style.display = 'none';
+  uiToggle.style.display = 'none';
+  document.getElementById('passoBar').style.display = 'none';
+}
+setPasso(params.get('passo') || 1, true);
+window.__ready = true;
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); css.setSize(innerWidth, innerHeight);
+});
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); css.render(scene, camera); });
+</script>
+</body>
+</html>

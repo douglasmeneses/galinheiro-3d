@@ -26,6 +26,8 @@
   .lbl{font-size:10.5px;font-weight:600;background:rgba(15,23,42,.82);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);color:#f8fafc;padding:3px 8px;border-radius:5px;white-space:nowrap;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.35)}
   .lbl.horta{border-left:3px solid var(--acc)}
   .lbl.med{font-size:12px;font-weight:700;background:rgba(10,15,25,.95);color:#fff;border:1px solid rgba(250,204,21,.6);border-left:4px solid #facc15;padding:4px 9px}
+  body.modo-medir .lbl:not(.medir){display:none!important}
+  .lbl.medir{border-color:rgba(225,29,72,.7);border-left-color:#e11d48}
   .lbl.ref{font-size:12px;font-weight:700;background:rgba(10,15,25,.95);color:#fff;border:1px solid rgba(56,189,248,.6);border-left:4px solid #38bdf8;padding:4px 9px}
   .lbl.passo{font-size:13px;font-weight:700;background:rgba(10,15,25,.94);color:#fef08a;border:1px solid rgba(250,204,21,.75);border-left:4px solid #facc15;padding:5px 10px;max-width:300px;white-space:normal;text-align:center}
   .lbl.isca{font-size:11px;font-weight:700;background:rgba(154,52,18,.95);color:#fff;border:1px solid #fb923c;padding:2px 6px;border-radius:4px}
@@ -83,6 +85,7 @@
   </div>
   <h2>Camadas</h2>
   <label><input type="checkbox" id="cMedidas"> 📏 Todas as medidas na tela</label>
+  <label><input type="checkbox" id="cMedir"> 📐 O que medir no local (5)</label>
   <label><input type="checkbox" id="cMangueira" checked> Árvore principal (Mangueira)</label>
   <label><input type="checkbox" id="cHortas" checked> Hortas (Principal 12 m² + Compl.)</label>
   <label><input type="checkbox" id="cCopas" checked> Árvores jovens</label>
@@ -604,16 +607,68 @@ function canteiro(x0, x1, z0, z1, h = 0.25, tutor = false) {
   }
 }
 // Área 1 (sob a mangueira) descartada para plantio — fica livre para circulação/apoio
-// Horta Complementar (frente da mangueira, diagonal entre solário e Horta Principal)
-canteiro(5.00, 7.50, 3.00, 3.85, 0.25, true);
-const rotuloHortaComp = rotulo('Horta Compl. · Sol forte tarde (frutos)', 6.25, 0.95, 3.42, 'horta', G.hortas);
+// Subgrupo das telas das hortas (acompanha cHortas e também cTela)
+const hortasTelas = new THREE.Group();
+G.hortas.add(hortasTelas);
+const matCanoPvc = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45 });
 
-// Horta Principal (muro de tijolo, 2,0 × 6,0 m)
-canteiro(QX - 1.92, QX - 1.12, 2.55, 5.35, 0.30, true);
+// Horta Complementar (frente da mangueira, diagonal entre solário e Horta Principal — 2,50 × 0,85 m)
+canteiro(5.00, 7.50, 3.00, 3.85, 0.25, false);
+{
+  // Tutor central com canos PVC 20 mm nos furos + arame
+  for (let z = 3.20; z <= 3.65; z += 0.45) barra(0.011, [6.25, 0.20, z], [6.25, 1.35, z], matCanoPvc, G.hortas);
+  barra(0.004, [5.15, 1.25, 3.42], [7.35, 1.25, 3.42], M.ferro, G.hortas);
+  // 6 estacas de cano PVC 20 mm encaixadas nos furos dos blocos dos cantos/meio (saem na mão para mexer na terra!)
+  const yBase = 0.25, yTopo = 0.85;
+  const xs = [5.04, 6.25, 7.46], zs = [3.04, 3.81];
+  for (const x of xs) for (const z of zs) barra(0.012, [x, 0.05, z], [x, yTopo + 0.03, z], matCanoPvc, hortasTelas);
+  // Fio de arame galvanizado na borda superior + tela pinteiro 1"
+  barra(0.003, [5.04, yTopo, 3.04], [7.46, yTopo, 3.04], M.ferro, hortasTelas);
+  barra(0.003, [5.04, yTopo, 3.81], [7.46, yTopo, 3.81], M.ferro, hortasTelas);
+  barra(0.003, [5.04, yTopo, 3.04], [5.04, yTopo, 3.81], M.ferro, hortasTelas);
+  barra(0.003, [7.46, yTopo, 3.04], [7.46, yTopo, 3.81], M.ferro, hortasTelas);
+  tela('hex', [5.04, yBase, 3.04], [7.46, yTopo, 3.04], hortasTelas);
+  tela('hex', [5.04, yBase, 3.81], [7.46, yTopo, 3.81], hortasTelas);
+  tela('hex', [5.04, yBase, 3.04], [5.04, yTopo, 3.81], hortasTelas);
+  tela('hex', [7.46, yBase, 3.04], [7.46, yTopo, 3.81], hortasTelas);
+}
+const rotuloHortaComp = rotulo('Horta Compl. (2,50×0,85 m) · 6 canos PVC 20 mm nos blocos + tela 85 cm (puxa o cano p/ abrir)', 6.25, 1.05, 3.42, 'horta', G.hortas);
+
+// Horta Principal (muro de tijolo, 2,0 × 6,0 m — 4 canteiros de 0,80 × 2,80 m)
+canteiro(QX - 1.92, QX - 1.12, 2.55, 5.35, 0.30, false);
 canteiro(QX - 0.92, QX - 0.12, 2.55, 5.35, 0.25, false);
 canteiro(QX - 1.92, QX - 1.12, 5.60, 8.45, 0.30, false);
 canteiro(QX - 0.92, QX - 0.12, 5.60, 8.45, 0.25, false);
-const rotuloHortaPrinc = rotulo('Horta Principal · 12 m² (folhosas muro / raízes fora)', QX - 1.0, 0.85, 5.50, 'horta', G.hortas);
+{
+  // Cercado de 3 lados encaixado nos furos dos blocos externos (x = QX - 1.88, z = 2.59..8.41) com canos PVC 20 mm
+  const xCerca = QX - 1.88, zIni = 2.59, zFim = 8.41, yTop = 0.85;
+  const zPort0 = 5.31, zPort1 = 5.64; // Entrada livre no corredor central + abertura-cortina até z = 6.15
+  const zCortina = 6.15;
+  const postZs = [zIni, 3.95, zPort0, zCortina, 7.28, zFim];
+  for (const z of postZs) barra(0.012, [xCerca, 0.05, z], [xCerca, yTop + 0.04, z], matCanoPvc, hortasTelas);
+  for (const z of [zIni, zFim]) {
+    barra(0.012, [QX - 1.14, 0.05, z], [QX - 1.14, yTop + 0.04, z], matCanoPvc, hortasTelas);
+    barra(0.012, [QX - 0.14, 0.05, z], [QX - 0.14, yTop + 0.04, z], matCanoPvc, hortasTelas);
+    barra(0.003, [xCerca, yTop, z], [QX - 0.04, yTop, z], M.ferro, hortasTelas);
+    tela('hex', [xCerca, 0.25, z], [QX - 0.04, yTop, z], hortasTelas);
+  }
+  // Frente longa com fio de arame superior + tela presa nos canos PVC encaixados nos furos dos blocos
+  barra(0.003, [xCerca, yTop, zIni], [xCerca, yTop, zPort0], M.ferro, hortasTelas);
+  barra(0.003, [xCerca, yTop, zCortina], [xCerca, yTop, zFim], M.ferro, hortasTelas);
+  tela('hex', [xCerca, 0.25, zIni], [xCerca, yTop, zPort0], hortasTelas);
+  tela('hex', [xCerca, 0.25, zCortina], [xCerca, yTop, zFim], hortasTelas);
+  // Porteira-cortina de 84 cm (zPort0 → zCortina): bastão de cano PVC solto que desengancha e abre pro lado para entrar no corredor!
+  const xAb = xCerca - 0.42, zAb = zCortina - 0.35; // mostrada semi-aberta para ver como entra
+  barra(0.013, [xAb, 0.02, zAb], [xAb, yTop + 0.05, zAb], matCanoPvc, hortasTelas);
+  barra(0.003, [xCerca, yTop, zCortina], [xAb, yTop, zAb], M.ferro, hortasTelas);
+  const wPort = Math.hypot(xCerca - xAb, zCortina - zAb), hPort = yTop - 0.05;
+  const txP = T_HEX.clone(); txP.needsUpdate = true; txP.repeat.set(3, 3);
+  const mPort = new THREE.Mesh(new THREE.PlaneGeometry(wPort, hPort), new THREE.MeshStandardMaterial({ map: txP, transparent: true, side: THREE.DoubleSide, alphaTest: 0.25 }));
+  mPort.position.set((xCerca + xAb) / 2, (yTop + 0.05) / 2, (zCortina + zAb) / 2);
+  mPort.rotation.y = Math.atan2(xCerca - xAb, zCortina - zAb);
+  hortasTelas.add(mPort);
+}
+const rotuloHortaPrinc = rotulo('Horta Principal · Canos PVC 20 mm nos furos dos blocos + Porteira-Cortina no corredor', QX - 1.0, 1.05, 5.50, 'horta', G.hortas);
 
 // =====================================================================
 // 2. GALINHEIRO (3,00 × 4,00 m) — ORGANIZADO POR ETAPAS DE OBRA
@@ -1085,6 +1140,11 @@ G.rotulos.add(rotulosMed);
   addMed([3.02, 0.22, 1.00], [3.02, 0.22, 2.05], 'Lateral patamar: 1,05 m (topo e base: barra Ø4–6 de 2,20 m)', [3.08, 0.42, 1.52], matAmarelo, [1, 0, 0]);
   addMed([3.02, 0.22, 2.93], [3.02, 0.22, 4.44], 'Pós-porta: 1,51 m (base = seu Cano 2 Ø4,5 | topo = barra Ø4–6 239 cm)', [3.08, 0.42, 3.68], matRef, [1, 0, 0]);
   addMed([0.06, 1.63, 1.80], [0.06, 1.63, 4.44], 'Topo esq: barra Ø4–6 de 264 cm + toco de ripa 30 cm em z=1,80 | Teto: 2 panos 2,75×1,50m', [0.12, 1.72, 3.12], matAmarelo, [1, 0, 0]);
+
+  // 7. Hortas (cercado de tela pinteiro 1" · 16,70 m total)
+  addMed([5.04, 0.88, 2.98], [7.46, 0.88, 2.98], 'Horta Compl.: 2,50 × 0,85 m (4 lados = 6,70 m de tela, alt. 85 cm)', [6.25, 1.00, 2.96], matAmarelo);
+  addMed([QX - 2.02, 0.85, 2.48], [QX - 2.02, 0.85, 8.52], 'Horta Principal: frente 6,00 m (com portão central 0,80 m) + 2 pontas 2,00 m = 10,00 m tela', [QX - 2.10, 0.98, 5.50], matLaranja, [1, 0, 0]);
+  addMed([QX - 2.02, 0.85, 2.48], [QX - 0.02, 0.85, 2.48], 'Cabeceira Horta: 2,00 m até o muro (alt. 0,80 m)', [QX - 1.02, 0.98, 2.44], matAmarelo);
 }
 E.medidas.visible = false;
 
@@ -1137,6 +1197,7 @@ syncRotulosExtras();
 
 const VISTAS = {
   geral:      [[16.8, 10.5, 16.5], [6.0, 1.5, 5.2]],
+  medir:      [[3.9, 2.4, 3.9], [1.3, 1.25, 0.8]],
   daCasa:     [[5.0, 2.1, 9.2], [2.4, 0.9, 2.2]],
   horta1:     [[3.8, 2.4, 9.4], [1.0, 0.3, 6.9]],
   hortaComp:  [[6.4, 2.8, 6.5], [6.25, 0.4, 3.4]],
@@ -2263,14 +2324,44 @@ addEventListener('keydown', e => {
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => vista(b.dataset.view)));
 document.querySelectorAll('[data-etapa]').forEach(b => b.addEventListener('click', () => setEtapa(b.dataset.etapa)));
 document.querySelectorAll('[data-versao]').forEach(b => b.addEventListener('click', () => setVersao(b.dataset.versao, true)));
+// Camada "O que medir": as 5 medidas a conferir no local antes de serrar (alturas a partir do piso dos canis)
+const matMedir = new THREE.MeshBasicMaterial({ color: 0xe11d48 });
+const medirGrupo = new THREE.Group(), rotulosMedir = new THREE.Group();
+scene.add(medirGrupo); G.rotulos.add(rotulosMedir);
+{
+  const m = (a, b, pos, txt, axis = [1, 0, 0]) => {
+    cota(a, b, matMedir, axis, medirGrupo, 0.010, 0.028, 0.065);
+    if (txt) rotulo(txt, pos[0], pos[1], pos[2], 'med medir', rotulosMedir);
+  };
+  m([0.05, Y_PISO, 0.12], [0.05, 1.60, 0.12], null);
+  m([0.05, Y_PISO, 1.40], [0.05, 1.60, 1.40], [0.05, 1.00, 1.40], '① HOJE · Muro esq. (1,55–1,62 m, já medido): quanto a pingadeira avança para dentro');
+  m([1.375, Y_PISO, 0.12], [1.375, Y_TETO_CANIL, 0.12], null);
+  m([1.375, Y_PISO, 0.92], [1.375, Y_TETO_CANIL, 0.92], [1.375, 0.70, 0.92], '② Parede do meio: medir depois de subir as fiadas (passo 10)');
+  m([2.825, Y_PISO, 0.12], [2.825, Y_TETO_CANIL, 0.12], null);
+  m([2.825, Y_PISO, 0.92], [2.825, Y_TETO_CANIL, 0.92], [2.825, 0.55, 0.92], '② Parede da direita: medir depois de subir as fiadas (passo 10)');
+  m([0.05, 1.60, 0.12], [0.05, 2.05, 0.12], [0.05, 2.25, 0.12], '③ Maior vão muro esq. → telha: medir com o telhado pronto (passo 26)');
+  m([0.05, 1.60, 0.95], [0.05, 1.88, 0.95], null);
+  m([2.83, 1.86, 1.40], [3.54, 1.86, 1.40], [3.18, 1.98, 1.40], '④ HOJE · Peça 90 × 13,5 × 6: comprimento e largura reais', [0, 1, 0]);
+  m([1.60, Y_PATAMAR + 0.03, 1.00], [1.60, Y_PATAMAR + 0.03, 2.00], [1.60, 0.30, 1.50], '⑤ HOJE · Calçada: canis → borda (3D: 1,00)', [1, 0, 0]);
+}
+function syncMedir() {
+  const on = document.getElementById('cMedir').checked;
+  medirGrupo.visible = on;
+  syncRotulosGrupo(rotulosMedir, on);
+  document.body.classList.toggle('modo-medir', on);
+}
+if (new URLSearchParams(location.search).has('medir')) document.getElementById('cMedir').checked = true;
+syncMedir();
+
 const bind = (id, fn) => document.getElementById(id).addEventListener('change', e => fn(e.target.checked));
 bind('cMedidas', () => syncRotulosExtras());
+bind('cMedir', v => { syncMedir(); if (v) vista('medir'); });
 bind('cMangueira', v => G.mangueira.visible = v);
 bind('cHortas', v => G.hortas.visible = v);
 bind('cCopas', v => G.copas.visible = v);
 bind('cTelhado', v => { if (versaoAtual === 'v2') setEtapa(etapaAtual); else if (versaoAtual === 'v2simples' || versaoAtual === 'medidas') { E.e1b.visible = v; v2sTelhas.forEach(m => m.visible = v); } });
-bind('cTela', v => { if (versaoAtual === 'v2') setEtapa(etapaAtual); else if (versaoAtual === 'v2simples' || versaoAtual === 'medidas') E.e2b.visible = v; });
-bind('cRotulos', v => { G.rotulos.visible = v; syncRotulosExtras(); if (versaoAtual === 'passo') { passoRotulos.visible = v; passoRotulos.children.forEach(c => c.visible = v); } });
+bind('cTela', v => { hortasTelas.visible = v; if (versaoAtual === 'v2') setEtapa(etapaAtual); else if (versaoAtual === 'v2simples' || versaoAtual === 'medidas') E.e2b.visible = v; });
+bind('cRotulos', v => { G.rotulos.visible = v; syncRotulosExtras(); syncMedir(); if (versaoAtual === 'passo') { passoRotulos.visible = v; passoRotulos.children.forEach(c => c.visible = v); } });
 bind('cSSAO', v => ssaoPass.enabled = v);
 bind('cNoite', v => aplicarEstado(v));
 
